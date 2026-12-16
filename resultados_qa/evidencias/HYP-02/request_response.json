@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.852-05:00",
+    "time": "2026-12-16T14:44:06.135-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.6
+    "ms": 2.8
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.858-05:00",
+    "time": "2026-12-16T14:44:06.139-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 4.3
+    "ms": 1.1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.862-05:00",
+    "time": "2026-12-16T14:44:06.140-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "6705c99a-309f-4376-90fd-9fb3f9daa9c9"
+      "Idempotency-Key": "365ebcba-b415-4669-bb50-79fb8cf91430"
     },
     "requestBody": {
       "productId": "P01",
@@ -58,11 +58,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.7
+    "ms": 0.9
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.884-05:00",
+    "time": "2026-12-16T14:44:06.152-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -86,10 +86,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "4014e272-3b89-4b83-9292-6d7501be17d9",
-      "createdAt": "2026-12-16T12:58:15.853-05:00",
+      "id": "04b7bfdc-c97a-4af2-8f67-0e2be227e3ce",
+      "createdAt": "2026-12-16T14:44:06.136-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:15.853-05:00",
+      "expiresAt": "2026-12-16T15:14:06.136-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -117,11 +117,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.7
+    "ms": 1.9
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:15.886-05:00",
+    "time": "2026-12-16T14:44:06.154-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -133,10 +133,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "4014e272-3b89-4b83-9292-6d7501be17d9",
-          "createdAt": "2026-12-16T12:58:15.853-05:00",
+          "id": "04b7bfdc-c97a-4af2-8f67-0e2be227e3ce",
+          "createdAt": "2026-12-16T14:44:06.136-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:15.853-05:00",
+          "expiresAt": "2026-12-16T15:14:06.136-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -170,11 +170,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 1.1
+    "ms": 0.8
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:15.888-05:00",
+    "time": "2026-12-16T14:44:06.155-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -192,6 +192,6 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 1
+    "ms": 0.6
   }
 ]

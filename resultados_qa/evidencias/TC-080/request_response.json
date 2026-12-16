@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.769-05:00",
+    "time": "2026-12-16T14:44:06.083-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.5
+    "ms": 3.6
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.773-05:00",
+    "time": "2026-12-16T14:44:06.088-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -36,7 +36,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "c9882823-64d4-4493-be86-5d0aa2056aea",
+      "id": "c59a1a57-16bd-46a4-bbf7-fbac696a58b4",
       "createdAt": "2026-12-01T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -71,7 +71,7 @@
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.775-05:00",
+    "time": "2026-12-16T14:44:06.090-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -91,7 +91,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "e38d3816-f26a-4979-b603-5b6ec5ba577d",
+      "id": "779a57ea-0415-4558-8d37-d34878863b3d",
       "createdAt": "2026-12-02T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -122,11 +122,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.1
+    "ms": 0.9
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.776-05:00",
+    "time": "2026-12-16T14:44:06.091-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -146,7 +146,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "9fb0f2d1-60f7-49e1-a11e-e65a377a3f3b",
+      "id": "df86f50a-bf54-47d9-8041-310dd02d0897",
       "createdAt": "2026-12-03T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -177,11 +177,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1
+    "ms": 0.8
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:15.777-05:00",
+    "time": "2026-12-16T14:44:06.092-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -201,7 +201,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "2ef31fa3-de41-4e27-9a58-aac65f5163e7",
+      "id": "d223c87a-398e-4129-99f0-7d837ac4c743",
       "createdAt": "2026-12-04T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -236,7 +236,7 @@
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:15.778-05:00",
+    "time": "2026-12-16T14:44:06.093-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -256,7 +256,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "79e4ec81-a9be-4412-b51a-9f244aa2babc",
+      "id": "9af08133-b67f-4776-a2e4-e594be8b1279",
       "createdAt": "2026-12-05T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -287,11 +287,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.1
+    "ms": 1.9
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:15.780-05:00",
+    "time": "2026-12-16T14:44:06.095-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -311,7 +311,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "2e78b074-b4a9-4677-9c58-ab16c3ff9404",
+      "id": "901186dc-71ef-462a-ae91-2e9dff6c02d7",
       "createdAt": "2026-12-06T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -342,11 +342,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.2
+    "ms": 0.7
   },
   {
     "step": 8,
-    "time": "2026-12-16T12:58:15.781-05:00",
+    "time": "2026-12-16T14:44:06.096-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -359,11 +359,11 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 0.8
+    "ms": 0.5
   },
   {
     "step": 9,
-    "time": "2026-12-16T12:58:15.782-05:00",
+    "time": "2026-12-16T14:44:06.096-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders?page=0",
@@ -377,6 +377,6 @@
       "message": "El valor enviado no tiene un formato válido.",
       "field": "page"
     },
-    "ms": 1.1
+    "ms": 0.4
   }
 ]

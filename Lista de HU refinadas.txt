@@ -11,7 +11,7 @@ El sistema debe permitir al cliente visualizar los productos del catálogo, incl
 
 ### Criterios de aceptación
 
-1. Cuando el cliente consulta el catálogo, el sistema debe retornar el listado de productos con su identificador, nombre, descripción, precio y disponibilidad.
+1. Cuando el cliente consulta el catálogo, el sistema debe retornar el listado de productos con su identificador, nombre, descripción, precio, categoría y disponibilidad.
 2. El sistema debe mostrar un máximo de 5 productos por página y permitir navegar entre las páginas disponibles.
 3. Cuando un producto tiene stock igual a cero, debe mostrarse con disponibilidad **AGOTADO**.
 4. Cuando un producto tiene stock mayor a cero, debe mostrarse como disponible para la compra.

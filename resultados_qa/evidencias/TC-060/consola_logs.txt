@@ -1,12 +1,12 @@
-12:58:13.498 [preparación] POST /__test/reset -> 200  (14.7 ms)
-12:58:13.528 [preparación] POST /__test/token -> 200  (9.6 ms)
-12:58:13.543 [contrato] POST /v1/cart/items -> 200  (18.7 ms)
-12:58:13.568 [contrato] POST /v1/orders -> 201  (24.9 ms)
-12:58:13.594 [contrato] POST /v1/orders -> 200  (1.7 ms)
-12:58:13.596 [OK] Paso 1: HTTP: esperado 201; obtenido 201
-12:58:13.596 [OK] Paso 2: HTTP: esperado 200; obtenido 200
-12:58:13.596 [OK] Mismo id: esperado 99e9a523-8df2-4dc9-b5f9-aa07bfef7358; obtenido 99e9a523-8df2-4dc9-b5f9-aa07bfef7358
-12:58:13.597 [contrato] GET /v1/orders -> 200  (2.1 ms)
-12:58:13.600 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.600 [contrato] GET /v1/products/P01 -> 200  (1.6 ms)
-12:58:13.602 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.270 [preparación] POST /__test/reset -> 200  (16 ms)
+14:44:04.300 [preparación] POST /__test/token -> 200  (8.4 ms)
+14:44:04.313 [contrato] POST /v1/cart/items -> 200  (18 ms)
+14:44:04.336 [contrato] POST /v1/orders -> 201  (31.4 ms)
+14:44:04.368 [contrato] POST /v1/orders -> 200  (2.2 ms)
+14:44:04.371 [OK] Paso 1: HTTP: esperado 201; obtenido 201
+14:44:04.371 [OK] Paso 2: HTTP: esperado 200; obtenido 200
+14:44:04.371 [OK] Mismo id: esperado 0af30276-f67a-4886-9948-a97dc2cc13a6; obtenido 0af30276-f67a-4886-9948-a97dc2cc13a6
+14:44:04.371 [contrato] GET /v1/orders -> 200  (2.4 ms)
+14:44:04.374 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.375 [contrato] GET /v1/products/P01 -> 200  (1.1 ms)
+14:44:04.376 [OK] Stock de P01: esperado 9; obtenido 9

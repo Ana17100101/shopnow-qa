@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-02; HU-03 / AC-01
 - **Riesgo:** Condiciones para crear el pedido (P2)
-- **Tiempo:** 11 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Consultar GET /orders
 - **Datos de entrada:** expectedTotal=35.59; expectedPrices=P05:19.99; shippingAddress=D1
 - **Resultado esperado:** HTTP 422; code MINIMUM_NOT_REACHED; mensaje "El importe mínimo de compra es S/ 20.00."; no se crea el pedido

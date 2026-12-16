@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.804-05:00",
+    "time": "2026-12-16T14:44:06.110-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 4.8
+    "ms": 2.2
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.810-05:00",
+    "time": "2026-12-16T14:44:06.113-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -40,11 +40,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 4
+    "ms": 2.5
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.815-05:00",
+    "time": "2026-12-16T14:44:06.115-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products?category=juguetes&page=1",
@@ -58,6 +58,6 @@
       "totalItems": 0,
       "totalPages": 0
     },
-    "ms": 1.2
+    "ms": 0.9
   }
 ]

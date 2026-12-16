@@ -1,8 +1,8 @@
-12:58:15.004 [preparación] POST /__test/reset -> 200  (3.7 ms)
-12:58:15.010 [preparación] POST /__test/token -> 200  (1.2 ms)
-12:58:15.011 [contrato] POST /v1/orders -> 422 EMPTY_CART (1.2 ms)
-12:58:15.013 [OK] Respuesta: HTTP: esperado 422; obtenido 422
-12:58:15.013 [OK] Respuesta: code: esperado EMPTY_CART; obtenido EMPTY_CART
-12:58:15.013 [OK] Respuesta: message: esperado El carrito no contiene productos.; obtenido El carrito no contiene productos.
-12:58:15.013 [contrato] GET /v1/orders -> 200  (0.8 ms)
-12:58:15.014 [OK] Cantidad de pedidos de A: esperado 0; obtenido 0
+14:44:05.488 [preparación] POST /__test/reset -> 200  (2.5 ms)
+14:44:05.492 [preparación] POST /__test/token -> 200  (1 ms)
+14:44:05.493 [contrato] POST /v1/orders -> 422 EMPTY_CART (0.8 ms)
+14:44:05.494 [OK] Respuesta: HTTP: esperado 422; obtenido 422
+14:44:05.494 [OK] Respuesta: code: esperado EMPTY_CART; obtenido EMPTY_CART
+14:44:05.494 [OK] Respuesta: message: esperado El carrito no contiene productos.; obtenido El carrito no contiene productos.
+14:44:05.494 [contrato] GET /v1/orders -> 200  (0.5 ms)
+14:44:05.494 [OK] Cantidad de pedidos de A: esperado 0; obtenido 0

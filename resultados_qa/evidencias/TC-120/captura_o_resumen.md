@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-12; HU-03 / AC-22
 - **Riesgo:** Vencimiento a los 30 minutos (P1)
-- **Tiempo:** 19 ms
+- **Tiempo:** 16 ms
 - **Pasos:** 1. Adelantar el reloj e iniciar el pago. 2. Adelantar el reloj y ejecutar el proceso de vencimiento. 3. Consultar el pedido. 4. Consultar GET /products/P01
 - **Datos de entrada:** Pago iniciado a los 29 min 59 s; vencimiento ejecutado a los 30 min 1 s; pago sin resultado
 - **Resultado esperado:** status PENDIENTE; P01 con stock 8

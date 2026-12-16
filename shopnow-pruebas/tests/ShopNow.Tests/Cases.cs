@@ -20,7 +20,7 @@ public static class Cases
             t.Status(r, 200);
             t.Eq("Productos de la página", Range(1, 5), r.Ids());
             foreach (var i in r.Items)
-                foreach (var f in new[] { "id", "name", "description", "price", "stock", "availability" })
+                foreach (var f in new[] { "id", "name", "description", "price", "category", "stock", "availability" })
                     t.True($"{i["id"]} incluye {f}", i[f] is not null, "ausente");
             t.Eq("Nombre de P01", "Teclado", r["items.0.name"]);
         },

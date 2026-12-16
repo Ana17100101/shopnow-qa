@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-02
 - **Riesgo:** Cambios de precio o descuento (P1)
-- **Tiempo:** 13 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar POST /orders con el total anterior. 2. Consultar GET /cart/summary. 3. Enviar POST /orders con el total nuevo y otra clave
 - **Datos de entrada:** Paso 1: expectedTotal=130.00; expectedPrices=P01:100.00. Paso 3: expectedTotal=153.60; expectedPrices=P01:120.00; shippingAddress=D1 en ambos pasos
 - **Resultado esperado:** Paso 1: HTTP 409, code PRICE_CHANGED. Paso 2: total 153.60. Paso 3: HTTP 201, total 153.60

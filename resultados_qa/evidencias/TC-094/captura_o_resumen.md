@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-02
 - **Riesgo:** Condiciones para crear el pedido (P2)
-- **Tiempo:** 11 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar POST /orders sin el campo expectedPrices. 2. Consultar GET /orders
 - **Datos de entrada:** expectedTotal=130.00; expectedPrices: ausente; shippingAddress=D1
 - **Resultado esperado:** HTTP 400; code INVALID_PARAMETER; el historial sigue vacío

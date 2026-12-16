@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.970-05:00",
+    "time": "2026-12-16T14:44:05.457-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.2
+    "ms": 2.4
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.974-05:00",
+    "time": "2026-12-16T14:44:05.460-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1
+    "ms": 1.1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.975-05:00",
+    "time": "2026-12-16T14:44:05.462-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "989bfb06-4cd5-4862-b88d-94a3dc14962d"
+      "Idempotency-Key": "a99bec91-eeea-4a32-845d-d0fcc22d8acc"
     },
     "requestBody": {
       "productId": "P06",
@@ -58,17 +58,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.976-05:00",
+    "time": "2026-12-16T14:44:05.463-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "1cae8f72-1930-42c6-a19f-e524e2f8e3e0"
+      "Idempotency-Key": "22b56da4-2322-4e3a-a5dd-e0e5d2c9b7d8"
     },
     "requestBody": {
       "expectedPrices": [
@@ -86,10 +86,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "f3eab7a5-458d-4ec5-9abc-8f191259c932",
-      "createdAt": "2026-12-16T12:58:14.971-05:00",
+      "id": "d69263fe-13ba-4b93-878f-02ded97667e1",
+      "createdAt": "2026-12-16T14:44:05.458-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:14.971-05:00",
+      "expiresAt": "2026-12-16T15:14:05.458-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -117,6 +117,6 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.1
+    "ms": 1.2
   }
 ]

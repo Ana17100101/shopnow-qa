@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-11; HU-03 / AC-12
 - **Riesgo:** Vencimiento a los 30 minutos (P1)
-- **Tiempo:** 12 ms
+- **Tiempo:** 13 ms
 - **Pasos:** 1. Adelantar el reloj. 2. Consultar el pedido. 3. Consultar GET /products/P01
 - **Datos de entrada:** 30 min 0 s desde la creación
 - **Resultado esperado:** status CANCELADO; P01 con stock 10

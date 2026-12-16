@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.927-05:00",
+    "time": "2026-12-16T14:44:05.425-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.1
+    "ms": 2.5
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.932-05:00",
+    "time": "2026-12-16T14:44:05.428-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1
+    "ms": 1.1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.933-05:00",
+    "time": "2026-12-16T14:44:05.430-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "c8083b5a-cf57-43f7-8a5b-b68801648101"
+      "Idempotency-Key": "de58f85e-e6c7-442a-bce7-512839aedae2"
     },
     "requestBody": {
       "productId": "P04",
@@ -62,7 +62,7 @@
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.934-05:00",
+    "time": "2026-12-16T14:44:05.431-05:00",
     "kind": "contrato",
     "method": "PATCH",
     "url": "/v1/cart/items/P04",
@@ -78,11 +78,11 @@
       "message": "No hay stock suficiente.",
       "field": "quantity"
     },
-    "ms": 0.7
+    "ms": 0.9
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.935-05:00",
+    "time": "2026-12-16T14:44:05.432-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -103,6 +103,6 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.5
+    "ms": 0.6
   }
 ]

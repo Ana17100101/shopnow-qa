@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-16
 - **Riesgo:** Registro completo del pedido (P1)
-- **Tiempo:** 10 ms
+- **Tiempo:** 8 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Enviar GET /orders/{id del pedido creado}
 - **Datos de entrada:** expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D1
 - **Resultado esperado:** Paso 1: HTTP 201. Paso 2: HTTP 200; shippingAddress con addressLine "Av. Larco 123", district "Miraflores" y phone "987654321"

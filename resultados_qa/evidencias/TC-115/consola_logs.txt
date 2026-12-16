@@ -1,202 +1,202 @@
-12:58:13.879 [preparación] POST /__test/reset -> 200  (2.9 ms)
-12:58:13.882 [preparación] POST /__test/reset -> 200  (2.7 ms)
-12:58:13.886 [preparación] POST /__test/token -> 200  (1.1 ms)
-12:58:13.887 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
-12:58:13.888 [contrato] POST /v1/orders -> 201  (1.1 ms)
-12:58:13.889 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (2.6 ms)
-12:58:13.891 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.891 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.891 [contrato] GET /v1/orders -> 200  (1 ms)
-12:58:13.893 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.893 [contrato] GET /v1/products/P01 -> 200  (0.8 ms)
-12:58:13.894 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.894 [preparación] POST /__test/reset -> 200  (2.5 ms)
-12:58:13.896 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
-12:58:13.898 [contrato] POST /v1/orders -> 201  (1.1 ms)
-12:58:13.898 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
-12:58:13.899 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.899 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.899 [contrato] GET /v1/orders -> 200  (0.8 ms)
-12:58:13.900 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.900 [contrato] GET /v1/products/P01 -> 200  (0.6 ms)
-12:58:13.901 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.901 [preparación] POST /__test/reset -> 200  (2.4 ms)
-12:58:13.903 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
-12:58:13.904 [contrato] POST /v1/orders -> 201  (0.9 ms)
-12:58:13.904 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1.1 ms)
-12:58:13.905 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.905 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.905 [contrato] GET /v1/orders -> 200  (0.7 ms)
-12:58:13.906 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.906 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
-12:58:13.907 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.907 [preparación] POST /__test/reset -> 200  (2.6 ms)
-12:58:13.909 [contrato] POST /v1/cart/items -> 200  (1.3 ms)
-12:58:13.911 [contrato] POST /v1/orders -> 201  (1.3 ms)
-12:58:13.911 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1.2 ms)
-12:58:13.913 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.913 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.913 [contrato] GET /v1/orders -> 200  (1.1 ms)
-12:58:13.914 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.914 [contrato] GET /v1/products/P01 -> 200  (0.9 ms)
-12:58:13.915 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.915 [preparación] POST /__test/reset -> 200  (2.2 ms)
-12:58:13.917 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:13.919 [contrato] POST /v1/orders -> 201  (1.1 ms)
-12:58:13.919 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.8 ms)
-12:58:13.920 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.920 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.920 [contrato] GET /v1/orders -> 200  (0.6 ms)
-12:58:13.921 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.921 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
-12:58:13.921 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.921 [preparación] POST /__test/reset -> 200  (1.9 ms)
-12:58:13.923 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
-12:58:13.924 [contrato] POST /v1/orders -> 201  (0.6 ms)
-12:58:13.924 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
-12:58:13.925 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.925 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.925 [contrato] GET /v1/orders -> 200  (0.5 ms)
-12:58:13.925 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.925 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
-12:58:13.926 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.926 [preparación] POST /__test/reset -> 200  (1.9 ms)
-12:58:13.928 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
-12:58:13.929 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.7 ms)
-12:58:13.929 [contrato] POST /v1/orders -> 201  (0.8 ms)
-12:58:13.930 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.930 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.930 [contrato] GET /v1/orders -> 200  (0.6 ms)
-12:58:13.931 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.931 [contrato] GET /v1/products/P01 -> 200  (0.6 ms)
-12:58:13.931 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.931 [preparación] POST /__test/reset -> 200  (2.8 ms)
-12:58:13.934 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:13.935 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1 ms)
-12:58:13.936 [contrato] POST /v1/orders -> 201  (0.8 ms)
-12:58:13.937 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.937 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.937 [contrato] GET /v1/orders -> 200  (0.7 ms)
-12:58:13.938 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.938 [contrato] GET /v1/products/P01 -> 200  (0.6 ms)
-12:58:13.938 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.938 [preparación] POST /__test/reset -> 200  (2.5 ms)
-12:58:13.941 [contrato] POST /v1/cart/items -> 200  (1.3 ms)
-12:58:13.942 [contrato] POST /v1/orders -> 201  (1.2 ms)
-12:58:13.943 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1 ms)
-12:58:13.944 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.944 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.944 [contrato] GET /v1/orders -> 200  (0.7 ms)
-12:58:13.945 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.945 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
-12:58:13.945 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.945 [preparación] POST /__test/reset -> 200  (2.5 ms)
-12:58:13.948 [contrato] POST /v1/cart/items -> 200  (1.3 ms)
-12:58:13.950 [contrato] POST /v1/orders -> 201  (0.8 ms)
-12:58:13.950 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.7 ms)
-12:58:13.951 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.951 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.951 [contrato] GET /v1/orders -> 200  (0.4 ms)
-12:58:13.951 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.951 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
-12:58:13.952 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.952 [preparación] POST /__test/reset -> 200  (1.6 ms)
-12:58:13.953 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
-12:58:13.954 [contrato] POST /v1/orders -> 201  (0.7 ms)
-12:58:13.955 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.7 ms)
-12:58:13.955 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.955 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.955 [contrato] GET /v1/orders -> 200  (0.5 ms)
-12:58:13.956 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.956 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.956 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.956 [preparación] POST /__test/reset -> 200  (2.4 ms)
-12:58:13.959 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
-12:58:13.960 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.7 ms)
-12:58:13.960 [contrato] POST /v1/orders -> 201  (0.8 ms)
-12:58:13.961 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.961 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.961 [contrato] GET /v1/orders -> 200  (0.4 ms)
-12:58:13.961 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.961 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.962 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.962 [preparación] POST /__test/reset -> 200  (1.6 ms)
-12:58:13.963 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
-12:58:13.964 [contrato] POST /v1/orders -> 201  (0.5 ms)
-12:58:13.964 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.5 ms)
-12:58:13.965 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.965 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.965 [contrato] GET /v1/orders -> 200  (0.3 ms)
-12:58:13.965 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.965 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.965 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.965 [preparación] POST /__test/reset -> 200  (1.3 ms)
-12:58:13.967 [contrato] POST /v1/cart/items -> 200  (0.4 ms)
-12:58:13.967 [contrato] POST /v1/orders -> 201  (0.4 ms)
-12:58:13.967 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.5 ms)
-12:58:13.968 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.968 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.968 [contrato] GET /v1/orders -> 200  (0.4 ms)
-12:58:13.968 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.968 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.969 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.969 [preparación] POST /__test/reset -> 200  (1.7 ms)
-12:58:13.970 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
-12:58:13.971 [contrato] POST /v1/orders -> 201  (0.5 ms)
-12:58:13.971 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.4 ms)
-12:58:13.972 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.972 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.972 [contrato] GET /v1/orders -> 200  (0.3 ms)
-12:58:13.972 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.972 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.972 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.972 [preparación] POST /__test/reset -> 200  (2 ms)
-12:58:13.975 [contrato] POST /v1/cart/items -> 200  (0.4 ms)
-12:58:13.975 [contrato] POST /v1/orders -> 201  (0.4 ms)
-12:58:13.975 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.5 ms)
-12:58:13.976 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.976 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.976 [contrato] GET /v1/orders -> 200  (0.4 ms)
-12:58:13.976 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.976 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.977 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.977 [preparación] POST /__test/reset -> 200  (1.6 ms)
-12:58:13.978 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
-12:58:13.979 [contrato] POST /v1/orders -> 201  (0.4 ms)
-12:58:13.979 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.5 ms)
-12:58:13.980 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.980 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.980 [contrato] GET /v1/orders -> 200  (0.3 ms)
-12:58:13.980 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.980 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.981 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.981 [preparación] POST /__test/reset -> 200  (1.4 ms)
-12:58:13.982 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
-12:58:13.983 [contrato] POST /v1/orders -> 201  (0.5 ms)
-12:58:13.983 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.5 ms)
-12:58:13.983 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.983 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.983 [contrato] GET /v1/orders -> 200  (0.3 ms)
-12:58:13.984 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.984 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
-12:58:13.984 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.984 [preparación] POST /__test/reset -> 200  (2.2 ms)
-12:58:13.987 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:13.988 [contrato] POST /v1/orders -> 201  (1.1 ms)
-12:58:13.988 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
-12:58:13.989 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.989 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.989 [contrato] GET /v1/orders -> 200  (0.6 ms)
-12:58:13.990 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.990 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
-12:58:13.990 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.990 [preparación] POST /__test/reset -> 200  (2.1 ms)
-12:58:13.993 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
-12:58:13.994 [contrato] POST /v1/orders -> 201  (1.1 ms)
-12:58:13.994 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
-12:58:13.995 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
-12:58:13.995 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
-12:58:13.995 [contrato] GET /v1/orders -> 200  (0.5 ms)
-12:58:13.996 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.996 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
-12:58:13.996 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.609 [preparación] POST /__test/reset -> 200  (3.2 ms)
+14:44:04.614 [preparación] POST /__test/reset -> 200  (3.3 ms)
+14:44:04.618 [preparación] POST /__test/token -> 200  (1 ms)
+14:44:04.620 [contrato] POST /v1/cart/items -> 200  (1 ms)
+14:44:04.621 [contrato] POST /v1/orders -> 201  (1 ms)
+14:44:04.621 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1.7 ms)
+14:44:04.623 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.623 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.623 [contrato] GET /v1/orders -> 200  (0.6 ms)
+14:44:04.623 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.623 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.624 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.624 [preparación] POST /__test/reset -> 200  (1.6 ms)
+14:44:04.626 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:04.626 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:04.627 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1 ms)
+14:44:04.628 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.628 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.628 [contrato] GET /v1/orders -> 200  (0.7 ms)
+14:44:04.628 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.628 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
+14:44:04.629 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.629 [preparación] POST /__test/reset -> 200  (1.7 ms)
+14:44:04.631 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:04.631 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:04.632 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.8 ms)
+14:44:04.632 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.632 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.632 [contrato] GET /v1/orders -> 200  (0.6 ms)
+14:44:04.633 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.633 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.634 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.634 [preparación] POST /__test/reset -> 200  (1.6 ms)
+14:44:04.635 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+14:44:04.636 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
+14:44:04.636 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:04.637 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.637 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.637 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.638 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.638 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.638 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.638 [preparación] POST /__test/reset -> 200  (1.5 ms)
+14:44:04.640 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:04.641 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.6 ms)
+14:44:04.640 [contrato] POST /v1/orders -> 201  (0.7 ms)
+14:44:04.641 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.641 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.641 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.642 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.642 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
+14:44:04.642 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.642 [preparación] POST /__test/reset -> 200  (1.4 ms)
+14:44:04.644 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:04.645 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
+14:44:04.644 [contrato] POST /v1/orders -> 201  (1.1 ms)
+14:44:04.646 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.646 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.646 [contrato] GET /v1/orders -> 200  (0.7 ms)
+14:44:04.646 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.646 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
+14:44:04.647 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.647 [preparación] POST /__test/reset -> 200  (1.7 ms)
+14:44:04.649 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:04.650 [contrato] POST /v1/orders -> 201  (0.7 ms)
+14:44:04.650 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.6 ms)
+14:44:04.651 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.651 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.651 [contrato] GET /v1/orders -> 200  (0.5 ms)
+14:44:04.651 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.651 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.652 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.652 [preparación] POST /__test/reset -> 200  (2 ms)
+14:44:04.654 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+14:44:04.655 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:04.655 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
+14:44:04.656 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.656 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.656 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.656 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.656 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.657 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.657 [preparación] POST /__test/reset -> 200  (1.5 ms)
+14:44:04.658 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:04.659 [contrato] POST /v1/orders -> 201  (0.6 ms)
+14:44:04.659 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
+14:44:04.660 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.660 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.660 [contrato] GET /v1/orders -> 200  (0.5 ms)
+14:44:04.661 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.661 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
+14:44:04.661 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.661 [preparación] POST /__test/reset -> 200  (1.8 ms)
+14:44:04.663 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:04.664 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:04.664 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.7 ms)
+14:44:04.665 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.665 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.665 [contrato] GET /v1/orders -> 200  (0.5 ms)
+14:44:04.665 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.665 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.666 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.666 [preparación] POST /__test/reset -> 200  (1.5 ms)
+14:44:04.667 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:04.668 [contrato] POST /v1/orders -> 201  (0.7 ms)
+14:44:04.668 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.7 ms)
+14:44:04.669 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.669 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.669 [contrato] GET /v1/orders -> 200  (0.8 ms)
+14:44:04.670 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.670 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
+14:44:04.670 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.670 [preparación] POST /__test/reset -> 200  (1.7 ms)
+14:44:04.672 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:04.673 [contrato] POST /v1/orders -> 201  (0.7 ms)
+14:44:04.673 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.6 ms)
+14:44:04.674 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.674 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.674 [contrato] GET /v1/orders -> 200  (0.6 ms)
+14:44:04.675 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.675 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.675 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.675 [preparación] POST /__test/reset -> 200  (1.6 ms)
+14:44:04.677 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:04.678 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1 ms)
+14:44:04.677 [contrato] POST /v1/orders -> 201  (1.1 ms)
+14:44:04.679 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.679 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.679 [contrato] GET /v1/orders -> 200  (1 ms)
+14:44:04.680 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.680 [contrato] GET /v1/products/P01 -> 200  (0.7 ms)
+14:44:04.681 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.681 [preparación] POST /__test/reset -> 200  (1.8 ms)
+14:44:04.683 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:04.683 [contrato] POST /v1/orders -> 201  (0.7 ms)
+14:44:04.684 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.6 ms)
+14:44:04.684 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.684 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.684 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.685 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.685 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.685 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.685 [preparación] POST /__test/reset -> 200  (2.6 ms)
+14:44:04.688 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:04.689 [contrato] POST /v1/orders -> 201  (0.7 ms)
+14:44:04.689 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
+14:44:04.690 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.690 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.690 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.690 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.690 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
+14:44:04.691 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.691 [preparación] POST /__test/reset -> 200  (1.5 ms)
+14:44:04.692 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:04.693 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.6 ms)
+14:44:04.693 [contrato] POST /v1/orders -> 201  (0.9 ms)
+14:44:04.694 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.694 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.694 [contrato] GET /v1/orders -> 200  (0.8 ms)
+14:44:04.695 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.695 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.696 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.696 [preparación] POST /__test/reset -> 200  (2 ms)
+14:44:04.698 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:04.698 [contrato] POST /v1/orders -> 201  (0.5 ms)
+14:44:04.699 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.6 ms)
+14:44:04.699 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.699 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.699 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.700 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.700 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
+14:44:04.700 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.700 [preparación] POST /__test/reset -> 200  (1.5 ms)
+14:44:04.701 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:04.702 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:04.702 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
+14:44:04.703 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.703 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.703 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.704 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.704 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:04.704 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.704 [preparación] POST /__test/reset -> 200  (1.5 ms)
+14:44:04.706 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:04.706 [contrato] POST /v1/orders -> 201  (0.6 ms)
+14:44:04.706 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (0.9 ms)
+14:44:04.707 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.707 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.707 [contrato] GET /v1/orders -> 200  (0.4 ms)
+14:44:04.708 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.708 [contrato] GET /v1/products/P01 -> 200  (0.3 ms)
+14:44:04.708 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.708 [preparación] POST /__test/reset -> 200  (1.8 ms)
+14:44:04.710 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+14:44:04.711 [contrato] POST /v1/orders -> 409 PENDING_ORDER_EXISTS (1 ms)
+14:44:04.711 [contrato] POST /v1/orders -> 201  (1.2 ms)
+14:44:04.712 [OK] Códigos HTTP: esperado 201, 409; obtenido 201, 409
+14:44:04.712 [OK] code del rechazo: esperado PENDING_ORDER_EXISTS; obtenido PENDING_ORDER_EXISTS
+14:44:04.712 [contrato] GET /v1/orders -> 200  (0.8 ms)
+14:44:04.713 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.713 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
+14:44:04.714 [OK] Stock de P01: esperado 9; obtenido 9

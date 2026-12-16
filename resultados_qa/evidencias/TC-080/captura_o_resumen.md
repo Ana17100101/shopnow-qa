@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-04 / AC-05
 - **Riesgo:** Consultas vacías, inválidas o inexistentes (P4)
-- **Tiempo:** 14 ms
+- **Tiempo:** 13 ms
 - **Pasos:** 1. Enviar GET /orders
 - **Datos de entrada:** page=0
 - **Resultado esperado:** HTTP 400; code INVALID_PARAMETER

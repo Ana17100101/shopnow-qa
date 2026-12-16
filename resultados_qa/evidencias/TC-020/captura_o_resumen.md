@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-04
 - **Riesgo:** Casos poco frecuentes del carrito (P3)
-- **Tiempo:** 7 ms
+- **Tiempo:** 6 ms
 - **Pasos:** 1. Enviar POST /cart/items. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P99999999, quantity=1
 - **Resultado esperado:** HTTP 404; code PRODUCT_NOT_FOUND; el carrito sigue vacío

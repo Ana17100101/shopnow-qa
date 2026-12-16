@@ -1,14 +1,14 @@
-12:58:14.199 [preparación] POST /__test/reset -> 200  (3.9 ms)
-12:58:14.204 [preparación] POST /__test/token -> 200  (1 ms)
-12:58:14.205 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
-12:58:14.205 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
-12:58:14.206 [contrato] POST /v1/orders -> 201  (0.9 ms)
-12:58:14.207 [OK] Respuesta: HTTP: esperado 201; obtenido 201
-12:58:14.207 [OK] El id es un UUID: esperado se cumple; obtenido se cumple
-12:58:14.207 [OK] Estado: esperado PENDIENTE; obtenido PENDIENTE
-12:58:14.207 [OK] Productos: esperado P01×2, P03×1; obtenido P01×2, P03×1
-12:58:14.208 [OK] subtotal: esperado 240.00; obtenido 240.00
-12:58:14.208 [OK] discount: esperado 4.00; obtenido 4.00
-12:58:14.208 [OK] igv: esperado 42.48; obtenido 42.48
-12:58:14.208 [OK] shipping: esperado 0.00; obtenido 0.00
-12:58:14.208 [OK] total: esperado 278.48; obtenido 278.48
+14:44:04.880 [preparación] POST /__test/reset -> 200  (2.5 ms)
+14:44:04.883 [preparación] POST /__test/token -> 200  (1.2 ms)
+14:44:04.884 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
+14:44:04.886 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
+14:44:04.887 [contrato] POST /v1/orders -> 201  (1.4 ms)
+14:44:04.889 [OK] Respuesta: HTTP: esperado 201; obtenido 201
+14:44:04.889 [OK] El id es un UUID: esperado se cumple; obtenido se cumple
+14:44:04.889 [OK] Estado: esperado PENDIENTE; obtenido PENDIENTE
+14:44:04.889 [OK] Productos: esperado P01×2, P03×1; obtenido P01×2, P03×1
+14:44:04.889 [OK] subtotal: esperado 240.00; obtenido 240.00
+14:44:04.889 [OK] discount: esperado 4.00; obtenido 4.00
+14:44:04.889 [OK] igv: esperado 42.48; obtenido 42.48
+14:44:04.889 [OK] shipping: esperado 0.00; obtenido 0.00
+14:44:04.889 [OK] total: esperado 278.48; obtenido 278.48

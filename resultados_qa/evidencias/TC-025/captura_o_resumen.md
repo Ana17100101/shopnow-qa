@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-03; HU-02A / AC-04
 - **Riesgo:** Límites de cantidad (P3)
-- **Tiempo:** 9 ms
+- **Tiempo:** 6 ms
 - **Pasos:** 1. Enviar PATCH /cart/items/P01. 2. Consultar GET /cart
 - **Datos de entrada:** quantity=6
 - **Resultado esperado:** HTTP 422; code MAX_QUANTITY_EXCEEDED; P01 conserva quantity 2

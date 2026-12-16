@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-10
 - **Riesgo:** Consultas vacías, inválidas o inexistentes (P4)
-- **Tiempo:** 8 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar GET /orders/00000000-0000-4000-8000-000000000000
 - **Datos de entrada:** orderId=00000000-0000-4000-8000-000000000000
 - **Resultado esperado:** HTTP 404; code ORDER_NOT_FOUND; mensaje "El pedido no fue encontrado."

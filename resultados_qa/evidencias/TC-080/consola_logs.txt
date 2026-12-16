@@ -1,11 +1,11 @@
-12:58:15.769 [preparación] POST /__test/reset -> 200  (3.5 ms)
-12:58:15.773 [preparación] POST /__test/orders -> 200  (1.4 ms)
-12:58:15.775 [preparación] POST /__test/orders -> 200  (1.1 ms)
-12:58:15.776 [preparación] POST /__test/orders -> 200  (1 ms)
-12:58:15.777 [preparación] POST /__test/orders -> 200  (1 ms)
-12:58:15.778 [preparación] POST /__test/orders -> 200  (1.1 ms)
-12:58:15.780 [preparación] POST /__test/orders -> 200  (1.2 ms)
-12:58:15.781 [preparación] POST /__test/token -> 200  (0.8 ms)
-12:58:15.782 [contrato] GET /v1/orders?page=0 -> 400 INVALID_PARAMETER (1.1 ms)
-12:58:15.783 [OK] Respuesta: HTTP: esperado 400; obtenido 400
-12:58:15.783 [OK] Respuesta: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER
+14:44:06.083 [preparación] POST /__test/reset -> 200  (3.6 ms)
+14:44:06.088 [preparación] POST /__test/orders -> 200  (1.4 ms)
+14:44:06.090 [preparación] POST /__test/orders -> 200  (0.9 ms)
+14:44:06.091 [preparación] POST /__test/orders -> 200  (0.8 ms)
+14:44:06.092 [preparación] POST /__test/orders -> 200  (1 ms)
+14:44:06.093 [preparación] POST /__test/orders -> 200  (1.9 ms)
+14:44:06.095 [preparación] POST /__test/orders -> 200  (0.7 ms)
+14:44:06.096 [preparación] POST /__test/token -> 200  (0.5 ms)
+14:44:06.096 [contrato] GET /v1/orders?page=0 -> 400 INVALID_PARAMETER (0.4 ms)
+14:44:06.097 [OK] Respuesta: HTTP: esperado 400; obtenido 400
+14:44:06.097 [OK] Respuesta: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER

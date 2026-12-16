@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.979-05:00",
+    "time": "2026-12-16T14:44:05.467-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -16,7 +16,7 @@
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.983-05:00",
+    "time": "2026-12-16T14:44:05.471-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.4
+    "ms": 1.1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.985-05:00",
+    "time": "2026-12-16T14:44:05.472-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "215bd3c3-f488-4aab-a5f1-740e29d2f384"
+      "Idempotency-Key": "fd09365b-ec9c-493a-acf6-31608c504d11"
     },
     "requestBody": {
       "productId": "P07",
@@ -58,17 +58,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.4
+    "ms": 1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.986-05:00",
+    "time": "2026-12-16T14:44:05.474-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "b6051589-51a6-4a4e-b3f1-67dd4b0314b4"
+      "Idempotency-Key": "d2f2fc09-f9bf-4f51-a121-2a79ac44f3de"
     },
     "requestBody": {
       "expectedPrices": [
@@ -86,10 +86,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "5b465bbe-7eaf-4bc4-a4a2-899a3446ef04",
-      "createdAt": "2026-12-16T12:58:14.980-05:00",
+      "id": "b75ee7e0-b8b9-4cfc-aea1-23a8bd6ed36b",
+      "createdAt": "2026-12-16T14:44:05.468-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:14.980-05:00",
+      "expiresAt": "2026-12-16T15:14:05.468-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -117,6 +117,6 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.8
+    "ms": 1.3
   }
 ]

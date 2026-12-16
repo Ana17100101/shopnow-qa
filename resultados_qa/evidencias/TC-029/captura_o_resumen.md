@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-06
 - **Riesgo:** Acceso a datos de otro cliente (P1)
-- **Tiempo:** 13 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar GET /cart con la credencial de B
 - **Datos de entrada:** Cliente luis.rojas@dominio.com
 - **Resultado esperado:** HTTP 200; contiene solo P03 con quantity 1; no aparece P01

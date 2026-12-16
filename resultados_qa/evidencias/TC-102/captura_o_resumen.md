@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-16
 - **Riesgo:** Longitud máxima de la dirección (P3)
-- **Tiempo:** 10 ms
+- **Tiempo:** 12 ms
 - **Pasos:** 1. Enviar POST /orders
 - **Datos de entrada:** expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=letra "A" repetida 150 veces, district="Miraflores", phone="987654321"
 - **Resultado esperado:** HTTP 201; el pedido guarda los 150 caracteres

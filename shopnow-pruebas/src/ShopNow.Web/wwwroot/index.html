@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+  <title>ShopNow</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4a45'/%3E%3Cpath d='M8 11h16l-2 13H10zM12 11a4 4 0 0 1 8 0' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="#/">Shop<span>Now</span></a>
+      <nav aria-label="Principal">
+        <a href="#/" data-nav="catalogo">Catálogo</a>
+        <a href="#/pedidos" data-nav="pedidos">Mis pedidos</a>
+        <a href="#/carrito" data-nav="carrito">Carrito <span class="count" id="count" hidden></span></a>
+      </nav>
+      <label class="who">Comprando como <select id="customer"></select></label>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1"></main>
+  <footer class="wrap">Tienda de demostración. Los clientes, los pagos y los envíos son ficticios.</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

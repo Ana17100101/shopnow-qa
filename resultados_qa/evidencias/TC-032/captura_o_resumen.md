@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-07
 - **Riesgo:** Stock en el carrito (P2)
-- **Tiempo:** 10 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Agregar P01. 2. Consultar GET /products/P01. 3. Eliminar P01 del carrito. 4. Consultar GET /products/P01
 - **Datos de entrada:** productId=P01, quantity=5
 - **Resultado esperado:** El stock de P01 es 10 en los pasos 2 y 4

@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 14 ms
+- **Tiempo:** 9 ms
 - **Resultado esperado:** El carrito tiene 2 unidades, no 4
 - **Resultado obtenido:** POST /cart/items → 200; POST /cart/items → 200; GET /cart → 200. 3 de 3 comprobaciones correctas
 

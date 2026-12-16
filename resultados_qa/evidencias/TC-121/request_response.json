@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.759-05:00",
+    "time": "2026-12-16T14:44:05.304-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.3
+    "ms": 3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.762-05:00",
+    "time": "2026-12-16T14:44:05.308-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 0.8
+    "ms": 1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.763-05:00",
+    "time": "2026-12-16T14:44:05.309-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "cb15e3eb-2021-4799-ab1f-c0ac29bea937"
+      "Idempotency-Key": "2d87c514-d4e0-4cb9-9fa4-dc44efd01a9d"
     },
     "requestBody": {
       "productId": "P01",
@@ -58,17 +58,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1
+    "ms": 0.9
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.764-05:00",
+    "time": "2026-12-16T14:44:05.310-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "6fdee281-31bc-4a31-829a-31d06dcec812"
+      "Idempotency-Key": "5f54e7f3-a75b-46c6-9381-b6133a802574"
     },
     "requestBody": {
       "expectedPrices": [
@@ -86,10 +86,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "673207df-a99b-441f-a291-07c620d9b398",
-      "createdAt": "2026-12-16T12:58:14.759-05:00",
+      "id": "67504674-fcf2-4703-8c6c-0d29a7bccb9e",
+      "createdAt": "2026-12-16T14:44:05.305-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:14.759-05:00",
+      "expiresAt": "2026-12-16T15:14:05.305-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -117,11 +117,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.1
+    "ms": 1
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.766-05:00",
+    "time": "2026-12-16T14:44:05.311-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -139,11 +139,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.7
+    "ms": 0.6
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:14.766-05:00",
+    "time": "2026-12-16T14:44:05.312-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/clock",
@@ -157,20 +157,20 @@
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:14.767-05:00",
+    "time": "2026-12-16T14:44:05.313-05:00",
     "kind": "preparación",
     "method": "POST",
-    "url": "/__test/orders/673207df-a99b-441f-a291-07c620d9b398/payment",
+    "url": "/__test/orders/67504674-fcf2-4703-8c6c-0d29a7bccb9e/payment",
     "headers": {},
     "requestBody": {
       "action": "start"
     },
     "status": 200,
     "responseBody": {
-      "id": "673207df-a99b-441f-a291-07c620d9b398",
-      "createdAt": "2026-12-16T12:58:14.759-05:00",
+      "id": "67504674-fcf2-4703-8c6c-0d29a7bccb9e",
+      "createdAt": "2026-12-16T14:44:05.305-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:14.759-05:00",
+      "expiresAt": "2026-12-16T15:14:05.305-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -202,7 +202,7 @@
   },
   {
     "step": 8,
-    "time": "2026-12-16T12:58:14.768-05:00",
+    "time": "2026-12-16T14:44:05.314-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/clock",
@@ -212,22 +212,22 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 0.7
+    "ms": 0.6
   },
   {
     "step": 9,
-    "time": "2026-12-16T12:58:14.769-05:00",
+    "time": "2026-12-16T14:44:05.314-05:00",
     "kind": "preparación",
     "method": "POST",
-    "url": "/__test/orders/673207df-a99b-441f-a291-07c620d9b398/payment",
+    "url": "/__test/orders/67504674-fcf2-4703-8c6c-0d29a7bccb9e/payment",
     "headers": {},
     "requestBody": {
       "action": "approve"
     },
     "status": 200,
     "responseBody": {
-      "id": "673207df-a99b-441f-a291-07c620d9b398",
-      "createdAt": "2026-12-16T12:58:14.759-05:00",
+      "id": "67504674-fcf2-4703-8c6c-0d29a7bccb9e",
+      "createdAt": "2026-12-16T14:44:05.305-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
       "customer": {
@@ -257,11 +257,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1
+    "ms": 0.6
   },
   {
     "step": 10,
-    "time": "2026-12-16T12:58:14.770-05:00",
+    "time": "2026-12-16T14:44:05.315-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/expire",
@@ -271,22 +271,22 @@
     "responseBody": {
       "cancelled": 0
     },
-    "ms": 0.7
+    "ms": 0.4
   },
   {
     "step": 11,
-    "time": "2026-12-16T12:58:14.771-05:00",
+    "time": "2026-12-16T14:44:05.315-05:00",
     "kind": "contrato",
     "method": "GET",
-    "url": "/v1/orders/673207df-a99b-441f-a291-07c620d9b398",
+    "url": "/v1/orders/67504674-fcf2-4703-8c6c-0d29a7bccb9e",
     "headers": {
       "Authorization": "Bearer *** (cliente A)"
     },
     "requestBody": null,
     "status": 200,
     "responseBody": {
-      "id": "673207df-a99b-441f-a291-07c620d9b398",
-      "createdAt": "2026-12-16T12:58:14.759-05:00",
+      "id": "67504674-fcf2-4703-8c6c-0d29a7bccb9e",
+      "createdAt": "2026-12-16T14:44:05.305-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
       "customer": {
@@ -316,11 +316,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1
+    "ms": 0.4
   },
   {
     "step": 12,
-    "time": "2026-12-16T12:58:14.772-05:00",
+    "time": "2026-12-16T14:44:05.316-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -338,6 +338,6 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.5
+    "ms": 0.3
   }
 ]

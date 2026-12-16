@@ -1,14 +1,14 @@
-12:58:15.535 [preparación] POST /__test/reset -> 200  (3.6 ms)
-12:58:15.541 [preparación] POST /__test/clock -> 200  (1.1 ms)
-12:58:15.542 [preparación] POST /__test/token -> 200  (0.6 ms)
-12:58:15.543 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
-12:58:15.543 [contrato] POST /v1/orders -> 201  (0.7 ms)
-12:58:15.544 [OK] Precondición: pedido creado: esperado 201; obtenido 201
-12:58:15.544 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
-12:58:15.545 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:15.545 [contrato] GET /v1/orders?page=1 -> 200  (0.6 ms)
-12:58:15.545 [OK] Respuesta: HTTP: esperado 200; obtenido 200
-12:58:15.545 [OK] id: esperado ab9374fe-9974-4359-8f30-730237e1bad5; obtenido ab9374fe-9974-4359-8f30-730237e1bad5
-12:58:15.547 [OK] createdAt: esperado 12/10/2026 15:30:00; obtenido 12/10/2026 15:30:00
-12:58:15.547 [OK] Total: esperado 130.00; obtenido 130.00
-12:58:15.547 [OK] Estado: esperado PENDIENTE; obtenido PENDIENTE
+14:44:05.908 [preparación] POST /__test/reset -> 200  (2.2 ms)
+14:44:05.911 [preparación] POST /__test/clock -> 200  (0.9 ms)
+14:44:05.912 [preparación] POST /__test/token -> 200  (0.8 ms)
+14:44:05.913 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+14:44:05.914 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:05.915 [OK] Precondición: pedido creado: esperado 201; obtenido 201
+14:44:05.915 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
+14:44:05.916 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:05.916 [contrato] GET /v1/orders?page=1 -> 200  (1.1 ms)
+14:44:05.917 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+14:44:05.917 [OK] id: esperado 8e0bd2b6-8f3b-4f77-a855-50332af95236; obtenido 8e0bd2b6-8f3b-4f77-a855-50332af95236
+14:44:05.918 [OK] createdAt: esperado 12/10/2026 15:30:00; obtenido 12/10/2026 15:30:00
+14:44:05.918 [OK] Total: esperado 130.00; obtenido 130.00
+14:44:05.918 [OK] Estado: esperado PENDIENTE; obtenido PENDIENTE

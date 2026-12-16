@@ -1,12 +1,12 @@
-12:58:15.567 [preparación] POST /__test/reset -> 200  (2.9 ms)
-12:58:15.572 [preparación] POST /__test/orders -> 200  (1.4 ms)
-12:58:15.574 [preparación] POST /__test/orders -> 200  (1.1 ms)
-12:58:15.575 [preparación] POST /__test/orders -> 200  (0.9 ms)
-12:58:15.576 [preparación] POST /__test/orders -> 200  (0.6 ms)
-12:58:15.577 [preparación] POST /__test/orders -> 200  (0.5 ms)
-12:58:15.578 [preparación] POST /__test/token -> 200  (0.7 ms)
-12:58:15.578 [contrato] GET /v1/orders?page=1 -> 200  (0.8 ms)
-12:58:15.579 [OK] Respuesta: HTTP: esperado 200; obtenido 200
-12:58:15.579 [OK] Pedidos mostrados: esperado 5; obtenido 5
-12:58:15.579 [OK] totalItems: esperado 5; obtenido 5
-12:58:15.579 [OK] totalPages: esperado 1; obtenido 1
+14:44:05.933 [preparación] POST /__test/reset -> 200  (2.4 ms)
+14:44:05.937 [preparación] POST /__test/orders -> 200  (1.5 ms)
+14:44:05.939 [preparación] POST /__test/orders -> 200  (1.2 ms)
+14:44:05.940 [preparación] POST /__test/orders -> 200  (0.9 ms)
+14:44:05.941 [preparación] POST /__test/orders -> 200  (0.9 ms)
+14:44:05.942 [preparación] POST /__test/orders -> 200  (0.7 ms)
+14:44:05.943 [preparación] POST /__test/token -> 200  (0.6 ms)
+14:44:05.944 [contrato] GET /v1/orders?page=1 -> 200  (0.7 ms)
+14:44:05.945 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+14:44:05.945 [OK] Pedidos mostrados: esperado 5; obtenido 5
+14:44:05.945 [OK] totalItems: esperado 5; obtenido 5
+14:44:05.945 [OK] totalPages: esperado 1; obtenido 1

@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.952-05:00",
+    "time": "2026-12-16T14:44:06.198-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.8
+    "ms": 3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.956-05:00",
+    "time": "2026-12-16T14:44:06.203-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,11 +29,11 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 0.6
+    "ms": 1.2
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.956-05:00",
+    "time": "2026-12-16T14:44:06.203-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -46,17 +46,39 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.1
+    "ms": 0.8
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.957-05:00",
+    "time": "2026-12-16T14:44:06.204-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "3431b878-1adc-4466-b15a-31d53b3e14b7"
+      "Idempotency-Key": "4f9626f8-acd7-40a1-a55a-2c3ce153aab2"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 3
+    },
+    "status": 422,
+    "responseBody": {
+      "code": "MAX_QUANTITY_EXCEEDED",
+      "message": "Puedes comprar hasta 5 unidades del mismo producto.",
+      "field": "quantity"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T14:44:06.204-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "d630c15c-3358-4140-b984-77456cc219f6"
     },
     "requestBody": {
       "productId": "P01",
@@ -75,33 +97,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
-  },
-  {
-    "step": 5,
-    "time": "2026-12-16T12:58:15.957-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "781eb9b9-77f3-4721-8e7e-45a430c22168"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 3
-    },
-    "status": 422,
-    "responseBody": {
-      "code": "MAX_QUANTITY_EXCEEDED",
-      "message": "Puedes comprar hasta 5 unidades del mismo producto.",
-      "field": "quantity"
-    },
-    "ms": 0.9
+    "ms": 1.2
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:15.958-05:00",
+    "time": "2026-12-16T14:44:06.206-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",

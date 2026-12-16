@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-01
 - **Riesgo:** Condiciones para crear el pedido (P2)
-- **Tiempo:** 9 ms
+- **Tiempo:** 6 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Consultar GET /orders
 - **Datos de entrada:** expectedTotal=0.00; expectedPrices=[]; shippingAddress=D1
 - **Resultado esperado:** HTTP 422; code EMPTY_CART; mensaje "El carrito no contiene productos."; el historial sigue vacío

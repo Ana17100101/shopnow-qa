@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 19 ms
+- **Tiempo:** 13 ms
 - **Resultado esperado:** expiresAt equivale a las 00:15 del día siguiente, hora de Perú
 - **Resultado obtenido:** POST /cart/items → 200; POST /orders → 201; GET /orders/{id} → 200; GET /orders/{id} → 200. 4 de 4 comprobaciones correctas
 

@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 18 ms
+- **Tiempo:** 8 ms
 - **Resultado esperado:** El texto guardado es igual al enviado
 - **Resultado obtenido:** POST /cart/items → 200; POST /orders → 201; GET /orders/{id} → 200. 2 de 2 comprobaciones correctas
 

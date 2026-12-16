@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-16
 - **Riesgo:** Longitud máxima de la dirección (P3)
-- **Tiempo:** 13 ms
+- **Tiempo:** 8 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Consultar GET /orders. 3. Consultar GET /products/P01
 - **Datos de entrada:** expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=letra "A" repetida 151 veces, district="Miraflores", phone="987654321"
 - **Resultado esperado:** HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10

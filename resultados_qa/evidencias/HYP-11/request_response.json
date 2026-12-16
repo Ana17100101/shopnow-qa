@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:16.104-05:00",
+    "time": "2026-12-16T14:44:06.298-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.8
+    "ms": 2.3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:16.110-05:00",
+    "time": "2026-12-16T14:44:06.302-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,63 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.3
+    "ms": 1.2
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:16.111-05:00",
+    "time": "2026-12-16T14:44:06.303-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "8fe78276-e43d-4209-94ab-aea4ca170669"
-    },
-    "requestBody": {
-      "productId": "P21",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P21",
-          "name": "Taza",
-          "quantity": 1,
-          "unitPrice": "60.00",
-          "subtotal": "60.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1.5
-  },
-  {
-    "step": 4,
-    "time": "2026-12-16T12:58:16.113-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/token",
-    "headers": {},
-    "requestBody": {
-      "customer": "B",
-      "minutes": 120
-    },
-    "status": 200,
-    "responseBody": {
-      "token": "***"
-    },
-    "ms": 1.3
-  },
-  {
-    "step": 5,
-    "time": "2026-12-16T12:58:16.115-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente B)",
-      "Idempotency-Key": "69bc2b67-7c97-420e-a04f-af7f0ef94ce4"
+      "Idempotency-Key": "455ea602-4fcc-4086-9da6-c739a445754b"
     },
     "requestBody": {
       "productId": "P21",
@@ -107,14 +61,60 @@
     "ms": 1
   },
   {
+    "step": 4,
+    "time": "2026-12-16T14:44:06.305-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "B",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T14:44:06.306-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "4785d2db-c86d-4638-b270-62ce6b709b87"
+    },
+    "requestBody": {
+      "productId": "P21",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P21",
+          "name": "Taza",
+          "quantity": 1,
+          "unitPrice": "60.00",
+          "subtotal": "60.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.8
+  },
+  {
     "step": 6,
-    "time": "2026-12-16T12:58:16.116-05:00",
+    "time": "2026-12-16T14:44:06.307-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "995bae00-e4db-47ad-88c0-8b56112118db"
+      "Idempotency-Key": "695f32d0-3ede-449f-a543-689fca41a720"
     },
     "requestBody": {
       "expectedPrices": [
@@ -132,10 +132,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "9ea96dbe-a4da-4f00-a825-8d35aee2a878",
-      "createdAt": "2026-12-16T12:58:16.105-05:00",
+      "id": "48ac04c9-2a75-45f4-a66c-80687411d51c",
+      "createdAt": "2026-12-16T14:44:06.299-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:16.105-05:00",
+      "expiresAt": "2026-12-16T15:14:06.299-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -163,11 +163,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.4
+    "ms": 1.2
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:16.117-05:00",
+    "time": "2026-12-16T14:44:06.308-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/clock",
@@ -177,11 +177,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.6
+    "ms": 0.7
   },
   {
     "step": 8,
-    "time": "2026-12-16T12:58:16.122-05:00",
+    "time": "2026-12-16T14:44:06.309-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/expire",
@@ -191,17 +191,17 @@
     "responseBody": {
       "cancelled": 1
     },
-    "ms": 1.5
+    "ms": 0.5
   },
   {
     "step": 9,
-    "time": "2026-12-16T12:58:16.121-05:00",
+    "time": "2026-12-16T14:44:06.309-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente B)",
-      "Idempotency-Key": "d47c6ab4-cca8-4fc7-b85a-92394bc402d3"
+      "Idempotency-Key": "3fbb016b-a85b-495d-b0e1-5a553008b1a2"
     },
     "requestBody": {
       "expectedPrices": [
@@ -219,10 +219,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "311e956b-2f21-466f-8262-632eb32b1854",
-      "createdAt": "2026-12-16T13:28:16.105-05:00",
+      "id": "91f7853b-0648-4618-8d6d-4d38f6df3303",
+      "createdAt": "2026-12-16T15:14:06.299-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:58:16.105-05:00",
+      "expiresAt": "2026-12-16T15:44:06.299-05:00",
       "customer": {
         "id": "B",
         "name": "Luis Rojas"
@@ -250,22 +250,22 @@
         "currency": "PEN"
       }
     },
-    "ms": 3.2
+    "ms": 0.9
   },
   {
     "step": 10,
-    "time": "2026-12-16T12:58:16.125-05:00",
+    "time": "2026-12-16T14:44:06.310-05:00",
     "kind": "contrato",
     "method": "GET",
-    "url": "/v1/orders/9ea96dbe-a4da-4f00-a825-8d35aee2a878",
+    "url": "/v1/orders/48ac04c9-2a75-45f4-a66c-80687411d51c",
     "headers": {
       "Authorization": "Bearer *** (cliente A)"
     },
     "requestBody": null,
     "status": 200,
     "responseBody": {
-      "id": "9ea96dbe-a4da-4f00-a825-8d35aee2a878",
-      "createdAt": "2026-12-16T12:58:16.105-05:00",
+      "id": "48ac04c9-2a75-45f4-a66c-80687411d51c",
+      "createdAt": "2026-12-16T14:44:06.299-05:00",
       "status": "CANCELADO",
       "expiresAt": null,
       "customer": {
@@ -295,11 +295,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.7
+    "ms": 0.6
   },
   {
     "step": 11,
-    "time": "2026-12-16T12:58:16.127-05:00",
+    "time": "2026-12-16T14:44:06.311-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P21",
@@ -317,6 +317,6 @@
       "availability": "AGOTADO",
       "currentDiscount": null
     },
-    "ms": 1.8
+    "ms": 0.5
   }
 ]

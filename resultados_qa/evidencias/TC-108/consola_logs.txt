@@ -1,14 +1,14 @@
-12:58:13.812 [preparación] POST /__test/reset -> 200  (2.8 ms)
-12:58:13.816 [preparación] POST /__test/token -> 200  (1.4 ms)
-12:58:13.817 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:13.821 [preparación] POST /__test/fault -> 200  (3.2 ms)
-12:58:13.824 [contrato] POST /v1/orders -> 500 INTERNAL_ERROR (9.3 ms)
-12:58:13.834 [OK] Paso 1: HTTP: esperado 500; obtenido 500
-12:58:13.834 [OK] Paso 1: code: esperado INTERNAL_ERROR; obtenido INTERNAL_ERROR
-12:58:13.834 [preparación] POST /__test/fault -> 200  (0.8 ms)
-12:58:13.835 [contrato] POST /v1/orders -> 201  (1 ms)
-12:58:13.836 [OK] Paso 3: HTTP: esperado 201; obtenido 201
-12:58:13.836 [contrato] GET /v1/orders -> 200  (1 ms)
-12:58:13.837 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
-12:58:13.837 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
-12:58:13.838 [OK] Stock de P01: esperado 8; obtenido 8
+14:44:04.557 [preparación] POST /__test/reset -> 200  (2.1 ms)
+14:44:04.560 [preparación] POST /__test/token -> 200  (1.2 ms)
+14:44:04.562 [contrato] POST /v1/cart/items -> 200  (1 ms)
+14:44:04.564 [preparación] POST /__test/fault -> 200  (1.9 ms)
+14:44:04.566 [contrato] POST /v1/orders -> 500 INTERNAL_ERROR (7.8 ms)
+14:44:04.574 [OK] Paso 1: HTTP: esperado 500; obtenido 500
+14:44:04.574 [OK] Paso 1: code: esperado INTERNAL_ERROR; obtenido INTERNAL_ERROR
+14:44:04.574 [preparación] POST /__test/fault -> 200  (0.7 ms)
+14:44:04.575 [contrato] POST /v1/orders -> 201  (1 ms)
+14:44:04.576 [OK] Paso 3: HTTP: esperado 201; obtenido 201
+14:44:04.576 [contrato] GET /v1/orders -> 200  (0.8 ms)
+14:44:04.577 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+14:44:04.577 [contrato] GET /v1/products/P01 -> 200  (1.1 ms)
+14:44:04.578 [OK] Stock de P01: esperado 8; obtenido 8

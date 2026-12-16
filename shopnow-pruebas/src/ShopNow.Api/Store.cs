@@ -10,10 +10,10 @@ public sealed record OrderRequest(SortedDictionary<string, decimal> Prices, deci
 }
 
 /// <summary>
-/// Datos en memoria. Cada operación se ejecuta completa bajo un único candado,
-/// lo que equivale a transacciones en serie.
+/// Cada operación se ejecuta completa bajo un único candado, lo que equivale a transacciones en serie.
+/// Trabaja en memoria y, si hay almacenamiento, guarda cada cambio antes de responder.
 /// </summary>
-public sealed class Store(Rules rules)
+public sealed class Store(Rules rules, IStorage? storage = null)
 {
     sealed record KeyEntry(string Fingerprint, Guid? OrderId, DateTimeOffset CreatedAt);
 
@@ -31,12 +31,74 @@ public sealed class Store(Rules rules)
     DateTimeOffset? _frozen;
     bool _failAfterReserve;
 
+    // Lo que cambió desde el último guardado
+    readonly HashSet<string> _changedProducts = [];
+    readonly HashSet<string> _changedCarts = [];
+    readonly HashSet<Order> _changedOrders = [];
+    readonly List<KeyRecord> _changedKeys = [];
+
+    public Rules Rules => rules;
+
     DateTimeOffset Now => _frozen ?? DateTimeOffset.UtcNow;
 
     static int CompareIds(string a, string b)
     {
         var c = long.Parse(a[1..]).CompareTo(long.Parse(b[1..]));
         return c != 0 ? c : string.CompareOrdinal(a, b);
+    }
+
+    // ---------- Almacenamiento ----------
+
+    /// <summary>Carga los datos guardados. Devuelve false si no hay ninguno.</summary>
+    public bool Restore()
+    {
+        lock (_lock)
+        {
+            if (storage?.Load() is not { } data) return false;
+            Clear();
+            foreach (var c in data.Customers) _customers[c.Id] = c;
+            foreach (var p in data.Products) _products[p.Id] = p;
+            foreach (var (customer, items) in data.Carts) _carts[customer] = items;
+            foreach (var o in data.Orders.OrderBy(o => o.Sequence)) Index(o);
+            foreach (var k in data.Keys) _keys[(k.Customer, k.Operation, k.Key)] = new(k.Fingerprint, k.OrderId, k.CreatedAt);
+            _sequence = data.Orders.Select(o => o.Sequence).DefaultIfEmpty(0).Max();
+            return true;
+        }
+    }
+
+    void Clear()
+    {
+        _products.Clear(); _carts.Clear(); _orders.Clear(); _ordersByCustomer.Clear(); _pending.Clear(); _keys.Clear(); _customers.Clear();
+        ForgetChanges();
+    }
+
+    void ForgetChanges()
+    {
+        _changedProducts.Clear(); _changedCarts.Clear(); _changedOrders.Clear(); _changedKeys.Clear();
+    }
+
+    /// <summary>Guarda los cambios. Si el almacenamiento falla, la memoria vuelve a lo último guardado.</summary>
+    void Persist()
+    {
+        if (storage is null) { ForgetChanges(); return; }
+        if (_changedProducts.Count + _changedCarts.Count + _changedOrders.Count + _changedKeys.Count == 0) return;
+        Save(new([], _changedProducts.Select(id => _products[id]).ToList(), _changedCarts.ToDictionary(c => c, Cart), [.. _changedOrders], [.. _changedKeys]));
+    }
+
+    void PersistAll() => Save(new([.. _customers.Values], [.. _products.Values], _carts, [.. _orders.Values],
+        _keys.Select(k => new KeyRecord(k.Key.Customer, k.Key.Operation, k.Key.Key, k.Value.Fingerprint, k.Value.OrderId, k.Value.CreatedAt)).ToList()) { ReplaceAll = true });
+
+    void Save(Batch batch)
+    {
+        try { storage?.Save(batch); }
+        catch { Restore(); throw; }
+        finally { ForgetChanges(); }
+    }
+
+    void SetKey(string customer, string operation, string key, string fingerprint, Guid? orderId)
+    {
+        _keys[(customer, operation, key)] = new(fingerprint, orderId, Now);
+        _changedKeys.Add(new(customer, operation, key, fingerprint, orderId, Now));
     }
 
     // ---------- Catálogo ----------
@@ -105,7 +167,9 @@ public sealed class Store(Rules rules)
             var cart = Cart(customer);
             if (quantity < 1) throw InvalidQuantity();
             cart[productId] = ValidQuantity(cart.GetValueOrDefault(productId) + quantity, product);
-            _keys[(customer, "cart", key)] = new(fingerprint, null, Now);
+            SetKey(customer, "cart", key, fingerprint, null);
+            _changedCarts.Add(customer);
+            Persist();
             return Lines(customer);
         }
     }
@@ -118,6 +182,8 @@ public sealed class Store(Rules rules)
             var cart = Cart(customer);
             if (!cart.ContainsKey(productId)) throw ApiException.ItemNotFound();
             cart[productId] = ValidQuantity(quantity, Find(productId));
+            _changedCarts.Add(customer);
+            Persist();
             return Lines(customer);
         }
     }
@@ -127,6 +193,8 @@ public sealed class Store(Rules rules)
         lock (_lock)
         {
             if (!Cart(customer).Remove(productId)) throw ApiException.ItemNotFound();
+            _changedCarts.Add(customer);
+            Persist();
             return Lines(customer);
         }
     }
@@ -186,15 +254,19 @@ public sealed class Store(Rules rules)
         try
         {
             foreach (var l in lines) _products[l.ProductId].Stock -= l.Quantity;
+            _changedProducts.UnionWith(stockBefore.Keys);
             if (_failAfterReserve) throw new InvalidOperationException("Fallo simulado de la base de datos");
             var order = Insert(customer, "PENDIENTE", Now, lines, amounts, request.Address);
             Cart(customer).Clear();
-            _keys[(customer, "order", key)] = new(request.Fingerprint, order.Id, Now);
+            _changedCarts.Add(customer);
+            SetKey(customer, "order", key, request.Fingerprint, order.Id);
+            Persist();
             return order;
         }
         catch
         {
             foreach (var (id, stock) in stockBefore) _products[id].Stock = stock;
+            ForgetChanges();
             throw;
         }
     }
@@ -206,11 +278,18 @@ public sealed class Store(Rules rules)
             Id = Guid.NewGuid(), Sequence = ++_sequence, CreatedAt = createdAt, Customer = _customers[customer],
             Address = address, Lines = lines, Amounts = amounts, Status = status
         };
+        Index(order);
+        _changedOrders.Add(order);
+        return order;
+    }
+
+    void Index(Order order)
+    {
+        var customer = order.Customer.Id;
         _orders[order.Id] = order;
         if (!_ordersByCustomer.TryGetValue(customer, out var list)) _ordersByCustomer[customer] = list = [];
         list.Add(order);
-        if (status == "PENDIENTE") _pending[customer] = order;
-        return order;
+        if (order.Status == "PENDIENTE") _pending[customer] = order;
     }
 
     public (List<Order> Items, int Total) ListOrders(string customer, int page)
@@ -239,6 +318,8 @@ public sealed class Store(Rules rules)
         foreach (var l in order.Lines) _products[l.ProductId].Stock += l.Quantity;
         order.Status = "CANCELADO";
         _pending.Remove(order.Customer.Id);
+        _changedProducts.UnionWith(order.Lines.Select(l => l.ProductId));
+        _changedOrders.Add(order);
     }
 
     /// <summary>Proceso de vencimiento. También se ejecuta antes de cada consulta, para no mostrar como pendiente un pedido vencido.</summary>
@@ -249,6 +330,7 @@ public sealed class Store(Rules rules)
             var now = Now;
             var due = _pending.Values.Where(o => now >= o.Deadline).ToList();
             due.ForEach(Cancel);
+            Persist();
             return due.Count;
         }
     }
@@ -258,13 +340,23 @@ public sealed class Store(Rules rules)
         lock (_lock) return _customers.ContainsKey(id);
     }
 
-    // ---------- Solo para pruebas ----------
+    public List<Customer> Customers()
+    {
+        lock (_lock) return [.. _customers.Values];
+    }
+
+    public List<string> Categories()
+    {
+        lock (_lock) return _products.Values.Select(p => p.Category).Distinct().Order().ToList();
+    }
+
+    // ---------- Datos iniciales y pruebas ----------
 
     public void Reset(string csvPath, HashSet<string>? only, bool freeze)
     {
         lock (_lock)
         {
-            _products.Clear(); _carts.Clear(); _orders.Clear(); _ordersByCustomer.Clear(); _pending.Clear(); _keys.Clear(); _customers.Clear();
+            Clear();
             _customers["A"] = new("A", "Ana Pérez");
             _customers["B"] = new("B", "Luis Rojas");
             _failAfterReserve = false;
@@ -279,6 +371,7 @@ public sealed class Store(Rules rules)
                     Price = decimal.Parse(f[3], CultureInfo.InvariantCulture), Discount = decimal.Parse(f[8], CultureInfo.InvariantCulture)
                 };
             }
+            PersistAll();
         }
     }
 
@@ -294,6 +387,7 @@ public sealed class Store(Rules rules)
                     Price = 20m + i % 100, Discount = i % 5 == 0 ? 10 : 0, Stock = 1_000_000
                 };
             for (var i = 1; i <= customers; i++) _customers[$"C{i}"] = new($"C{i}", $"Cliente {i}");
+            PersistAll();
         }
     }
 
@@ -303,6 +397,8 @@ public sealed class Store(Rules rules)
         {
             var p = Find(id);
             p.Price = price ?? p.Price; p.Discount = discount ?? p.Discount; p.Stock = stock ?? p.Stock;
+            _changedProducts.Add(id);
+            Persist();
         }
     }
 
@@ -323,7 +419,9 @@ public sealed class Store(Rules rules)
         {
             if (status == "PENDIENTE" && _pending.ContainsKey(customer)) throw ApiException.Invalid("status");
             var lines = items.Select(x => ToLine(Find(x.Key), x.Value)).ToList();
-            return Insert(customer, status, createdAt, lines, Amounts.Calculate(lines, rules), address);
+            var order = Insert(customer, status, createdAt, lines, Amounts.Calculate(lines, rules), address);
+            Persist();
+            return order;
         }
     }
 
@@ -350,6 +448,8 @@ public sealed class Store(Rules rules)
                     break;
                 default: throw ApiException.Invalid("action");
             }
+            _changedOrders.Add(o);
+            Persist();
             return o;
         }
     }

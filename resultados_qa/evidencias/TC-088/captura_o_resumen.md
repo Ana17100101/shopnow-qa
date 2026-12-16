@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-07
 - **Riesgo:** Páginas, filtro y detalle del catálogo (P3)
-- **Tiempo:** 7 ms
+- **Tiempo:** 4 ms
 - **Pasos:** 1. Enviar GET /products/P02
 - **Datos de entrada:** productId=P02
 - **Resultado esperado:** HTTP 200; id P02, price "80.00", stock 0 y availability AGOTADO; currentDiscount es null

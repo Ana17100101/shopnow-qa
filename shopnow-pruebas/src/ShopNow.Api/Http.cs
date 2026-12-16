@@ -107,6 +107,8 @@ public static partial class Parse
         "Bellavista", "Callao", "Carmen de la Legua Reynoso", "La Perla", "La Punta", "Mi Perú", "Ventanilla"
     ];
 
+    public static IEnumerable<string> DistrictList => Districts;
+
     public static int Page(HttpRequest r)
     {
         if (!r.Query.TryGetValue("page", out var v)) return 1;

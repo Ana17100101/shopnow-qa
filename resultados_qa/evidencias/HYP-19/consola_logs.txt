@@ -1,25 +1,25 @@
-12:58:16.257 [preparación] POST /__test/reset -> 200  (4.6 ms)
-12:58:16.264 [preparación] POST /__test/products/P01 -> 200  (1.5 ms)
-12:58:16.265 [preparación] POST /__test/token -> 200  (1.1 ms)
-12:58:16.267 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
-12:58:16.268 [contrato] GET /v1/cart/summary -> 200  (1 ms)
-12:58:16.270 [OK] es-PE: subtotal: esperado se cumple; obtenido se cumple
-12:58:16.270 [OK] es-PE: discount: esperado se cumple; obtenido se cumple
-12:58:16.270 [OK] es-PE: igv: esperado se cumple; obtenido se cumple
-12:58:16.270 [OK] es-PE: shipping: esperado se cumple; obtenido se cumple
-12:58:16.270 [OK] es-PE: total: esperado se cumple; obtenido se cumple
-12:58:16.270 [OK] es-PE: subtotal: esperado 1234.50; obtenido 1234.50
-12:58:16.270 [contrato] GET /v1/cart/summary -> 200  (1.4 ms)
-12:58:16.271 [OK] es-ES: subtotal: esperado se cumple; obtenido se cumple
-12:58:16.271 [OK] es-ES: discount: esperado se cumple; obtenido se cumple
-12:58:16.271 [OK] es-ES: igv: esperado se cumple; obtenido se cumple
-12:58:16.271 [OK] es-ES: shipping: esperado se cumple; obtenido se cumple
-12:58:16.271 [OK] es-ES: total: esperado se cumple; obtenido se cumple
-12:58:16.271 [OK] es-ES: subtotal: esperado 1234.50; obtenido 1234.50
-12:58:16.271 [contrato] GET /v1/cart/summary -> 200  (0.9 ms)
-12:58:16.272 [OK] en-US: subtotal: esperado se cumple; obtenido se cumple
-12:58:16.272 [OK] en-US: discount: esperado se cumple; obtenido se cumple
-12:58:16.272 [OK] en-US: igv: esperado se cumple; obtenido se cumple
-12:58:16.272 [OK] en-US: shipping: esperado se cumple; obtenido se cumple
-12:58:16.272 [OK] en-US: total: esperado se cumple; obtenido se cumple
-12:58:16.272 [OK] en-US: subtotal: esperado 1234.50; obtenido 1234.50
+14:44:06.373 [preparación] POST /__test/reset -> 200  (4.2 ms)
+14:44:06.380 [preparación] POST /__test/products/P01 -> 200  (1.4 ms)
+14:44:06.381 [preparación] POST /__test/token -> 200  (0.9 ms)
+14:44:06.382 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+14:44:06.383 [contrato] GET /v1/cart/summary -> 200  (0.6 ms)
+14:44:06.384 [OK] es-PE: subtotal: esperado se cumple; obtenido se cumple
+14:44:06.384 [OK] es-PE: discount: esperado se cumple; obtenido se cumple
+14:44:06.384 [OK] es-PE: igv: esperado se cumple; obtenido se cumple
+14:44:06.384 [OK] es-PE: shipping: esperado se cumple; obtenido se cumple
+14:44:06.384 [OK] es-PE: total: esperado se cumple; obtenido se cumple
+14:44:06.384 [OK] es-PE: subtotal: esperado 1234.50; obtenido 1234.50
+14:44:06.384 [contrato] GET /v1/cart/summary -> 200  (0.5 ms)
+14:44:06.385 [OK] es-ES: subtotal: esperado se cumple; obtenido se cumple
+14:44:06.385 [OK] es-ES: discount: esperado se cumple; obtenido se cumple
+14:44:06.385 [OK] es-ES: igv: esperado se cumple; obtenido se cumple
+14:44:06.385 [OK] es-ES: shipping: esperado se cumple; obtenido se cumple
+14:44:06.385 [OK] es-ES: total: esperado se cumple; obtenido se cumple
+14:44:06.385 [OK] es-ES: subtotal: esperado 1234.50; obtenido 1234.50
+14:44:06.385 [contrato] GET /v1/cart/summary -> 200  (0.8 ms)
+14:44:06.385 [OK] en-US: subtotal: esperado se cumple; obtenido se cumple
+14:44:06.385 [OK] en-US: discount: esperado se cumple; obtenido se cumple
+14:44:06.385 [OK] en-US: igv: esperado se cumple; obtenido se cumple
+14:44:06.386 [OK] en-US: shipping: esperado se cumple; obtenido se cumple
+14:44:06.386 [OK] en-US: total: esperado se cumple; obtenido se cumple
+14:44:06.386 [OK] en-US: subtotal: esperado 1234.50; obtenido 1234.50

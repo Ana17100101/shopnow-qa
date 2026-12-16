@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-02; HU-03 / AC-01
 - **Riesgo:** Condiciones para crear el pedido (P2)
-- **Tiempo:** 8 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar POST /orders
 - **Datos de entrada:** expectedTotal=35.60; expectedPrices=P06:20.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 201; status PENDIENTE; subtotal 20.00; discount 0.00; igv 3.60; shipping 12.00; total 35.60

@@ -1,8 +1,8 @@
-12:58:14.599 [preparación] POST /__test/reset -> 200  (2.4 ms)
-12:58:14.602 [preparación] POST /__test/orders -> 200  (1.3 ms)
-12:58:14.604 [preparación] POST /__test/token -> 200  (1 ms)
-12:58:14.605 [contrato] POST /v1/cart/items -> 200  (1.3 ms)
-12:58:14.606 [contrato] POST /v1/orders -> 201  (1.1 ms)
-12:58:14.608 [OK] Respuesta: HTTP: esperado 201; obtenido 201
-12:58:14.608 [OK] Estado: esperado PENDIENTE; obtenido PENDIENTE
-12:58:14.608 [OK] Total: esperado 35.60; obtenido 35.60
+14:44:05.183 [preparación] POST /__test/reset -> 200  (2 ms)
+14:44:05.186 [preparación] POST /__test/orders -> 200  (1.2 ms)
+14:44:05.188 [preparación] POST /__test/token -> 200  (0.6 ms)
+14:44:05.188 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:05.189 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:05.190 [OK] Respuesta: HTTP: esperado 201; obtenido 201
+14:44:05.190 [OK] Estado: esperado PENDIENTE; obtenido PENDIENTE
+14:44:05.190 [OK] Total: esperado 35.60; obtenido 35.60

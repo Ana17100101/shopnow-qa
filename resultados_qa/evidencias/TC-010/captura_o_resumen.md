@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-05
 - **Riesgo:** Precio y disponibilidad en el catálogo (P2)
-- **Tiempo:** 10 ms
+- **Tiempo:** 8 ms
 - **Pasos:** 1. Enviar GET /products. 2. Revisar el precio de P01
 - **Datos de entrada:** page=1
 - **Resultado esperado:** HTTP 200; el price de P01 es "120.00"

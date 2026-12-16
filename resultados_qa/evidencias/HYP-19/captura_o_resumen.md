@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 15 ms
+- **Tiempo:** 12 ms
 - **Resultado esperado:** Siempre punto decimal y sin separador de miles
 - **Resultado obtenido:** POST /cart/items → 200; GET /cart/summary → 200; GET /cart/summary → 200; GET /cart/summary → 200. 18 de 18 comprobaciones correctas
 

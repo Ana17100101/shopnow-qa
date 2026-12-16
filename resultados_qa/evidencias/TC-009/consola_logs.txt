@@ -1,7 +1,7 @@
-12:58:15.210 [preparación] POST /__test/reset -> 200  (3.6 ms)
-12:58:15.215 [preparación] POST /__test/reset -> 200  (3.2 ms)
-12:58:15.219 [contrato] GET /v1/products?page=1 -> 200  (1.5 ms)
-12:58:15.220 [OK] Respuesta: HTTP: esperado 200; obtenido 200
-12:58:15.220 [OK] Producto: esperado P21; obtenido P21
-12:58:15.220 [OK] Stock de P21: esperado 1; obtenido 1
-12:58:15.220 [OK] Disponibilidad de P21: esperado DISPONIBLE; obtenido DISPONIBLE
+14:44:05.660 [preparación] POST /__test/reset -> 200  (3.2 ms)
+14:44:05.664 [preparación] POST /__test/reset -> 200  (4.3 ms)
+14:44:05.669 [contrato] GET /v1/products?page=1 -> 200  (1.1 ms)
+14:44:05.670 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+14:44:05.670 [OK] Producto: esperado P21; obtenido P21
+14:44:05.670 [OK] Stock de P21: esperado 1; obtenido 1
+14:44:05.670 [OK] Disponibilidad de P21: esperado DISPONIBLE; obtenido DISPONIBLE

@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.879-05:00",
+    "time": "2026-12-16T14:44:05.384-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.6
+    "ms": 4
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.884-05:00",
+    "time": "2026-12-16T14:44:05.389-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -33,13 +33,13 @@
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.886-05:00",
+    "time": "2026-12-16T14:44:05.391-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "a5619570-7cef-4618-8db8-145cee260b5f"
+      "Idempotency-Key": "5c030202-28ab-464e-943e-8c37557ee594"
     },
     "requestBody": {
       "productId": "P01",
@@ -58,11 +58,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.2
+    "ms": 1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.888-05:00",
+    "time": "2026-12-16T14:44:05.392-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -89,11 +89,11 @@
       "message": "El valor enviado no tiene un formato válido.",
       "field": "Idempotency-Key"
     },
-    "ms": 1.5
+    "ms": 1
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.889-05:00",
+    "time": "2026-12-16T14:44:05.393-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -109,6 +109,6 @@
       "totalItems": 0,
       "totalPages": 0
     },
-    "ms": 1.1
+    "ms": 0.6
   }
 ]

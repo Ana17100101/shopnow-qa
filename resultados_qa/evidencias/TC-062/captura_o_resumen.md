@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-05
 - **Riesgo:** Solicitud sin clave de control (P2)
-- **Tiempo:** 12 ms
+- **Tiempo:** 10 ms
 - **Pasos:** 1. Enviar POST /orders sin la cabecera Idempotency-Key. 2. Consultar GET /orders
 - **Datos de entrada:** Idempotency-Key: ausente; expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 400; code INVALID_PARAMETER; el historial sigue vacío

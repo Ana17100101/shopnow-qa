@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-16
 - **Riesgo:** Dirección y teléfono válidos (P2)
-- **Tiempo:** 12 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Consultar GET /orders. 3. Consultar GET /products/P01
 - **Datos de entrada:** expectedTotal=130.00; expectedPrices=P01:100.00; addressLine="Av. Larco 123", district="", phone="987654321"
 - **Resultado esperado:** HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10

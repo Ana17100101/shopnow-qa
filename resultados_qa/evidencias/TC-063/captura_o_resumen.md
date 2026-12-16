@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-07
 - **Riesgo:** Stock y transacción al crear el pedido (P1)
-- **Tiempo:** 16 ms
+- **Tiempo:** 15 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Retirar el fallo. 3. Consultar GET /orders, GET /products/P01 y GET /cart
 - **Datos de entrada:** expectedTotal=236.00; expectedPrices=P01:100.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 500; code INTERNAL_ERROR; no hay pedido; P01 sigue con stock 10; el carrito conserva P01 con quantity 2

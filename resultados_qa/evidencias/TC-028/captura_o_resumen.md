@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-05
 - **Riesgo:** Casos poco frecuentes del carrito (P3)
-- **Tiempo:** 11 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar DELETE /cart/items/P01. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P01
 - **Resultado esperado:** HTTP 404; code CART_ITEM_NOT_FOUND; P03 conserva quantity 1

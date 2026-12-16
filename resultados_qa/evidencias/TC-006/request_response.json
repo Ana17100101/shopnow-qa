@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.705-05:00",
+    "time": "2026-12-16T14:44:06.042-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.7
+    "ms": 2.3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.709-05:00",
+    "time": "2026-12-16T14:44:06.045-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -40,11 +40,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 1.9
+    "ms": 2.3
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.711-05:00",
+    "time": "2026-12-16T14:44:06.047-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products?page=0",

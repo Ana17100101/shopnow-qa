@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-08; HU-03 / AC-02
 - **Riesgo:** Cambios de precio o descuento (P1)
-- **Tiempo:** 11 ms
+- **Tiempo:** 12 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Consultar GET /orders. 3. Consultar GET /cart/summary
 - **Datos de entrada:** expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 409; code PRICE_CHANGED; no se crea el pedido; la respuesta incluye P01 con unitPrice "80.00" y amounts.total "106.40", igual que GET /cart/summary

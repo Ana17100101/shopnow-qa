@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-04
 - **Riesgo:** Límites de cantidad (P3)
-- **Tiempo:** 11 ms
+- **Tiempo:** 8 ms
 - **Pasos:** 1. Enviar POST /cart/items. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P01, quantity=3
 - **Resultado esperado:** HTTP 422; code MAX_QUANTITY_EXCEEDED; P01 conserva quantity 3

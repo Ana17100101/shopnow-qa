@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 14 ms
+- **Tiempo:** 6 ms
 - **Resultado esperado:** 400 INVALID_PARAMETER
 - **Resultado obtenido:** POST /cart/items → 200; POST /orders → 400 INVALID_PARAMETER; GET /orders → 200. 3 de 3 comprobaciones correctas
 

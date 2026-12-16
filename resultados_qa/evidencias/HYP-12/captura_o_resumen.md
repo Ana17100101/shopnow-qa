@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 25 ms
+- **Tiempo:** 8 ms
 - **Resultado esperado:** El pedido conserva el precio 100.00 y el total 130.00
 - **Resultado obtenido:** POST /cart/items → 200; POST /orders → 201; GET /orders/{id} → 200. 2 de 2 comprobaciones correctas
 

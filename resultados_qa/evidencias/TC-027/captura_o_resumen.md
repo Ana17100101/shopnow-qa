@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-05
 - **Riesgo:** Operaciones básicas del carrito (P2)
-- **Tiempo:** 9 ms
+- **Tiempo:** 8 ms
 - **Pasos:** 1. Enviar DELETE /cart/items/P01. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P01
 - **Resultado esperado:** HTTP 200; el carrito contiene solo P03 con quantity 1

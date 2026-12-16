@@ -1,18 +1,18 @@
-12:58:13.733 [preparación] POST /__test/reset -> 200  (3.1 ms)
-12:58:13.739 [preparación] POST /__test/token -> 200  (1.3 ms)
-12:58:13.740 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:13.742 [contrato] POST /v1/orders -> 201  (5.4 ms)
-12:58:13.748 [OK] Precondición: pedido creado: esperado 201; obtenido 201
-12:58:13.748 [contrato] GET /v1/products/P01 -> 200  (1 ms)
-12:58:13.749 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.749 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:13.750 [contrato] POST /v1/orders -> 409 IDEMPOTENCY_KEY_REUSED (2.5 ms)
-12:58:13.753 [OK] Respuesta: HTTP: esperado 409; obtenido 409
-12:58:13.753 [OK] Respuesta: code: esperado IDEMPOTENCY_KEY_REUSED; obtenido IDEMPOTENCY_KEY_REUSED
-12:58:13.753 [OK] Respuesta: message: esperado Esta solicitud ya se usó con otros datos. Genera una nueva.; obtenido Esta solicitud ya se usó con otros datos. Genera una nueva.
-12:58:13.753 [contrato] GET /v1/orders -> 200  (0.9 ms)
-12:58:13.755 [OK] Historial: esperado 8a1c5753-033b-4396-bbc8-6ef6e71e45ad; obtenido 8a1c5753-033b-4396-bbc8-6ef6e71e45ad
-12:58:13.755 [contrato] GET /v1/products/P01 -> 200  (0.6 ms)
-12:58:13.756 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:13.757 [contrato] GET /v1/cart -> 200  (1 ms)
-12:58:13.758 [OK] Carrito de A: esperado P01×2; obtenido P01×2
+14:44:04.498 [preparación] POST /__test/reset -> 200  (3.3 ms)
+14:44:04.503 [preparación] POST /__test/token -> 200  (1.3 ms)
+14:44:04.504 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
+14:44:04.506 [contrato] POST /v1/orders -> 201  (1.3 ms)
+14:44:04.507 [OK] Precondición: pedido creado: esperado 201; obtenido 201
+14:44:04.507 [contrato] GET /v1/products/P01 -> 200  (0.8 ms)
+14:44:04.508 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.508 [contrato] POST /v1/cart/items -> 200  (1.3 ms)
+14:44:04.509 [contrato] POST /v1/orders -> 409 IDEMPOTENCY_KEY_REUSED (2 ms)
+14:44:04.512 [OK] Respuesta: HTTP: esperado 409; obtenido 409
+14:44:04.512 [OK] Respuesta: code: esperado IDEMPOTENCY_KEY_REUSED; obtenido IDEMPOTENCY_KEY_REUSED
+14:44:04.512 [OK] Respuesta: message: esperado Esta solicitud ya se usó con otros datos. Genera una nueva.; obtenido Esta solicitud ya se usó con otros datos. Genera una nueva.
+14:44:04.512 [contrato] GET /v1/orders -> 200  (1.3 ms)
+14:44:04.514 [OK] Historial: esperado 715ab12a-eb92-476f-8695-c973d325b18b; obtenido 715ab12a-eb92-476f-8695-c973d325b18b
+14:44:04.514 [contrato] GET /v1/products/P01 -> 200  (0.7 ms)
+14:44:04.515 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:04.515 [contrato] GET /v1/cart -> 200  (0.9 ms)
+14:44:04.516 [OK] Carrito de A: esperado P01×2; obtenido P01×2

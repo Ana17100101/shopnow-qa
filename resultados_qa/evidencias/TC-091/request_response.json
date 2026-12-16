@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.541-05:00",
+    "time": "2026-12-16T14:44:05.134-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.2
+    "ms": 2.6
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.546-05:00",
+    "time": "2026-12-16T14:44:05.138-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -33,13 +33,13 @@
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.547-05:00",
+    "time": "2026-12-16T14:44:05.139-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "ff92e711-4864-4a40-83ce-997421c20af3"
+      "Idempotency-Key": "1b5ba14d-8bf6-4229-87f9-5a4d0541a74a"
     },
     "requestBody": {
       "productId": "P01",
@@ -58,11 +58,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.2
+    "ms": 1.1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.548-05:00",
+    "time": "2026-12-16T14:44:05.140-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -79,13 +79,13 @@
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.549-05:00",
+    "time": "2026-12-16T14:44:05.141-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente B)",
-      "Idempotency-Key": "e4e2e8f8-21f3-4bab-a971-68e0bc547eb0"
+      "Idempotency-Key": "b68f6570-ce9e-4cb2-b734-8213eebb2350"
     },
     "requestBody": {
       "productId": "P03",
@@ -108,7 +108,7 @@
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:14.553-05:00",
+    "time": "2026-12-16T14:44:05.144-05:00",
     "kind": "contrato",
     "method": "PATCH",
     "url": "/v1/cart/items/P01",
@@ -123,11 +123,11 @@
       "code": "CART_ITEM_NOT_FOUND",
       "message": "El producto no está en el carrito."
     },
-    "ms": 2.1
+    "ms": 1.9
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:14.555-05:00",
+    "time": "2026-12-16T14:44:05.146-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -148,6 +148,6 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.6
   }
 ]

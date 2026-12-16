@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-02
 - **Riesgo:** Páginas, filtro y detalle del catálogo (P3)
-- **Tiempo:** 15 ms
+- **Tiempo:** 12 ms
 - **Pasos:** 1. Consultar la página 1. 2. Consultar la página 2. 3. Consultar la página 3
 - **Datos de entrada:** page=1, page=2 y page=3
 - **Resultado esperado:** HTTP 200 en las tres; 5, 5 y 2 productos; los 12 aparecen una sola vez

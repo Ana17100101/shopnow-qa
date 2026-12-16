@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.337-05:00",
+    "time": "2026-12-16T14:44:04.978-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 4.2
+    "ms": 3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.342-05:00",
+    "time": "2026-12-16T14:44:04.982-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -33,13 +33,13 @@
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.343-05:00",
+    "time": "2026-12-16T14:44:04.984-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "894f92ea-7f43-4c5f-b0e9-ea2a6dc5d485"
+      "Idempotency-Key": "a72f4a75-f4cc-4479-ab45-3c377d6c5307"
     },
     "requestBody": {
       "productId": "P01",
@@ -58,17 +58,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.2
+    "ms": 1.1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.345-05:00",
+    "time": "2026-12-16T14:44:04.985-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "5bf3efc4-f6fa-495e-9123-4138fc46e585"
+      "Idempotency-Key": "35436cc0-00c8-4e79-b363-2215ae34dd02"
     },
     "requestBody": {
       "productId": "P03",
@@ -94,11 +94,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1
+    "ms": 0.8
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.346-05:00",
+    "time": "2026-12-16T14:44:04.986-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart/summary",
@@ -115,6 +115,6 @@
       "total": "278.48",
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.7
   }
 ]

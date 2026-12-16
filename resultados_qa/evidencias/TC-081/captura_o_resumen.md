@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-04 / AC-06
 - **Riesgo:** Consultas vacías, inválidas o inexistentes (P4)
-- **Tiempo:** 8 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar GET /orders
 - **Datos de entrada:** page=1
 - **Resultado esperado:** HTTP 200; items es []; totalItems 0; totalPages 0

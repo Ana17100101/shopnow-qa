@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-20
 - **Riesgo:** Un solo pedido pendiente por cliente (P1)
-- **Tiempo:** 9 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar POST /orders
 - **Datos de entrada:** expectedTotal=35.60; expectedPrices=P06:20.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 201; status PENDIENTE; total 35.60

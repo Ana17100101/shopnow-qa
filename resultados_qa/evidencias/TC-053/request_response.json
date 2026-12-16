@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.004-05:00",
+    "time": "2026-12-16T14:44:05.488-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.7
+    "ms": 2.5
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.010-05:00",
+    "time": "2026-12-16T14:44:05.492-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.2
+    "ms": 1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.011-05:00",
+    "time": "2026-12-16T14:44:05.493-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "7074d4a5-10a5-414c-b360-7c6f1efee47b"
+      "Idempotency-Key": "8e360992-00e9-4307-ab6e-494ba5304892"
     },
     "requestBody": {
       "expectedPrices": [],
@@ -55,11 +55,11 @@
       "code": "EMPTY_CART",
       "message": "El carrito no contiene productos."
     },
-    "ms": 1.2
+    "ms": 0.8
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.013-05:00",
+    "time": "2026-12-16T14:44:05.494-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -75,6 +75,6 @@
       "totalItems": 0,
       "totalPages": 0
     },
-    "ms": 0.8
+    "ms": 0.5
   }
 ]

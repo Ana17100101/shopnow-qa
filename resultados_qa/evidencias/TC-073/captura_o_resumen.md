@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-04 / AC-01; HU-04 / AC-07
 - **Riesgo:** Acceso a datos de otro cliente (P1)
-- **Tiempo:** 7 ms
+- **Tiempo:** 13 ms
 - **Pasos:** 1. Enviar GET /orders con la credencial de A. 2. Enviar GET /orders con la credencial de B
 - **Datos de entrada:** Clientes ana.perez@dominio.com y luis.rojas@dominio.com
 - **Resultado esperado:** HTTP 200 en ambas; A ve solo O1 y B ve solo O4
@@ -13,5 +13,5 @@
 |---|---|---|---|
 | Cliente A: HTTP | 200 | 200 | Correcto |
 | Cliente B: HTTP | 200 | 200 | Correcto |
-| Historial de A | 69f2e1b5-28b0-42d1-9667-5178b1e477f6 | 69f2e1b5-28b0-42d1-9667-5178b1e477f6 | Correcto |
-| Historial de B | 654dcbd5-410d-47c8-b79a-413a04ef1f84 | 654dcbd5-410d-47c8-b79a-413a04ef1f84 | Correcto |
+| Historial de A | 3a600262-3815-4ccb-b6e8-c1d497fa7e78 | 3a600262-3815-4ccb-b6e8-c1d497fa7e78 | Correcto |
+| Historial de B | 56d34759-e74c-4041-96a2-38c5a3bbbe09 | 56d34759-e74c-4041-96a2-38c5a3bbbe09 | Correcto |

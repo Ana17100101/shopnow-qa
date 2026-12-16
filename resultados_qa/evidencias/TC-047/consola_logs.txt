@@ -1,9 +1,9 @@
-12:58:14.952 [preparación] POST /__test/reset -> 200  (3.9 ms)
-12:58:14.957 [preparación] POST /__test/token -> 200  (1.2 ms)
-12:58:14.959 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:14.960 [contrato] POST /v1/orders -> 422 MINIMUM_NOT_REACHED (1.5 ms)
-12:58:14.962 [OK] Respuesta: HTTP: esperado 422; obtenido 422
-12:58:14.962 [OK] Respuesta: code: esperado MINIMUM_NOT_REACHED; obtenido MINIMUM_NOT_REACHED
-12:58:14.962 [OK] Respuesta: message: esperado El importe mínimo de compra es S/ 20.00.; obtenido El importe mínimo de compra es S/ 20.00.
-12:58:14.962 [contrato] GET /v1/orders -> 200  (0.9 ms)
-12:58:14.963 [OK] Cantidad de pedidos de A: esperado 0; obtenido 0
+14:44:05.447 [preparación] POST /__test/reset -> 200  (2.3 ms)
+14:44:05.450 [preparación] POST /__test/token -> 200  (1 ms)
+14:44:05.451 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+14:44:05.452 [contrato] POST /v1/orders -> 422 MINIMUM_NOT_REACHED (1.1 ms)
+14:44:05.453 [OK] Respuesta: HTTP: esperado 422; obtenido 422
+14:44:05.453 [OK] Respuesta: code: esperado MINIMUM_NOT_REACHED; obtenido MINIMUM_NOT_REACHED
+14:44:05.453 [OK] Respuesta: message: esperado El importe mínimo de compra es S/ 20.00.; obtenido El importe mínimo de compra es S/ 20.00.
+14:44:05.453 [contrato] GET /v1/orders -> 200  (0.7 ms)
+14:44:05.454 [OK] Cantidad de pedidos de A: esperado 0; obtenido 0

@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-12; HU-03 / AC-20
 - **Riesgo:** Un solo pedido pendiente por cliente (P1)
-- **Tiempo:** 20 ms
+- **Tiempo:** 16 ms
 - **Pasos:** 1. Adelantar el reloj. 2. Consultar O1. 3. Enviar POST /orders
 - **Datos de entrada:** 30 min 0 s desde la creación de O1; expectedTotal=35.60; expectedPrices=P06:20.00; shippingAddress=D1
 - **Resultado esperado:** Paso 2: status CANCELADO. Paso 3: HTTP 201; status PENDIENTE; total 35.60

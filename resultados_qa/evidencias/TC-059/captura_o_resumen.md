@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-08
 - **Riesgo:** Stock y transacción al crear el pedido (P1)
-- **Tiempo:** 13 ms
+- **Tiempo:** 11 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Consultar GET /products/P01 y GET /products/P03. 3. Consultar GET /cart
 - **Datos de entrada:** expectedTotal=278.48; expectedPrices=P01:100.00, P03:40.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 201; P01 queda con stock 8 y P03 con 4; el carrito queda vacío

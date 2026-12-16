@@ -1,11 +1,11 @@
-12:58:14.854 [preparación] POST /__test/reset -> 200  (2.7 ms)
-12:58:14.857 [preparación] POST /__test/token -> 200  (1.2 ms)
-12:58:14.859 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:14.860 [contrato] POST /v1/orders -> 201  (1.6 ms)
-12:58:14.862 [OK] Precondición: pedido creado: esperado 201; obtenido 201
-12:58:14.862 [contrato] GET /v1/products/P01 -> 200  (0.9 ms)
-12:58:14.863 [OK] Stock de P01: esperado 9; obtenido 9
-12:58:14.863 [contrato] GET /v1/orders/10cc2902-e28f-437e-b1da-d7cc9dd159bc -> 401 UNAUTHORIZED (1 ms)
-12:58:14.864 [OK] Respuesta: HTTP: esperado 401; obtenido 401
-12:58:14.864 [OK] Respuesta: code: esperado UNAUTHORIZED; obtenido UNAUTHORIZED
-12:58:14.864 [OK] No muestra datos de O1: esperado se cumple; obtenido se cumple
+14:44:05.365 [preparación] POST /__test/reset -> 200  (4.7 ms)
+14:44:05.371 [preparación] POST /__test/token -> 200  (1 ms)
+14:44:05.372 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
+14:44:05.373 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:05.374 [OK] Precondición: pedido creado: esperado 201; obtenido 201
+14:44:05.374 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:05.375 [OK] Stock de P01: esperado 9; obtenido 9
+14:44:05.375 [contrato] GET /v1/orders/f3a95a35-1cab-43b4-8d71-74b47152c552 -> 401 UNAUTHORIZED (0.5 ms)
+14:44:05.375 [OK] Respuesta: HTTP: esperado 401; obtenido 401
+14:44:05.375 [OK] Respuesta: code: esperado UNAUTHORIZED; obtenido UNAUTHORIZED
+14:44:05.375 [OK] No muestra datos de O1: esperado se cumple; obtenido se cumple

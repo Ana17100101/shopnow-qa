@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 60 ms
+- **Tiempo:** 32 ms
 - **Resultado esperado:** Sin 500 ni 504; P01 y P06 terminan con stock 0
 - **Resultado obtenido:** … POST /cart/items → 200; POST /cart/items → 200; POST /orders → 201; POST /orders → 201; GET /products/P01 → 200; GET /products/P06 → 200. 7 de 7 comprobaciones correctas
 

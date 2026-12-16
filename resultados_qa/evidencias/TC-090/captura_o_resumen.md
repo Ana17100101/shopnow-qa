@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-08
 - **Riesgo:** Consultas vacías, inválidas o inexistentes (P4)
-- **Tiempo:** 8 ms
+- **Tiempo:** 4 ms
 - **Pasos:** 1. Enviar GET /products/ABC
 - **Datos de entrada:** productId=ABC
 - **Resultado esperado:** HTTP 400; code INVALID_PARAMETER

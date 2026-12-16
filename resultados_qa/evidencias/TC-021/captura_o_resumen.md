@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-04
 - **Riesgo:** Límites de cantidad (P3)
-- **Tiempo:** 12 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar POST /cart/items. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P01, quantity=1.5
 - **Resultado esperado:** HTTP 400; code INVALID_PARAMETER; el carrito sigue vacío

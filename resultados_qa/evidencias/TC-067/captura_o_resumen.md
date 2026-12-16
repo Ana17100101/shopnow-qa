@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-09
 - **Riesgo:** Acceso sin credencial (P2)
-- **Tiempo:** 11 ms
+- **Tiempo:** 10 ms
 - **Pasos:** 1. Enviar GET /orders/{id de O1} sin la cabecera Authorization
 - **Datos de entrada:** Authorization: ausente
 - **Resultado esperado:** HTTP 401; code UNAUTHORIZED; no se muestra ningún dato de O1

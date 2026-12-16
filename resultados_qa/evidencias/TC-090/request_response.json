@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.834-05:00",
+    "time": "2026-12-16T14:44:06.127-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 4.7
+    "ms": 2.2
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.840-05:00",
+    "time": "2026-12-16T14:44:06.129-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/ABC",
@@ -28,6 +28,6 @@
       "message": "El valor enviado no tiene un formato válido.",
       "field": "productId"
     },
-    "ms": 1.6
+    "ms": 0.8
   }
 ]

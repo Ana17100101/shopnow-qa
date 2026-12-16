@@ -1,83 +1,86 @@
-12:58:15.965 [preparación] POST /__test/reset -> 200  (3.6 ms)
-12:58:15.970 [preparación] POST /__test/reset -> 200  (3 ms)
-12:58:15.973 [preparación] POST /__test/token -> 200  (1.1 ms)
-12:58:15.975 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
-12:58:15.976 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:15.976 [contrato] POST /v1/orders -> 201  (1.4 ms)
-12:58:15.978 [OK] Ronda 1: agregar P06: esperado 200; obtenido 200
-12:58:15.978 [contrato] GET /v1/cart -> 200  (1.1 ms)
-12:58:15.979 [OK] Ronda 1: carrito: esperado P06×1; obtenido P06×1
-12:58:15.979 [OK] Ronda 1: pedido: esperado P01×1; obtenido P01×1
-12:58:15.979 [preparación] POST /__test/reset -> 200  (3.1 ms)
-12:58:15.982 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
-12:58:15.983 [contrato] POST /v1/orders -> 201  (1.3 ms)
-12:58:15.984 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:15.985 [OK] Ronda 2: agregar P06: esperado 200; obtenido 200
-12:58:15.985 [contrato] GET /v1/cart -> 200  (0.7 ms)
-12:58:15.986 [OK] Ronda 2: carrito: esperado P06×1; obtenido P06×1
-12:58:15.986 [OK] Ronda 2: pedido: esperado P01×1; obtenido P01×1
-12:58:15.986 [preparación] POST /__test/reset -> 200  (2.1 ms)
-12:58:15.988 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:15.989 [contrato] POST /v1/orders -> 201  (1.2 ms)
-12:58:15.990 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:15.991 [OK] Ronda 3: agregar P06: esperado 200; obtenido 200
-12:58:15.991 [contrato] GET /v1/cart -> 200  (0.8 ms)
-12:58:15.992 [OK] Ronda 3: carrito: esperado P06×1; obtenido P06×1
-12:58:15.992 [OK] Ronda 3: pedido: esperado P01×1; obtenido P01×1
-12:58:15.992 [preparación] POST /__test/reset -> 200  (2.2 ms)
-12:58:15.994 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:15.995 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
-12:58:15.995 [contrato] POST /v1/orders -> 201  (0.9 ms)
-12:58:15.996 [OK] Ronda 4: agregar P06: esperado 200; obtenido 200
-12:58:15.996 [contrato] GET /v1/cart -> 200  (0.6 ms)
-12:58:15.997 [OK] Ronda 4: carrito: esperado P06×1; obtenido P06×1
-12:58:15.997 [OK] Ronda 4: pedido: esperado P01×1; obtenido P01×1
-12:58:15.997 [preparación] POST /__test/reset -> 200  (1.9 ms)
-12:58:15.999 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
-12:58:16.000 [contrato] POST /v1/orders -> 201  (0.8 ms)
-12:58:16.000 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
-12:58:16.001 [OK] Ronda 5: agregar P06: esperado 200; obtenido 200
-12:58:16.001 [contrato] GET /v1/cart -> 200  (0.6 ms)
-12:58:16.002 [OK] Ronda 5: carrito: esperado P06×1; obtenido P06×1
-12:58:16.002 [OK] Ronda 5: pedido: esperado P01×1; obtenido P01×1
-12:58:16.002 [preparación] POST /__test/reset -> 200  (2 ms)
-12:58:16.004 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
-12:58:16.005 [contrato] POST /v1/orders -> 201  (0.9 ms)
-12:58:16.005 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
-12:58:16.006 [OK] Ronda 6: agregar P06: esperado 200; obtenido 200
-12:58:16.006 [contrato] GET /v1/cart -> 200  (0.5 ms)
-12:58:16.006 [OK] Ronda 6: carrito: esperado P06×1; obtenido P06×1
-12:58:16.006 [OK] Ronda 6: pedido: esperado P01×1; obtenido P01×1
-12:58:16.006 [preparación] POST /__test/reset -> 200  (3.1 ms)
-12:58:16.010 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:16.011 [contrato] POST /v1/orders -> 201  (1.4 ms)
-12:58:16.012 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:16.013 [OK] Ronda 7: agregar P06: esperado 200; obtenido 200
-12:58:16.013 [contrato] GET /v1/cart -> 200  (0.7 ms)
-12:58:16.014 [OK] Ronda 7: carrito: esperado P06×1; obtenido P06×1
-12:58:16.014 [OK] Ronda 7: pedido: esperado P01×1; obtenido P01×1
-12:58:16.014 [preparación] POST /__test/reset -> 200  (2.3 ms)
-12:58:16.016 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
-12:58:16.018 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
-12:58:16.017 [contrato] POST /v1/orders -> 201  (1 ms)
-12:58:16.019 [OK] Ronda 8: agregar P06: esperado 200; obtenido 200
-12:58:16.019 [contrato] GET /v1/cart -> 200  (1 ms)
-12:58:16.020 [OK] Ronda 8: carrito: esperado P06×1; obtenido P06×1
-12:58:16.020 [OK] Ronda 8: pedido: esperado P01×1; obtenido P01×1
-12:58:16.020 [preparación] POST /__test/reset -> 200  (3.6 ms)
-12:58:16.024 [contrato] POST /v1/cart/items -> 200  (1.3 ms)
-12:58:16.025 [contrato] POST /v1/orders -> 400 INVALID_PARAMETER (1.5 ms)
-12:58:16.026 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:16.027 [OK] Ronda 9: agregar P06: esperado 200; obtenido 200
-12:58:16.027 [contrato] GET /v1/cart -> 200  (0.7 ms)
-12:58:16.028 [OK] Ronda 9: carrito: esperado P01×1, P06×1; obtenido P01×1, P06×1
-12:58:16.028 [OK] Ronda 9: pedido rechazado: HTTP: esperado 400; obtenido 400
-12:58:16.028 [OK] Ronda 9: pedido rechazado: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER
-12:58:16.028 [preparación] POST /__test/reset -> 200  (2.6 ms)
-12:58:16.031 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
-12:58:16.032 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
-12:58:16.032 [contrato] POST /v1/orders -> 201  (1 ms)
-12:58:16.033 [OK] Ronda 10: agregar P06: esperado 200; obtenido 200
-12:58:16.033 [contrato] GET /v1/cart -> 200  (0.7 ms)
-12:58:16.034 [OK] Ronda 10: carrito: esperado P06×1; obtenido P06×1
-12:58:16.034 [OK] Ronda 10: pedido: esperado P01×1; obtenido P01×1
+14:44:06.209 [preparación] POST /__test/reset -> 200  (2.5 ms)
+14:44:06.213 [preparación] POST /__test/reset -> 200  (2.3 ms)
+14:44:06.215 [preparación] POST /__test/token -> 200  (1.1 ms)
+14:44:06.216 [contrato] POST /v1/cart/items -> 200  (1 ms)
+14:44:06.218 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:06.218 [contrato] POST /v1/orders -> 400 INVALID_PARAMETER (0.8 ms)
+14:44:06.218 [OK] Ronda 1: agregar P06: esperado 200; obtenido 200
+14:44:06.218 [contrato] GET /v1/cart -> 200  (0.7 ms)
+14:44:06.219 [OK] Ronda 1: carrito: esperado P01×1, P06×1; obtenido P01×1, P06×1
+14:44:06.219 [OK] Ronda 1: pedido rechazado: HTTP: esperado 400; obtenido 400
+14:44:06.219 [OK] Ronda 1: pedido rechazado: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER
+14:44:06.219 [preparación] POST /__test/reset -> 200  (2 ms)
+14:44:06.221 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
+14:44:06.223 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:06.222 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:06.223 [OK] Ronda 2: agregar P06: esperado 200; obtenido 200
+14:44:06.223 [contrato] GET /v1/cart -> 200  (0.6 ms)
+14:44:06.224 [OK] Ronda 2: carrito: esperado P06×1; obtenido P06×1
+14:44:06.224 [OK] Ronda 2: pedido: esperado P01×1; obtenido P01×1
+14:44:06.224 [preparación] POST /__test/reset -> 200  (2.6 ms)
+14:44:06.227 [contrato] POST /v1/cart/items -> 200  (1 ms)
+14:44:06.228 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:06.228 [contrato] POST /v1/orders -> 400 INVALID_PARAMETER (0.9 ms)
+14:44:06.229 [OK] Ronda 3: agregar P06: esperado 200; obtenido 200
+14:44:06.229 [contrato] GET /v1/cart -> 200  (0.5 ms)
+14:44:06.230 [OK] Ronda 3: carrito: esperado P01×1, P06×1; obtenido P01×1, P06×1
+14:44:06.230 [OK] Ronda 3: pedido rechazado: HTTP: esperado 400; obtenido 400
+14:44:06.230 [OK] Ronda 3: pedido rechazado: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER
+14:44:06.230 [preparación] POST /__test/reset -> 200  (2 ms)
+14:44:06.232 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
+14:44:06.233 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:06.233 [contrato] POST /v1/orders -> 201  (0.8 ms)
+14:44:06.234 [OK] Ronda 4: agregar P06: esperado 200; obtenido 200
+14:44:06.234 [contrato] GET /v1/cart -> 200  (0.5 ms)
+14:44:06.235 [OK] Ronda 4: carrito: esperado P06×1; obtenido P06×1
+14:44:06.235 [OK] Ronda 4: pedido: esperado P01×1; obtenido P01×1
+14:44:06.235 [preparación] POST /__test/reset -> 200  (1.8 ms)
+14:44:06.237 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:06.238 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:06.237 [contrato] POST /v1/orders -> 400 INVALID_PARAMETER (0.8 ms)
+14:44:06.238 [OK] Ronda 5: agregar P06: esperado 200; obtenido 200
+14:44:06.238 [contrato] GET /v1/cart -> 200  (0.5 ms)
+14:44:06.239 [OK] Ronda 5: carrito: esperado P01×1, P06×1; obtenido P01×1, P06×1
+14:44:06.239 [OK] Ronda 5: pedido rechazado: HTTP: esperado 400; obtenido 400
+14:44:06.239 [OK] Ronda 5: pedido rechazado: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER
+14:44:06.239 [preparación] POST /__test/reset -> 200  (1.9 ms)
+14:44:06.241 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:06.242 [contrato] POST /v1/orders -> 201  (0.7 ms)
+14:44:06.242 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:06.243 [OK] Ronda 6: agregar P06: esperado 200; obtenido 200
+14:44:06.243 [contrato] GET /v1/cart -> 200  (0.5 ms)
+14:44:06.243 [OK] Ronda 6: carrito: esperado P06×1; obtenido P06×1
+14:44:06.243 [OK] Ronda 6: pedido: esperado P01×1; obtenido P01×1
+14:44:06.243 [preparación] POST /__test/reset -> 200  (1.7 ms)
+14:44:06.245 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:06.246 [contrato] POST /v1/orders -> 201  (0.5 ms)
+14:44:06.246 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:06.246 [OK] Ronda 7: agregar P06: esperado 200; obtenido 200
+14:44:06.246 [contrato] GET /v1/cart -> 200  (0.3 ms)
+14:44:06.247 [OK] Ronda 7: carrito: esperado P06×1; obtenido P06×1
+14:44:06.247 [OK] Ronda 7: pedido: esperado P01×1; obtenido P01×1
+14:44:06.247 [preparación] POST /__test/reset -> 200  (2.3 ms)
+14:44:06.249 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+14:44:06.250 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:06.250 [contrato] POST /v1/orders -> 400 INVALID_PARAMETER (0.8 ms)
+14:44:06.251 [OK] Ronda 8: agregar P06: esperado 200; obtenido 200
+14:44:06.251 [contrato] GET /v1/cart -> 200  (0.5 ms)
+14:44:06.252 [OK] Ronda 8: carrito: esperado P01×1, P06×1; obtenido P01×1, P06×1
+14:44:06.252 [OK] Ronda 8: pedido rechazado: HTTP: esperado 400; obtenido 400
+14:44:06.252 [OK] Ronda 8: pedido rechazado: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER
+14:44:06.252 [preparación] POST /__test/reset -> 200  (1.9 ms)
+14:44:06.254 [contrato] POST /v1/cart/items -> 200  (0.6 ms)
+14:44:06.254 [contrato] POST /v1/orders -> 201  (0.6 ms)
+14:44:06.255 [contrato] POST /v1/cart/items -> 200  (0.4 ms)
+14:44:06.255 [OK] Ronda 9: agregar P06: esperado 200; obtenido 200
+14:44:06.255 [contrato] GET /v1/cart -> 200  (0.3 ms)
+14:44:06.256 [OK] Ronda 9: carrito: esperado P06×1; obtenido P06×1
+14:44:06.256 [OK] Ronda 9: pedido: esperado P01×1; obtenido P01×1
+14:44:06.256 [preparación] POST /__test/reset -> 200  (1.7 ms)
+14:44:06.257 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:06.258 [contrato] POST /v1/orders -> 201  (0.6 ms)
+14:44:06.258 [contrato] POST /v1/cart/items -> 200  (0.5 ms)
+14:44:06.259 [OK] Ronda 10: agregar P06: esperado 200; obtenido 200
+14:44:06.259 [contrato] GET /v1/cart -> 200  (0.3 ms)
+14:44:06.259 [OK] Ronda 10: carrito: esperado P06×1; obtenido P06×1
+14:44:06.259 [OK] Ronda 10: pedido: esperado P01×1; obtenido P01×1

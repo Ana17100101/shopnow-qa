@@ -1,7 +1,7 @@
-12:58:15.272 [preparación] POST /__test/reset -> 200  (3.9 ms)
-12:58:15.277 [preparación] POST /__test/token -> 200  (1.1 ms)
-12:58:15.278 [contrato] POST /v1/cart/items -> 200  (1 ms)
-12:58:15.280 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
-12:58:15.281 [OK] Respuesta: HTTP: esperado 200; obtenido 200
-12:58:15.281 [contrato] GET /v1/cart -> 200  (0.9 ms)
-12:58:15.282 [OK] Carrito de A: esperado P01×5; obtenido P01×5
+14:44:05.713 [preparación] POST /__test/reset -> 200  (3.1 ms)
+14:44:05.717 [preparación] POST /__test/token -> 200  (1.1 ms)
+14:44:05.718 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
+14:44:05.719 [contrato] POST /v1/cart/items -> 200  (1 ms)
+14:44:05.721 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+14:44:05.721 [contrato] GET /v1/cart -> 200  (0.7 ms)
+14:44:05.721 [OK] Carrito de A: esperado P01×5; obtenido P01×5

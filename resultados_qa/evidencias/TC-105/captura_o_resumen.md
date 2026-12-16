@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-04; HU-02B / AC-09
 - **Riesgo:** Costo de envío (P1)
-- **Tiempo:** 11 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar GET /cart/summary
 - **Datos de entrada:** Descuento sin redondear 10.004; neto sin redondear 199.996
 - **Resultado esperado:** HTTP 200; subtotal 210.00; discount 10.00; igv 36.00; shipping 0.00; total 236.00; el total no es 248.00

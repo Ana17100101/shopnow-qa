@@ -89,7 +89,7 @@ Característica: Consultar el catálogo de productos
     Dado que el catálogo contiene los productos P01 a P12
     Cuando el cliente consulta GET /products?page=1
     Entonces la respuesta es HTTP 200
-    Y cada producto incluye id, name, description, price, stock y availability
+    Y cada producto incluye id, name, description, price, category, stock y availability
     Y el precio de P01 es "100.00"
 
   Esquema del escenario: AC-02 - Paginación de 5 productos
@@ -599,7 +599,7 @@ Característica: Consultar el historial de pedidos
 
 | ID | Trazabilidad | Título | Tipo | Técnica | Precondiciones | Pasos | Datos de Entrada | Resultado Esperado |
 |---|---|---|---|---|---|---|---|---|
-| TC-001 | HU-01 / AC-01 | Verificar los campos del listado | Positivo | EP | Catálogo: solo P01 a P12 | 1. Enviar GET /products. 2. Revisar los campos de cada producto | page=1 | HTTP 200; `items` contiene P01 a P05; cada uno tiene id, name, description, price, stock y availability; P01 muestra name "Teclado" |
+| TC-001 | HU-01 / AC-01 | Verificar los campos del listado | Positivo | EP | Catálogo: solo P01 a P12 | 1. Enviar GET /products. 2. Revisar los campos de cada producto | page=1 | HTTP 200; `items` contiene P01 a P05; cada uno tiene id, name, description, price, category, stock y availability; P01 muestra name "Teclado" |
 | TC-002 | HU-01 / AC-02 | Mostrar una sola página con 5 productos | Límite | BVA | Catálogo: solo P01 a P05 | 1. Enviar GET /products | page=1 | HTTP 200; 5 productos; totalItems 5; totalPages 1 |
 | TC-003 | HU-01 / AC-02 | Pasar a una segunda página con 6 productos | Límite | BVA | Catálogo: solo P01 a P06 | 1. Enviar GET /products con page=1. 2. Enviar GET /products con page=2 | page=1 y page=2 | Ambas HTTP 200; la página 1 muestra P01 a P05 y la 2 solo P06; totalPages 2 |
 | TC-004 | HU-01 / AC-02 | Recorrer todas las páginas sin repetir ni omitir productos | Positivo | Flujo E2E | Catálogo: solo P01 a P12 | 1. Consultar la página 1. 2. Consultar la página 2. 3. Consultar la página 3 | page=1, page=2 y page=3 | HTTP 200 en las tres; 5, 5 y 2 productos; los 12 aparecen una sola vez |

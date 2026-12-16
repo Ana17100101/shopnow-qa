@@ -1,10 +1,10 @@
-12:58:14.624 [preparación] POST /__test/reset -> 200  (3.5 ms)
-12:58:14.628 [preparación] POST /__test/token -> 200  (1.2 ms)
-12:58:14.629 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
-12:58:14.631 [contrato] GET /v1/cart/summary -> 200  (1 ms)
-12:58:14.632 [OK] Respuesta: HTTP: esperado 200; obtenido 200
-12:58:14.632 [OK] subtotal: esperado 33.35; obtenido 33.35
-12:58:14.632 [OK] discount: esperado 3.34; obtenido 3.34
-12:58:14.632 [OK] igv: esperado 5.40; obtenido 5.40
-12:58:14.632 [OK] shipping: esperado 12.00; obtenido 12.00
-12:58:14.632 [OK] total: esperado 47.41; obtenido 47.41
+14:44:05.200 [preparación] POST /__test/reset -> 200  (2.1 ms)
+14:44:05.202 [preparación] POST /__test/token -> 200  (1 ms)
+14:44:05.204 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
+14:44:05.205 [contrato] GET /v1/cart/summary -> 200  (0.8 ms)
+14:44:05.206 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+14:44:05.206 [OK] subtotal: esperado 33.35; obtenido 33.35
+14:44:05.206 [OK] discount: esperado 3.34; obtenido 3.34
+14:44:05.206 [OK] igv: esperado 5.40; obtenido 5.40
+14:44:05.206 [OK] shipping: esperado 12.00; obtenido 12.00
+14:44:05.206 [OK] total: esperado 47.41; obtenido 47.41

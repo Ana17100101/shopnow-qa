@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-04
 - **Riesgo:** Límites de cantidad (P3)
-- **Tiempo:** 8 ms
+- **Tiempo:** 6 ms
 - **Pasos:** 1. Enviar POST /cart/items. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P01, quantity=0
 - **Resultado esperado:** HTTP 422; code INVALID_QUANTITY; mensaje "La cantidad debe ser mayor que cero."; el carrito sigue vacío

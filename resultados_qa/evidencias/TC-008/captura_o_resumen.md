@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-03
 - **Riesgo:** Precio y disponibilidad en el catálogo (P2)
-- **Tiempo:** 10 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar GET /products. 2. Buscar P02 en la lista
 - **Datos de entrada:** page=1
 - **Resultado esperado:** HTTP 200; P02 está en la lista con stock 0 y availability AGOTADO

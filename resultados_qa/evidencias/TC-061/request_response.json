@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:13.616-05:00",
+    "time": "2026-12-16T14:44:04.389-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.9
+    "ms": 2.5
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:13.619-05:00",
+    "time": "2026-12-16T14:44:04.392-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -27,11 +27,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.4
+    "ms": 1.8
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:13.623-05:00",
+    "time": "2026-12-16T14:44:04.394-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -44,17 +44,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1
+    "ms": 1.1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:13.624-05:00",
+    "time": "2026-12-16T14:44:04.396-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "f83afe9b-6a15-4228-819d-7fec953679f3"
+      "Idempotency-Key": "82c10e70-3ee2-4c92-b096-df11a8f18627"
     },
     "requestBody": {
       "productId": "P01",
@@ -73,11 +73,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.5
+    "ms": 1.7
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:13.626-05:00",
+    "time": "2026-12-16T14:44:04.398-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -101,10 +101,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "ccc45625-a09a-430e-9ccf-30d9b1d79661",
-      "createdAt": "2026-12-16T12:58:13.620-05:00",
+      "id": "77e60656-7885-49b7-a639-22726adb6d71",
+      "createdAt": "2026-12-16T14:44:04.392-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.620-05:00",
+      "expiresAt": "2026-12-16T15:14:04.392-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -132,11 +132,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.1
+    "ms": 1
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:13.626-05:00",
+    "time": "2026-12-16T14:44:04.398-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -160,10 +160,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "ccc45625-a09a-430e-9ccf-30d9b1d79661",
-      "createdAt": "2026-12-16T12:58:13.620-05:00",
+      "id": "77e60656-7885-49b7-a639-22726adb6d71",
+      "createdAt": "2026-12-16T14:44:04.392-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.620-05:00",
+      "expiresAt": "2026-12-16T15:14:04.392-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -191,11 +191,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.9
+    "ms": 1.8
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:13.632-05:00",
+    "time": "2026-12-16T14:44:04.402-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -207,10 +207,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "ccc45625-a09a-430e-9ccf-30d9b1d79661",
-          "createdAt": "2026-12-16T12:58:13.620-05:00",
+          "id": "77e60656-7885-49b7-a639-22726adb6d71",
+          "createdAt": "2026-12-16T14:44:04.392-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.620-05:00",
+          "expiresAt": "2026-12-16T15:14:04.392-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -248,7 +248,7 @@
   },
   {
     "step": 8,
-    "time": "2026-12-16T12:58:13.633-05:00",
+    "time": "2026-12-16T14:44:04.404-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -266,11 +266,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.7
+    "ms": 1.2
   },
   {
     "step": 9,
-    "time": "2026-12-16T12:58:13.634-05:00",
+    "time": "2026-12-16T14:44:04.405-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -285,13 +285,13 @@
   },
   {
     "step": 10,
-    "time": "2026-12-16T12:58:13.636-05:00",
+    "time": "2026-12-16T14:44:04.407-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "f7dc88a1-bd22-4731-a418-679015e5e275"
+      "Idempotency-Key": "a43fd462-47a4-4d33-b6d5-bc9e85ba4807"
     },
     "requestBody": {
       "productId": "P01",
@@ -310,11 +310,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.7
+    "ms": 0.8
   },
   {
     "step": 11,
-    "time": "2026-12-16T12:58:13.637-05:00",
+    "time": "2026-12-16T14:44:04.408-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -338,10 +338,69 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "587de9d4-6fa6-4b7c-847b-bc48357a91d4",
-      "createdAt": "2026-12-16T12:58:13.634-05:00",
+      "id": "2aa561ff-4409-4277-af91-3ac01e64c02e",
+      "createdAt": "2026-12-16T14:44:04.406-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.634-05:00",
+      "expiresAt": "2026-12-16T15:14:04.406-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 12,
+    "time": "2026-12-16T14:44:04.408-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "2aa561ff-4409-4277-af91-3ac01e64c02e",
+      "createdAt": "2026-12-16T14:44:04.406-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.406-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -372,67 +431,8 @@
     "ms": 0.7
   },
   {
-    "step": 12,
-    "time": "2026-12-16T12:58:13.637-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "587de9d4-6fa6-4b7c-847b-bc48357a91d4",
-      "createdAt": "2026-12-16T12:58:13.634-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.634-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.6
-  },
-  {
     "step": 13,
-    "time": "2026-12-16T12:58:13.638-05:00",
+    "time": "2026-12-16T14:44:04.409-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -444,10 +444,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "587de9d4-6fa6-4b7c-847b-bc48357a91d4",
-          "createdAt": "2026-12-16T12:58:13.634-05:00",
+          "id": "2aa561ff-4409-4277-af91-3ac01e64c02e",
+          "createdAt": "2026-12-16T14:44:04.406-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.634-05:00",
+          "expiresAt": "2026-12-16T15:14:04.406-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -485,7 +485,7 @@
   },
   {
     "step": 14,
-    "time": "2026-12-16T12:58:13.639-05:00",
+    "time": "2026-12-16T14:44:04.410-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -507,7 +507,7 @@
   },
   {
     "step": 15,
-    "time": "2026-12-16T12:58:13.639-05:00",
+    "time": "2026-12-16T14:44:04.410-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -522,13 +522,13 @@
   },
   {
     "step": 16,
-    "time": "2026-12-16T12:58:13.641-05:00",
+    "time": "2026-12-16T14:44:04.412-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "28ab21b8-420e-4c7e-9ec2-2ed3f3c42283"
+      "Idempotency-Key": "7f25fde8-dcf5-42e8-9bcd-899ff00ac81d"
     },
     "requestBody": {
       "productId": "P01",
@@ -547,70 +547,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.5
+    "ms": 0.9
   },
   {
     "step": 17,
-    "time": "2026-12-16T12:58:13.642-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "3853c06f-8c76-4c08-a596-6cbd3dc53a81",
-      "createdAt": "2026-12-16T12:58:13.639-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.639-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.6
-  },
-  {
-    "step": 18,
-    "time": "2026-12-16T12:58:13.642-05:00",
+    "time": "2026-12-16T14:44:04.414-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -634,188 +575,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "3853c06f-8c76-4c08-a596-6cbd3dc53a81",
-      "createdAt": "2026-12-16T12:58:13.639-05:00",
+      "id": "a5cccd37-c9e5-47d1-bcae-62922065612d",
+      "createdAt": "2026-12-16T14:44:04.411-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.639-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.6
-  },
-  {
-    "step": 19,
-    "time": "2026-12-16T12:58:13.643-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)"
-    },
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "id": "3853c06f-8c76-4c08-a596-6cbd3dc53a81",
-          "createdAt": "2026-12-16T12:58:13.639-05:00",
-          "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.639-05:00",
-          "customer": {
-            "id": "A",
-            "name": "Ana Pérez"
-          },
-          "shippingAddress": {
-            "addressLine": "Av. Larco 123",
-            "district": "Miraflores",
-            "phone": "987654321"
-          },
-          "items": [
-            {
-              "productId": "P01",
-              "name": "Teclado",
-              "quantity": 1,
-              "unitPrice": "100.00",
-              "subtotal": "100.00"
-            }
-          ],
-          "amounts": {
-            "subtotal": "100.00",
-            "discount": "0.00",
-            "igv": "18.00",
-            "shipping": "12.00",
-            "total": "130.00",
-            "currency": "PEN"
-          }
-        }
-      ],
-      "page": 1,
-      "pageSize": 5,
-      "totalItems": 1,
-      "totalPages": 1
-    },
-    "ms": 0.5
-  },
-  {
-    "step": 20,
-    "time": "2026-12-16T12:58:13.643-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/products/P01",
-    "headers": {},
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "id": "P01",
-      "name": "Teclado",
-      "description": "Teclado USB",
-      "price": "100.00",
-      "currency": "PEN",
-      "category": "general",
-      "stock": 9,
-      "availability": "DISPONIBLE",
-      "currentDiscount": null
-    },
-    "ms": 0.4
-  },
-  {
-    "step": 21,
-    "time": "2026-12-16T12:58:13.644-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/reset",
-    "headers": {},
-    "requestBody": {
-      "productIds": null,
-      "freeze": true
-    },
-    "status": 200,
-    "responseBody": null,
-    "ms": 1.9
-  },
-  {
-    "step": 22,
-    "time": "2026-12-16T12:58:13.646-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "3db59223-f72c-4e74-b13a-47897c581b8d"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 0.5
-  },
-  {
-    "step": 23,
-    "time": "2026-12-16T12:58:13.646-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "b6a04407-3363-4713-a6dc-e277cfc82f33",
-      "createdAt": "2026-12-16T12:58:13.644-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.644-05:00",
+      "expiresAt": "2026-12-16T15:14:04.411-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -846,8 +609,8 @@
     "ms": 0.9
   },
   {
-    "step": 24,
-    "time": "2026-12-16T12:58:13.646-05:00",
+    "step": 18,
+    "time": "2026-12-16T14:44:04.414-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -869,12 +632,12 @@
         "phone": "987654321"
       }
     },
-    "status": 200,
+    "status": 201,
     "responseBody": {
-      "id": "b6a04407-3363-4713-a6dc-e277cfc82f33",
-      "createdAt": "2026-12-16T12:58:13.644-05:00",
+      "id": "a5cccd37-c9e5-47d1-bcae-62922065612d",
+      "createdAt": "2026-12-16T14:44:04.411-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.644-05:00",
+      "expiresAt": "2026-12-16T15:14:04.411-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -905,8 +668,8 @@
     "ms": 0.8
   },
   {
-    "step": 25,
-    "time": "2026-12-16T12:58:13.647-05:00",
+    "step": 19,
+    "time": "2026-12-16T14:44:04.415-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -918,10 +681,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "b6a04407-3363-4713-a6dc-e277cfc82f33",
-          "createdAt": "2026-12-16T12:58:13.644-05:00",
+          "id": "a5cccd37-c9e5-47d1-bcae-62922065612d",
+          "createdAt": "2026-12-16T14:44:04.411-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.644-05:00",
+          "expiresAt": "2026-12-16T15:14:04.411-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -955,11 +718,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.5
+    "ms": 0.4
   },
   {
-    "step": 26,
-    "time": "2026-12-16T12:58:13.648-05:00",
+    "step": 20,
+    "time": "2026-12-16T14:44:04.415-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -977,11 +740,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.4
+    "ms": 0.3
   },
   {
-    "step": 27,
-    "time": "2026-12-16T12:58:13.648-05:00",
+    "step": 21,
+    "time": "2026-12-16T14:44:04.416-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -992,17 +755,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 1.8
+    "ms": 1.5
   },
   {
-    "step": 28,
-    "time": "2026-12-16T12:58:13.650-05:00",
+    "step": 22,
+    "time": "2026-12-16T14:44:04.417-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "e1e5d680-fb8b-4d9b-923d-131f22cd7825"
+      "Idempotency-Key": "cccd6cef-31db-44ab-a241-0e6dbae2de3f"
     },
     "requestBody": {
       "productId": "P01",
@@ -1021,11 +784,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.6
   },
   {
-    "step": 29,
-    "time": "2026-12-16T12:58:13.651-05:00",
+    "step": 23,
+    "time": "2026-12-16T14:44:04.418-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -1049,10 +812,247 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "7cfcb9dd-2dfc-487b-8c25-9d4ea0c0a87b",
-      "createdAt": "2026-12-16T12:58:13.648-05:00",
+      "id": "3f3d8ce5-f2c0-45a1-a557-e2f7db6d72ec",
+      "createdAt": "2026-12-16T14:44:04.416-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.648-05:00",
+      "expiresAt": "2026-12-16T15:14:04.416-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 24,
+    "time": "2026-12-16T14:44:04.418-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "3f3d8ce5-f2c0-45a1-a557-e2f7db6d72ec",
+      "createdAt": "2026-12-16T14:44:04.416-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.416-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 25,
+    "time": "2026-12-16T14:44:04.419-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "3f3d8ce5-f2c0-45a1-a557-e2f7db6d72ec",
+          "createdAt": "2026-12-16T14:44:04.416-05:00",
+          "status": "PENDIENTE",
+          "expiresAt": "2026-12-16T15:14:04.416-05:00",
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 1,
+      "totalPages": 1
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 26,
+    "time": "2026-12-16T14:44:04.420-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "100.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 9,
+      "availability": "DISPONIBLE",
+      "currentDiscount": null
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 27,
+    "time": "2026-12-16T14:44:04.421-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.1
+  },
+  {
+    "step": 28,
+    "time": "2026-12-16T14:44:04.424-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "b67e3860-a9fa-4948-b9d8-5d8f20a8a959"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 29,
+    "time": "2026-12-16T14:44:04.424-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "9fb35671-9402-4fcb-a527-85c8714589d9",
+      "createdAt": "2026-12-16T14:44:04.422-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.422-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1084,7 +1084,7 @@
   },
   {
     "step": 30,
-    "time": "2026-12-16T12:58:13.651-05:00",
+    "time": "2026-12-16T14:44:04.424-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -1108,10 +1108,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "7cfcb9dd-2dfc-487b-8c25-9d4ea0c0a87b",
-      "createdAt": "2026-12-16T12:58:13.648-05:00",
+      "id": "9fb35671-9402-4fcb-a527-85c8714589d9",
+      "createdAt": "2026-12-16T14:44:04.422-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.648-05:00",
+      "expiresAt": "2026-12-16T15:14:04.422-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1143,7 +1143,7 @@
   },
   {
     "step": 31,
-    "time": "2026-12-16T12:58:13.652-05:00",
+    "time": "2026-12-16T14:44:04.425-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -1155,10 +1155,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "7cfcb9dd-2dfc-487b-8c25-9d4ea0c0a87b",
-          "createdAt": "2026-12-16T12:58:13.648-05:00",
+          "id": "9fb35671-9402-4fcb-a527-85c8714589d9",
+          "createdAt": "2026-12-16T14:44:04.422-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.648-05:00",
+          "expiresAt": "2026-12-16T15:14:04.422-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -1196,7 +1196,7 @@
   },
   {
     "step": 32,
-    "time": "2026-12-16T12:58:13.653-05:00",
+    "time": "2026-12-16T14:44:04.426-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -1214,11 +1214,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 1
+    "ms": 0.3
   },
   {
     "step": 33,
-    "time": "2026-12-16T12:58:13.654-05:00",
+    "time": "2026-12-16T14:44:04.426-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -1229,17 +1229,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.5
+    "ms": 1.5
   },
   {
     "step": 34,
-    "time": "2026-12-16T12:58:13.656-05:00",
+    "time": "2026-12-16T14:44:04.427-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "26ebb1b8-f3c9-431a-a295-bd02f23d2881"
+      "Idempotency-Key": "9c38e491-6396-4881-8d2f-a001d159c6b4"
     },
     "requestBody": {
       "productId": "P01",
@@ -1258,11 +1258,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.5
+    "ms": 0.7
   },
   {
     "step": 35,
-    "time": "2026-12-16T12:58:13.657-05:00",
+    "time": "2026-12-16T14:44:04.428-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -1286,10 +1286,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "4222690a-fdce-4b25-a9a9-e9235c974c25",
-      "createdAt": "2026-12-16T12:58:13.654-05:00",
+      "id": "54eec22d-9007-475f-a110-f23a76f11b94",
+      "createdAt": "2026-12-16T14:44:04.426-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.654-05:00",
+      "expiresAt": "2026-12-16T15:14:04.426-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1317,11 +1317,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.5
+    "ms": 0.9
   },
   {
     "step": 36,
-    "time": "2026-12-16T12:58:13.657-05:00",
+    "time": "2026-12-16T14:44:04.428-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -1345,10 +1345,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "4222690a-fdce-4b25-a9a9-e9235c974c25",
-      "createdAt": "2026-12-16T12:58:13.654-05:00",
+      "id": "54eec22d-9007-475f-a110-f23a76f11b94",
+      "createdAt": "2026-12-16T14:44:04.426-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.654-05:00",
+      "expiresAt": "2026-12-16T15:14:04.426-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1376,11 +1376,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.5
+    "ms": 0.8
   },
   {
     "step": 37,
-    "time": "2026-12-16T12:58:13.658-05:00",
+    "time": "2026-12-16T14:44:04.429-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -1392,10 +1392,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "4222690a-fdce-4b25-a9a9-e9235c974c25",
-          "createdAt": "2026-12-16T12:58:13.654-05:00",
+          "id": "54eec22d-9007-475f-a110-f23a76f11b94",
+          "createdAt": "2026-12-16T14:44:04.426-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.654-05:00",
+          "expiresAt": "2026-12-16T15:14:04.426-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -1429,11 +1429,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.4
+    "ms": 0.5
   },
   {
     "step": 38,
-    "time": "2026-12-16T12:58:13.658-05:00",
+    "time": "2026-12-16T14:44:04.430-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -1455,7 +1455,7 @@
   },
   {
     "step": 39,
-    "time": "2026-12-16T12:58:13.658-05:00",
+    "time": "2026-12-16T14:44:04.430-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -1470,13 +1470,13 @@
   },
   {
     "step": 40,
-    "time": "2026-12-16T12:58:13.660-05:00",
+    "time": "2026-12-16T14:44:04.432-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "937cfa3c-eec1-44da-b67e-d24111792bd5"
+      "Idempotency-Key": "9acbde6a-3597-4f91-b11d-d008368cbcc9"
     },
     "requestBody": {
       "productId": "P01",
@@ -1495,70 +1495,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.5
   },
   {
     "step": 41,
-    "time": "2026-12-16T12:58:13.661-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "6991744a-11ec-41db-8ce2-08a353e34e3b",
-      "createdAt": "2026-12-16T12:58:13.659-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.659-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.4
-  },
-  {
-    "step": 42,
-    "time": "2026-12-16T12:58:13.661-05:00",
+    "time": "2026-12-16T14:44:04.433-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -1582,10 +1523,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "6991744a-11ec-41db-8ce2-08a353e34e3b",
-      "createdAt": "2026-12-16T12:58:13.659-05:00",
+      "id": "3dfa7953-dfa2-4a5a-a6a0-70888532ea70",
+      "createdAt": "2026-12-16T14:44:04.431-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.659-05:00",
+      "expiresAt": "2026-12-16T15:14:04.431-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1616,8 +1557,67 @@
     "ms": 0.5
   },
   {
+    "step": 42,
+    "time": "2026-12-16T14:44:04.433-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "3dfa7953-dfa2-4a5a-a6a0-70888532ea70",
+      "createdAt": "2026-12-16T14:44:04.431-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.431-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
     "step": 43,
-    "time": "2026-12-16T12:58:13.661-05:00",
+    "time": "2026-12-16T14:44:04.433-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -1629,10 +1629,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "6991744a-11ec-41db-8ce2-08a353e34e3b",
-          "createdAt": "2026-12-16T12:58:13.659-05:00",
+          "id": "3dfa7953-dfa2-4a5a-a6a0-70888532ea70",
+          "createdAt": "2026-12-16T14:44:04.431-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.659-05:00",
+          "expiresAt": "2026-12-16T15:14:04.431-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -1666,11 +1666,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.6
+    "ms": 0.4
   },
   {
     "step": 44,
-    "time": "2026-12-16T12:58:13.662-05:00",
+    "time": "2026-12-16T14:44:04.434-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -1688,11 +1688,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.5
+    "ms": 0.3
   },
   {
     "step": 45,
-    "time": "2026-12-16T12:58:13.663-05:00",
+    "time": "2026-12-16T14:44:04.434-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -1703,17 +1703,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 1.5
+    "ms": 2.1
   },
   {
     "step": 46,
-    "time": "2026-12-16T12:58:13.665-05:00",
+    "time": "2026-12-16T14:44:04.436-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "3a83df2a-43d3-4dbd-a37f-3f3861af1f53"
+      "Idempotency-Key": "5724bd89-b5f3-4e46-a8e5-a9650e45e606"
     },
     "requestBody": {
       "productId": "P01",
@@ -1732,11 +1732,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.6
+    "ms": 1
   },
   {
     "step": 47,
-    "time": "2026-12-16T12:58:13.665-05:00",
+    "time": "2026-12-16T14:44:04.438-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -1760,10 +1760,69 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "e5555d49-286a-49e0-a78f-629dc8a8bffd",
-      "createdAt": "2026-12-16T12:58:13.663-05:00",
+      "id": "dbd68db4-1c8e-44a6-b950-45f707e9af13",
+      "createdAt": "2026-12-16T14:44:04.434-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.663-05:00",
+      "expiresAt": "2026-12-16T15:14:04.434-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 48,
+    "time": "2026-12-16T14:44:04.438-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "dbd68db4-1c8e-44a6-b950-45f707e9af13",
+      "createdAt": "2026-12-16T14:44:04.434-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.434-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1794,67 +1853,8 @@
     "ms": 0.7
   },
   {
-    "step": 48,
-    "time": "2026-12-16T12:58:13.666-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "e5555d49-286a-49e0-a78f-629dc8a8bffd",
-      "createdAt": "2026-12-16T12:58:13.663-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.663-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.6
-  },
-  {
     "step": 49,
-    "time": "2026-12-16T12:58:13.666-05:00",
+    "time": "2026-12-16T14:44:04.439-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -1866,10 +1866,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "e5555d49-286a-49e0-a78f-629dc8a8bffd",
-          "createdAt": "2026-12-16T12:58:13.663-05:00",
+          "id": "dbd68db4-1c8e-44a6-b950-45f707e9af13",
+          "createdAt": "2026-12-16T14:44:04.434-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.663-05:00",
+          "expiresAt": "2026-12-16T15:14:04.434-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -1907,7 +1907,7 @@
   },
   {
     "step": 50,
-    "time": "2026-12-16T12:58:13.667-05:00",
+    "time": "2026-12-16T14:44:04.439-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -1929,7 +1929,7 @@
   },
   {
     "step": 51,
-    "time": "2026-12-16T12:58:13.667-05:00",
+    "time": "2026-12-16T14:44:04.440-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -1944,13 +1944,13 @@
   },
   {
     "step": 52,
-    "time": "2026-12-16T12:58:13.669-05:00",
+    "time": "2026-12-16T14:44:04.441-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "2b6b77a6-a545-47d0-977c-cdf8e13b6b92"
+      "Idempotency-Key": "1179debf-89de-4000-95d9-72ca9143d462"
     },
     "requestBody": {
       "productId": "P01",
@@ -1969,11 +1969,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.6
+    "ms": 0.5
   },
   {
     "step": 53,
-    "time": "2026-12-16T12:58:13.670-05:00",
+    "time": "2026-12-16T14:44:04.442-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -1997,10 +1997,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "0e16a081-28fb-4f7c-9a0d-abd87229948d",
-      "createdAt": "2026-12-16T12:58:13.667-05:00",
+      "id": "f8244a61-b453-4a9f-8763-27c20affa677",
+      "createdAt": "2026-12-16T14:44:04.440-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.667-05:00",
+      "expiresAt": "2026-12-16T15:14:04.440-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -2028,11 +2028,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.7
+    "ms": 0.5
   },
   {
     "step": 54,
-    "time": "2026-12-16T12:58:13.670-05:00",
+    "time": "2026-12-16T14:44:04.442-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -2056,10 +2056,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "0e16a081-28fb-4f7c-9a0d-abd87229948d",
-      "createdAt": "2026-12-16T12:58:13.667-05:00",
+      "id": "f8244a61-b453-4a9f-8763-27c20affa677",
+      "createdAt": "2026-12-16T14:44:04.440-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.667-05:00",
+      "expiresAt": "2026-12-16T15:14:04.440-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -2087,11 +2087,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.6
+    "ms": 0.9
   },
   {
     "step": 55,
-    "time": "2026-12-16T12:58:13.671-05:00",
+    "time": "2026-12-16T14:44:04.443-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -2103,10 +2103,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "0e16a081-28fb-4f7c-9a0d-abd87229948d",
-          "createdAt": "2026-12-16T12:58:13.667-05:00",
+          "id": "f8244a61-b453-4a9f-8763-27c20affa677",
+          "createdAt": "2026-12-16T14:44:04.440-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.667-05:00",
+          "expiresAt": "2026-12-16T15:14:04.440-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -2140,11 +2140,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.4
+    "ms": 0.6
   },
   {
     "step": 56,
-    "time": "2026-12-16T12:58:13.671-05:00",
+    "time": "2026-12-16T14:44:04.444-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -2162,11 +2162,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.4
+    "ms": 0.5
   },
   {
     "step": 57,
-    "time": "2026-12-16T12:58:13.672-05:00",
+    "time": "2026-12-16T14:44:04.444-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -2177,17 +2177,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.1
+    "ms": 1.9
   },
   {
     "step": 58,
-    "time": "2026-12-16T12:58:13.674-05:00",
+    "time": "2026-12-16T14:44:04.446-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "6d1458d8-7df8-4edf-a517-d8014a278e37"
+      "Idempotency-Key": "b4432ead-08de-40d9-b501-a11b371140c0"
     },
     "requestBody": {
       "productId": "P01",
@@ -2206,11 +2206,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.5
+    "ms": 0.7
   },
   {
     "step": 59,
-    "time": "2026-12-16T12:58:13.674-05:00",
+    "time": "2026-12-16T14:44:04.447-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -2234,69 +2234,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "a237d73c-6da6-4f63-a118-29826cca8d3f",
-      "createdAt": "2026-12-16T12:58:13.672-05:00",
+      "id": "793ec229-22d6-44ab-821e-510c0b03373a",
+      "createdAt": "2026-12-16T14:44:04.445-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.672-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.7
-  },
-  {
-    "step": 60,
-    "time": "2026-12-16T12:58:13.674-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "a237d73c-6da6-4f63-a118-29826cca8d3f",
-      "createdAt": "2026-12-16T12:58:13.672-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.672-05:00",
+      "expiresAt": "2026-12-16T15:14:04.445-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -2327,8 +2268,67 @@
     "ms": 0.6
   },
   {
+    "step": 60,
+    "time": "2026-12-16T14:44:04.447-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "793ec229-22d6-44ab-821e-510c0b03373a",
+      "createdAt": "2026-12-16T14:44:04.445-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.445-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.7
+  },
+  {
     "step": 61,
-    "time": "2026-12-16T12:58:13.675-05:00",
+    "time": "2026-12-16T14:44:04.448-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -2340,10 +2340,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "a237d73c-6da6-4f63-a118-29826cca8d3f",
-          "createdAt": "2026-12-16T12:58:13.672-05:00",
+          "id": "793ec229-22d6-44ab-821e-510c0b03373a",
+          "createdAt": "2026-12-16T14:44:04.445-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.672-05:00",
+          "expiresAt": "2026-12-16T15:14:04.445-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -2377,11 +2377,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.5
+    "ms": 0.4
   },
   {
     "step": 62,
-    "time": "2026-12-16T12:58:13.676-05:00",
+    "time": "2026-12-16T14:44:04.449-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -2403,7 +2403,7 @@
   },
   {
     "step": 63,
-    "time": "2026-12-16T12:58:13.676-05:00",
+    "time": "2026-12-16T14:44:04.449-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -2414,17 +2414,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 1.6
+    "ms": 1.4
   },
   {
     "step": 64,
-    "time": "2026-12-16T12:58:13.678-05:00",
+    "time": "2026-12-16T14:44:04.450-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "0b35b919-9721-4f00-9331-b1e8b9e5a2f1"
+      "Idempotency-Key": "7cddac42-d9fd-44ca-aebe-ca11008549c0"
     },
     "requestBody": {
       "productId": "P01",
@@ -2443,11 +2443,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.6
+    "ms": 0.5
   },
   {
     "step": 65,
-    "time": "2026-12-16T12:58:13.678-05:00",
+    "time": "2026-12-16T14:44:04.451-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -2471,10 +2471,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "7d82ef8e-3604-4d95-9436-0e6f7e91a2c3",
-      "createdAt": "2026-12-16T12:58:13.676-05:00",
+      "id": "3f7d5d50-05ca-478a-b390-ed53849334d0",
+      "createdAt": "2026-12-16T14:44:04.449-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.676-05:00",
+      "expiresAt": "2026-12-16T15:14:04.449-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -2502,11 +2502,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.7
+    "ms": 0.5
   },
   {
     "step": 66,
-    "time": "2026-12-16T12:58:13.679-05:00",
+    "time": "2026-12-16T14:44:04.451-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -2530,10 +2530,10 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "7d82ef8e-3604-4d95-9436-0e6f7e91a2c3",
-      "createdAt": "2026-12-16T12:58:13.676-05:00",
+      "id": "3f7d5d50-05ca-478a-b390-ed53849334d0",
+      "createdAt": "2026-12-16T14:44:04.449-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.676-05:00",
+      "expiresAt": "2026-12-16T15:14:04.449-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -2561,11 +2561,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.6
+    "ms": 0.5
   },
   {
     "step": 67,
-    "time": "2026-12-16T12:58:13.679-05:00",
+    "time": "2026-12-16T14:44:04.452-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -2577,10 +2577,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "7d82ef8e-3604-4d95-9436-0e6f7e91a2c3",
-          "createdAt": "2026-12-16T12:58:13.676-05:00",
+          "id": "3f7d5d50-05ca-478a-b390-ed53849334d0",
+          "createdAt": "2026-12-16T14:44:04.449-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.676-05:00",
+          "expiresAt": "2026-12-16T15:14:04.449-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -2618,7 +2618,7 @@
   },
   {
     "step": 68,
-    "time": "2026-12-16T12:58:13.680-05:00",
+    "time": "2026-12-16T14:44:04.452-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -2636,11 +2636,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.4
+    "ms": 0.7
   },
   {
     "step": 69,
-    "time": "2026-12-16T12:58:13.680-05:00",
+    "time": "2026-12-16T14:44:04.453-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -2651,17 +2651,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 1.9
+    "ms": 2
   },
   {
     "step": 70,
-    "time": "2026-12-16T12:58:13.682-05:00",
+    "time": "2026-12-16T14:44:04.455-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "6cb55ef5-f341-4cd5-bdd6-5170d81827fd"
+      "Idempotency-Key": "763e8969-864d-46b4-9f71-ebbdfefab4f9"
     },
     "requestBody": {
       "productId": "P01",
@@ -2680,70 +2680,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.7
   },
   {
     "step": 71,
-    "time": "2026-12-16T12:58:13.683-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "7aa90771-8fe5-44a6-9fc4-5d307afd03ce",
-      "createdAt": "2026-12-16T12:58:13.681-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.681-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.8
-  },
-  {
-    "step": 72,
-    "time": "2026-12-16T12:58:13.683-05:00",
+    "time": "2026-12-16T14:44:04.456-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -2767,10 +2708,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "7aa90771-8fe5-44a6-9fc4-5d307afd03ce",
-      "createdAt": "2026-12-16T12:58:13.681-05:00",
+      "id": "e48ae6c0-cf66-4a34-872a-80fef305c004",
+      "createdAt": "2026-12-16T14:44:04.453-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.681-05:00",
+      "expiresAt": "2026-12-16T15:14:04.453-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -2798,11 +2739,70 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.1
+    "ms": 0.5
+  },
+  {
+    "step": 72,
+    "time": "2026-12-16T14:44:04.456-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "e48ae6c0-cf66-4a34-872a-80fef305c004",
+      "createdAt": "2026-12-16T14:44:04.453-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.453-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.5
   },
   {
     "step": 73,
-    "time": "2026-12-16T12:58:13.685-05:00",
+    "time": "2026-12-16T14:44:04.457-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -2814,10 +2814,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "7aa90771-8fe5-44a6-9fc4-5d307afd03ce",
-          "createdAt": "2026-12-16T12:58:13.681-05:00",
+          "id": "e48ae6c0-cf66-4a34-872a-80fef305c004",
+          "createdAt": "2026-12-16T14:44:04.453-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.681-05:00",
+          "expiresAt": "2026-12-16T15:14:04.453-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -2851,11 +2851,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.6
+    "ms": 0.4
   },
   {
     "step": 74,
-    "time": "2026-12-16T12:58:13.685-05:00",
+    "time": "2026-12-16T14:44:04.457-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -2873,11 +2873,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.5
+    "ms": 0.3
   },
   {
     "step": 75,
-    "time": "2026-12-16T12:58:13.686-05:00",
+    "time": "2026-12-16T14:44:04.457-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -2888,17 +2888,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.1
+    "ms": 1.4
   },
   {
     "step": 76,
-    "time": "2026-12-16T12:58:13.688-05:00",
+    "time": "2026-12-16T14:44:04.459-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "c2065d06-744c-4d8f-b418-9a3e1cc42cab"
+      "Idempotency-Key": "44633922-134e-49dc-8676-874bd8a5e8cf"
     },
     "requestBody": {
       "productId": "P01",
@@ -2917,11 +2917,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.7
+    "ms": 0.4
   },
   {
     "step": 77,
-    "time": "2026-12-16T12:58:13.689-05:00",
+    "time": "2026-12-16T14:44:04.459-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -2943,12 +2943,12 @@
         "phone": "987654321"
       }
     },
-    "status": 200,
+    "status": 201,
     "responseBody": {
-      "id": "c3206606-8f10-445c-9346-7985c87f723d",
-      "createdAt": "2026-12-16T12:58:13.686-05:00",
+      "id": "c44887b7-646a-4f09-934c-870daf2f8b18",
+      "createdAt": "2026-12-16T14:44:04.458-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.686-05:00",
+      "expiresAt": "2026-12-16T15:14:04.458-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -2980,7 +2980,7 @@
   },
   {
     "step": 78,
-    "time": "2026-12-16T12:58:13.689-05:00",
+    "time": "2026-12-16T14:44:04.460-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -3002,12 +3002,12 @@
         "phone": "987654321"
       }
     },
-    "status": 201,
+    "status": 200,
     "responseBody": {
-      "id": "c3206606-8f10-445c-9346-7985c87f723d",
-      "createdAt": "2026-12-16T12:58:13.686-05:00",
+      "id": "c44887b7-646a-4f09-934c-870daf2f8b18",
+      "createdAt": "2026-12-16T14:44:04.458-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.686-05:00",
+      "expiresAt": "2026-12-16T15:14:04.458-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -3035,11 +3035,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.7
+    "ms": 0.5
   },
   {
     "step": 79,
-    "time": "2026-12-16T12:58:13.690-05:00",
+    "time": "2026-12-16T14:44:04.460-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -3051,721 +3051,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "c3206606-8f10-445c-9346-7985c87f723d",
-          "createdAt": "2026-12-16T12:58:13.686-05:00",
+          "id": "c44887b7-646a-4f09-934c-870daf2f8b18",
+          "createdAt": "2026-12-16T14:44:04.458-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.686-05:00",
-          "customer": {
-            "id": "A",
-            "name": "Ana Pérez"
-          },
-          "shippingAddress": {
-            "addressLine": "Av. Larco 123",
-            "district": "Miraflores",
-            "phone": "987654321"
-          },
-          "items": [
-            {
-              "productId": "P01",
-              "name": "Teclado",
-              "quantity": 1,
-              "unitPrice": "100.00",
-              "subtotal": "100.00"
-            }
-          ],
-          "amounts": {
-            "subtotal": "100.00",
-            "discount": "0.00",
-            "igv": "18.00",
-            "shipping": "12.00",
-            "total": "130.00",
-            "currency": "PEN"
-          }
-        }
-      ],
-      "page": 1,
-      "pageSize": 5,
-      "totalItems": 1,
-      "totalPages": 1
-    },
-    "ms": 0.5
-  },
-  {
-    "step": 80,
-    "time": "2026-12-16T12:58:13.690-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/products/P01",
-    "headers": {},
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "id": "P01",
-      "name": "Teclado",
-      "description": "Teclado USB",
-      "price": "100.00",
-      "currency": "PEN",
-      "category": "general",
-      "stock": 9,
-      "availability": "DISPONIBLE",
-      "currentDiscount": null
-    },
-    "ms": 0.3
-  },
-  {
-    "step": 81,
-    "time": "2026-12-16T12:58:13.691-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/reset",
-    "headers": {},
-    "requestBody": {
-      "productIds": null,
-      "freeze": true
-    },
-    "status": 200,
-    "responseBody": null,
-    "ms": 2
-  },
-  {
-    "step": 82,
-    "time": "2026-12-16T12:58:13.693-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "052d57fd-31c7-4cc8-bc96-a6c314257035"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 0.6
-  },
-  {
-    "step": 83,
-    "time": "2026-12-16T12:58:13.694-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "7419ef19-4fb9-4c75-8ba2-b70b1e6ee98d",
-      "createdAt": "2026-12-16T12:58:13.691-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.691-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.9
-  },
-  {
-    "step": 84,
-    "time": "2026-12-16T12:58:13.694-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "7419ef19-4fb9-4c75-8ba2-b70b1e6ee98d",
-      "createdAt": "2026-12-16T12:58:13.691-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.691-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.7
-  },
-  {
-    "step": 85,
-    "time": "2026-12-16T12:58:13.695-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)"
-    },
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "id": "7419ef19-4fb9-4c75-8ba2-b70b1e6ee98d",
-          "createdAt": "2026-12-16T12:58:13.691-05:00",
-          "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.691-05:00",
-          "customer": {
-            "id": "A",
-            "name": "Ana Pérez"
-          },
-          "shippingAddress": {
-            "addressLine": "Av. Larco 123",
-            "district": "Miraflores",
-            "phone": "987654321"
-          },
-          "items": [
-            {
-              "productId": "P01",
-              "name": "Teclado",
-              "quantity": 1,
-              "unitPrice": "100.00",
-              "subtotal": "100.00"
-            }
-          ],
-          "amounts": {
-            "subtotal": "100.00",
-            "discount": "0.00",
-            "igv": "18.00",
-            "shipping": "12.00",
-            "total": "130.00",
-            "currency": "PEN"
-          }
-        }
-      ],
-      "page": 1,
-      "pageSize": 5,
-      "totalItems": 1,
-      "totalPages": 1
-    },
-    "ms": 0.5
-  },
-  {
-    "step": 86,
-    "time": "2026-12-16T12:58:13.695-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/products/P01",
-    "headers": {},
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "id": "P01",
-      "name": "Teclado",
-      "description": "Teclado USB",
-      "price": "100.00",
-      "currency": "PEN",
-      "category": "general",
-      "stock": 9,
-      "availability": "DISPONIBLE",
-      "currentDiscount": null
-    },
-    "ms": 0.3
-  },
-  {
-    "step": 87,
-    "time": "2026-12-16T12:58:13.696-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/reset",
-    "headers": {},
-    "requestBody": {
-      "productIds": null,
-      "freeze": true
-    },
-    "status": 200,
-    "responseBody": null,
-    "ms": 1.7
-  },
-  {
-    "step": 88,
-    "time": "2026-12-16T12:58:13.697-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "36239df7-7c9f-4b1d-aca7-7465df6acc03"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 0.5
-  },
-  {
-    "step": 89,
-    "time": "2026-12-16T12:58:13.698-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "9000fff6-9807-4294-b513-f52224ec86af",
-      "createdAt": "2026-12-16T12:58:13.696-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.696-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.7
-  },
-  {
-    "step": 90,
-    "time": "2026-12-16T12:58:13.698-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "9000fff6-9807-4294-b513-f52224ec86af",
-      "createdAt": "2026-12-16T12:58:13.696-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.696-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.8
-  },
-  {
-    "step": 91,
-    "time": "2026-12-16T12:58:13.699-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)"
-    },
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "id": "9000fff6-9807-4294-b513-f52224ec86af",
-          "createdAt": "2026-12-16T12:58:13.696-05:00",
-          "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.696-05:00",
-          "customer": {
-            "id": "A",
-            "name": "Ana Pérez"
-          },
-          "shippingAddress": {
-            "addressLine": "Av. Larco 123",
-            "district": "Miraflores",
-            "phone": "987654321"
-          },
-          "items": [
-            {
-              "productId": "P01",
-              "name": "Teclado",
-              "quantity": 1,
-              "unitPrice": "100.00",
-              "subtotal": "100.00"
-            }
-          ],
-          "amounts": {
-            "subtotal": "100.00",
-            "discount": "0.00",
-            "igv": "18.00",
-            "shipping": "12.00",
-            "total": "130.00",
-            "currency": "PEN"
-          }
-        }
-      ],
-      "page": 1,
-      "pageSize": 5,
-      "totalItems": 1,
-      "totalPages": 1
-    },
-    "ms": 0.5
-  },
-  {
-    "step": 92,
-    "time": "2026-12-16T12:58:13.700-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/products/P01",
-    "headers": {},
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "id": "P01",
-      "name": "Teclado",
-      "description": "Teclado USB",
-      "price": "100.00",
-      "currency": "PEN",
-      "category": "general",
-      "stock": 9,
-      "availability": "DISPONIBLE",
-      "currentDiscount": null
-    },
-    "ms": 0.5
-  },
-  {
-    "step": 93,
-    "time": "2026-12-16T12:58:13.700-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/reset",
-    "headers": {},
-    "requestBody": {
-      "productIds": null,
-      "freeze": true
-    },
-    "status": 200,
-    "responseBody": null,
-    "ms": 2.6
-  },
-  {
-    "step": 94,
-    "time": "2026-12-16T12:58:13.703-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "36c1ed31-f3d6-4f5f-861a-d8adc4211e71"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 0.7
-  },
-  {
-    "step": 95,
-    "time": "2026-12-16T12:58:13.704-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "de37a643-6a8e-4bb9-af02-0500bec32198",
-      "createdAt": "2026-12-16T12:58:13.700-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.700-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.6
-  },
-  {
-    "step": 96,
-    "time": "2026-12-16T12:58:13.704-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "de37a643-6a8e-4bb9-af02-0500bec32198",
-      "createdAt": "2026-12-16T12:58:13.700-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.700-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.8
-  },
-  {
-    "step": 97,
-    "time": "2026-12-16T12:58:13.704-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)"
-    },
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "id": "de37a643-6a8e-4bb9-af02-0500bec32198",
-          "createdAt": "2026-12-16T12:58:13.700-05:00",
-          "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.700-05:00",
+          "expiresAt": "2026-12-16T15:14:04.458-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -3802,8 +3091,8 @@
     "ms": 0.4
   },
   {
-    "step": 98,
-    "time": "2026-12-16T12:58:13.705-05:00",
+    "step": 80,
+    "time": "2026-12-16T14:44:04.461-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -3821,11 +3110,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.7
+    "ms": 0.3
   },
   {
-    "step": 99,
-    "time": "2026-12-16T12:58:13.706-05:00",
+    "step": 81,
+    "time": "2026-12-16T14:44:04.461-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -3836,17 +3125,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.2
+    "ms": 1.8
   },
   {
-    "step": 100,
-    "time": "2026-12-16T12:58:13.708-05:00",
+    "step": 82,
+    "time": "2026-12-16T14:44:04.463-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "deda58e4-5fa7-43e0-a93f-1d6553a44208"
+      "Idempotency-Key": "a60fddf3-a994-49ea-9ef5-81af566f3f9f"
     },
     "requestBody": {
       "productId": "P01",
@@ -3868,67 +3157,8 @@
     "ms": 0.6
   },
   {
-    "step": 101,
-    "time": "2026-12-16T12:58:13.709-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "d6e7b9ed-92d6-4f4a-b244-2c5e8ef0a20d",
-      "createdAt": "2026-12-16T12:58:13.706-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.706-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.7
-  },
-  {
-    "step": 102,
-    "time": "2026-12-16T12:58:13.709-05:00",
+    "step": 83,
+    "time": "2026-12-16T14:44:04.464-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -3952,10 +3182,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "d6e7b9ed-92d6-4f4a-b244-2c5e8ef0a20d",
-      "createdAt": "2026-12-16T12:58:13.706-05:00",
+      "id": "9b9476ca-a6db-4a26-b731-1956dffc2676",
+      "createdAt": "2026-12-16T14:44:04.461-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.706-05:00",
+      "expiresAt": "2026-12-16T15:14:04.461-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -3983,11 +3213,70 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.8
+    "ms": 0.6
   },
   {
-    "step": 103,
-    "time": "2026-12-16T12:58:13.710-05:00",
+    "step": 84,
+    "time": "2026-12-16T14:44:04.464-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "9b9476ca-a6db-4a26-b731-1956dffc2676",
+      "createdAt": "2026-12-16T14:44:04.461-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.461-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 85,
+    "time": "2026-12-16T14:44:04.464-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -3999,10 +3288,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "d6e7b9ed-92d6-4f4a-b244-2c5e8ef0a20d",
-          "createdAt": "2026-12-16T12:58:13.706-05:00",
+          "id": "9b9476ca-a6db-4a26-b731-1956dffc2676",
+          "createdAt": "2026-12-16T14:44:04.461-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.706-05:00",
+          "expiresAt": "2026-12-16T15:14:04.461-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -4036,11 +3325,722 @@
       "totalItems": 1,
       "totalPages": 1
     },
+    "ms": 0.4
+  },
+  {
+    "step": 86,
+    "time": "2026-12-16T14:44:04.465-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "100.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 9,
+      "availability": "DISPONIBLE",
+      "currentDiscount": null
+    },
+    "ms": 0.4
+  },
+  {
+    "step": 87,
+    "time": "2026-12-16T14:44:04.465-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 1.6
+  },
+  {
+    "step": 88,
+    "time": "2026-12-16T14:44:04.467-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "cf6d8fb9-1686-4c16-855c-606daf13376b"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
     "ms": 0.6
   },
   {
+    "step": 89,
+    "time": "2026-12-16T14:44:04.468-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "16879106-3e5c-4809-bf92-e8c9a9650734",
+      "createdAt": "2026-12-16T14:44:04.466-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.466-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 90,
+    "time": "2026-12-16T14:44:04.468-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "16879106-3e5c-4809-bf92-e8c9a9650734",
+      "createdAt": "2026-12-16T14:44:04.466-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.466-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 91,
+    "time": "2026-12-16T14:44:04.468-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "16879106-3e5c-4809-bf92-e8c9a9650734",
+          "createdAt": "2026-12-16T14:44:04.466-05:00",
+          "status": "PENDIENTE",
+          "expiresAt": "2026-12-16T15:14:04.466-05:00",
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 1,
+      "totalPages": 1
+    },
+    "ms": 0.4
+  },
+  {
+    "step": 92,
+    "time": "2026-12-16T14:44:04.469-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "100.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 9,
+      "availability": "DISPONIBLE",
+      "currentDiscount": null
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 93,
+    "time": "2026-12-16T14:44:04.470-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 1.9
+  },
+  {
+    "step": 94,
+    "time": "2026-12-16T14:44:04.472-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "22e896cb-1265-470a-9bd5-92a059c93a91"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 95,
+    "time": "2026-12-16T14:44:04.472-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "4503bfe2-fa77-4dc5-80d1-8f17c969a7f2",
+      "createdAt": "2026-12-16T14:44:04.470-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.470-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 96,
+    "time": "2026-12-16T14:44:04.472-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "4503bfe2-fa77-4dc5-80d1-8f17c969a7f2",
+      "createdAt": "2026-12-16T14:44:04.470-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.470-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 97,
+    "time": "2026-12-16T14:44:04.473-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "4503bfe2-fa77-4dc5-80d1-8f17c969a7f2",
+          "createdAt": "2026-12-16T14:44:04.470-05:00",
+          "status": "PENDIENTE",
+          "expiresAt": "2026-12-16T15:14:04.470-05:00",
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 1,
+      "totalPages": 1
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 98,
+    "time": "2026-12-16T14:44:04.474-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "100.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 9,
+      "availability": "DISPONIBLE",
+      "currentDiscount": null
+    },
+    "ms": 0.3
+  },
+  {
+    "step": 99,
+    "time": "2026-12-16T14:44:04.474-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 1.9
+  },
+  {
+    "step": 100,
+    "time": "2026-12-16T14:44:04.476-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "cccfc62f-7994-46fa-a838-06ef421042b6"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 101,
+    "time": "2026-12-16T14:44:04.477-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "fdb2a6c1-b9c3-49ac-8048-deaa307d7530",
+      "createdAt": "2026-12-16T14:44:04.474-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.474-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 102,
+    "time": "2026-12-16T14:44:04.477-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "fdb2a6c1-b9c3-49ac-8048-deaa307d7530",
+      "createdAt": "2026-12-16T14:44:04.474-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.474-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 103,
+    "time": "2026-12-16T14:44:04.477-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "fdb2a6c1-b9c3-49ac-8048-deaa307d7530",
+          "createdAt": "2026-12-16T14:44:04.474-05:00",
+          "status": "PENDIENTE",
+          "expiresAt": "2026-12-16T15:14:04.474-05:00",
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 1,
+      "totalPages": 1
+    },
+    "ms": 0.5
+  },
+  {
     "step": 104,
-    "time": "2026-12-16T12:58:13.710-05:00",
+    "time": "2026-12-16T14:44:04.478-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -4062,7 +4062,7 @@
   },
   {
     "step": 105,
-    "time": "2026-12-16T12:58:13.711-05:00",
+    "time": "2026-12-16T14:44:04.479-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -4073,17 +4073,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.7
+    "ms": 2.3
   },
   {
     "step": 106,
-    "time": "2026-12-16T12:58:13.714-05:00",
+    "time": "2026-12-16T14:44:04.481-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "e6a5dccb-e10a-4462-b23d-87441c9b0698"
+      "Idempotency-Key": "e14ea756-abd5-46e6-902e-0cc716b2eeea"
     },
     "requestBody": {
       "productId": "P01",
@@ -4106,7 +4106,7 @@
   },
   {
     "step": 107,
-    "time": "2026-12-16T12:58:13.715-05:00",
+    "time": "2026-12-16T14:44:04.482-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -4130,306 +4130,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "dc142503-2673-463a-b77d-85997fa83f82",
-      "createdAt": "2026-12-16T12:58:13.711-05:00",
+      "id": "765174cc-2626-4902-878e-fde666fa9765",
+      "createdAt": "2026-12-16T14:44:04.479-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.711-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 0.9
-  },
-  {
-    "step": 108,
-    "time": "2026-12-16T12:58:13.715-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "dc142503-2673-463a-b77d-85997fa83f82",
-      "createdAt": "2026-12-16T12:58:13.711-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.711-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 1
-  },
-  {
-    "step": 109,
-    "time": "2026-12-16T12:58:13.716-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)"
-    },
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "id": "dc142503-2673-463a-b77d-85997fa83f82",
-          "createdAt": "2026-12-16T12:58:13.711-05:00",
-          "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.711-05:00",
-          "customer": {
-            "id": "A",
-            "name": "Ana Pérez"
-          },
-          "shippingAddress": {
-            "addressLine": "Av. Larco 123",
-            "district": "Miraflores",
-            "phone": "987654321"
-          },
-          "items": [
-            {
-              "productId": "P01",
-              "name": "Teclado",
-              "quantity": 1,
-              "unitPrice": "100.00",
-              "subtotal": "100.00"
-            }
-          ],
-          "amounts": {
-            "subtotal": "100.00",
-            "discount": "0.00",
-            "igv": "18.00",
-            "shipping": "12.00",
-            "total": "130.00",
-            "currency": "PEN"
-          }
-        }
-      ],
-      "page": 1,
-      "pageSize": 5,
-      "totalItems": 1,
-      "totalPages": 1
-    },
-    "ms": 0.6
-  },
-  {
-    "step": 110,
-    "time": "2026-12-16T12:58:13.717-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/products/P01",
-    "headers": {},
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "id": "P01",
-      "name": "Teclado",
-      "description": "Teclado USB",
-      "price": "100.00",
-      "currency": "PEN",
-      "category": "general",
-      "stock": 9,
-      "availability": "DISPONIBLE",
-      "currentDiscount": null
-    },
-    "ms": 0.6
-  },
-  {
-    "step": 111,
-    "time": "2026-12-16T12:58:13.718-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/reset",
-    "headers": {},
-    "requestBody": {
-      "productIds": null,
-      "freeze": true
-    },
-    "status": 200,
-    "responseBody": null,
-    "ms": 2.4
-  },
-  {
-    "step": 112,
-    "time": "2026-12-16T12:58:13.720-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "ac21dcb0-d6a8-4edd-bf7b-1f8b92f041bf"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 0.7
-  },
-  {
-    "step": 113,
-    "time": "2026-12-16T12:58:13.721-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "2a50fdba-1527-4bed-b6da-45894032f210",
-      "createdAt": "2026-12-16T12:58:13.718-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.718-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 1
-  },
-  {
-    "step": 114,
-    "time": "2026-12-16T12:58:13.721-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "K-002"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 200,
-    "responseBody": {
-      "id": "2a50fdba-1527-4bed-b6da-45894032f210",
-      "createdAt": "2026-12-16T12:58:13.718-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.718-05:00",
+      "expiresAt": "2026-12-16T15:14:04.479-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -4460,8 +4164,67 @@
     "ms": 0.8
   },
   {
-    "step": 115,
-    "time": "2026-12-16T12:58:13.722-05:00",
+    "step": 108,
+    "time": "2026-12-16T14:44:04.483-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "765174cc-2626-4902-878e-fde666fa9765",
+      "createdAt": "2026-12-16T14:44:04.479-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.479-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 109,
+    "time": "2026-12-16T14:44:04.483-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -4473,10 +4236,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "2a50fdba-1527-4bed-b6da-45894032f210",
-          "createdAt": "2026-12-16T12:58:13.718-05:00",
+          "id": "765174cc-2626-4902-878e-fde666fa9765",
+          "createdAt": "2026-12-16T14:44:04.479-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.718-05:00",
+          "expiresAt": "2026-12-16T15:14:04.479-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -4510,11 +4273,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.7
+    "ms": 0.5
   },
   {
-    "step": 116,
-    "time": "2026-12-16T12:58:13.723-05:00",
+    "step": 110,
+    "time": "2026-12-16T14:44:04.484-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -4532,11 +4295,11 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.5
+    "ms": 0.3
   },
   {
-    "step": 117,
-    "time": "2026-12-16T12:58:13.724-05:00",
+    "step": 111,
+    "time": "2026-12-16T14:44:04.484-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -4547,17 +4310,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.2
+    "ms": 1.9
   },
   {
-    "step": 118,
-    "time": "2026-12-16T12:58:13.726-05:00",
+    "step": 112,
+    "time": "2026-12-16T14:44:04.486-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "ea2187c5-5be1-4f4a-b6a8-cc361b227d05"
+      "Idempotency-Key": "98726f14-dfbf-4835-86bb-ddaef3574b46"
     },
     "requestBody": {
       "productId": "P01",
@@ -4579,8 +4342,67 @@
     "ms": 0.7
   },
   {
-    "step": 119,
-    "time": "2026-12-16T12:58:13.727-05:00",
+    "step": 113,
+    "time": "2026-12-16T14:44:04.487-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "e9d80868-cce3-4e38-8db4-9f61dad8a127",
+      "createdAt": "2026-12-16T14:44:04.485-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.485-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 114,
+    "time": "2026-12-16T14:44:04.487-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -4604,10 +4426,188 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "1b097086-5c9e-4c9d-8a83-9b6090c73753",
-      "createdAt": "2026-12-16T12:58:13.724-05:00",
+      "id": "e9d80868-cce3-4e38-8db4-9f61dad8a127",
+      "createdAt": "2026-12-16T14:44:04.485-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.724-05:00",
+      "expiresAt": "2026-12-16T15:14:04.485-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 115,
+    "time": "2026-12-16T14:44:04.488-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "e9d80868-cce3-4e38-8db4-9f61dad8a127",
+          "createdAt": "2026-12-16T14:44:04.485-05:00",
+          "status": "PENDIENTE",
+          "expiresAt": "2026-12-16T15:14:04.485-05:00",
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 1,
+      "totalPages": 1
+    },
+    "ms": 0.4
+  },
+  {
+    "step": 116,
+    "time": "2026-12-16T14:44:04.489-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "100.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 9,
+      "availability": "DISPONIBLE",
+      "currentDiscount": null
+    },
+    "ms": 0.3
+  },
+  {
+    "step": 117,
+    "time": "2026-12-16T14:44:04.489-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 1.6
+  },
+  {
+    "step": 118,
+    "time": "2026-12-16T14:44:04.491-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "c272baae-c91c-4eac-b516-9b0636fb2870"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 119,
+    "time": "2026-12-16T14:44:04.491-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "K-002"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "5e806129-f661-4e15-a1d3-105de0d126a1",
+      "createdAt": "2026-12-16T14:44:04.489-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:04.489-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -4639,7 +4639,7 @@
   },
   {
     "step": 120,
-    "time": "2026-12-16T12:58:13.727-05:00",
+    "time": "2026-12-16T14:44:04.491-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
@@ -4661,12 +4661,12 @@
         "phone": "987654321"
       }
     },
-    "status": 201,
+    "status": 200,
     "responseBody": {
-      "id": "1b097086-5c9e-4c9d-8a83-9b6090c73753",
-      "createdAt": "2026-12-16T12:58:13.724-05:00",
+      "id": "5e806129-f661-4e15-a1d3-105de0d126a1",
+      "createdAt": "2026-12-16T14:44:04.489-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:13.724-05:00",
+      "expiresAt": "2026-12-16T15:14:04.489-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -4694,11 +4694,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.8
+    "ms": 0.6
   },
   {
     "step": 121,
-    "time": "2026-12-16T12:58:13.728-05:00",
+    "time": "2026-12-16T14:44:04.492-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -4710,10 +4710,10 @@
     "responseBody": {
       "items": [
         {
-          "id": "1b097086-5c9e-4c9d-8a83-9b6090c73753",
-          "createdAt": "2026-12-16T12:58:13.724-05:00",
+          "id": "5e806129-f661-4e15-a1d3-105de0d126a1",
+          "createdAt": "2026-12-16T14:44:04.489-05:00",
           "status": "PENDIENTE",
-          "expiresAt": "2026-12-16T13:28:13.724-05:00",
+          "expiresAt": "2026-12-16T15:14:04.489-05:00",
           "customer": {
             "id": "A",
             "name": "Ana Pérez"
@@ -4747,11 +4747,11 @@
       "totalItems": 1,
       "totalPages": 1
     },
-    "ms": 0.5
+    "ms": 0.4
   },
   {
     "step": 122,
-    "time": "2026-12-16T12:58:13.729-05:00",
+    "time": "2026-12-16T14:44:04.493-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -4769,6 +4769,6 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.5
+    "ms": 0.3
   }
 ]

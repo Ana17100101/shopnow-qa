@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-07
 - **Riesgo:** Redondeo (P1)
-- **Tiempo:** 9 ms
+- **Tiempo:** 6 ms
 - **Pasos:** 1. Enviar GET /cart/summary
 - **Datos de entrada:** P19 y P20 a S/ 10.14
 - **Resultado esperado:** HTTP 200; subtotal 20.28; discount 0.00; igv 3.65; shipping 12.00; total 35.93; el IGV no es 3.66

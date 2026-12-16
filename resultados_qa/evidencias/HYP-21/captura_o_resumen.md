@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 15 ms
+- **Tiempo:** 12 ms
 - **Resultado esperado:** 401 UNAUTHORIZED en todos los casos
 - **Resultado obtenido:** POST /cart/items → 200; GET /cart → 401 UNAUTHORIZED; POST /orders → 401 UNAUTHORIZED; GET /cart → 401 UNAUTHORIZED; POST /orders → 401 UNAUTHORIZED; GET /orders → 200. 9 de 9 comprobaciones correctas
 

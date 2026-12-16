@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-03
 - **Riesgo:** Descuentos y desglose del importe (P1)
-- **Tiempo:** 7 ms
+- **Tiempo:** 8 ms
 - **Pasos:** 1. Enviar GET /cart/summary
 - **Datos de entrada:** P14 a S/ 100.00 con 30%
 - **Resultado esperado:** HTTP 200; subtotal 100.00; discount 30.00; igv 12.60; shipping 12.00; total 94.60

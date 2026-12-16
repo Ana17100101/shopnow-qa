@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.237-05:00",
+    "time": "2026-12-16T14:44:05.684-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.8
+    "ms": 3.4
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.242-05:00",
+    "time": "2026-12-16T14:44:05.688-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P03",
@@ -36,6 +36,6 @@
         "percentage": 10
       }
     },
-    "ms": 0.8
+    "ms": 1.1
   }
 ]

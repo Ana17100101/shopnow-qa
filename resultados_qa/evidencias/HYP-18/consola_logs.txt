@@ -1,7 +1,7 @@
-12:58:16.234 [preparación] POST /__test/reset -> 200  (5.2 ms)
-12:58:16.241 [preparación] POST /__test/token -> 200  (3.7 ms)
-12:58:16.245 [contrato] POST /v1/cart/items -> 200  (1.8 ms)
-12:58:16.247 [contrato] POST /v1/orders -> 201  (2.7 ms)
-12:58:16.250 [OK] Respuesta: HTTP: esperado 201; obtenido 201
-12:58:16.250 [contrato] GET /v1/orders/3464b535-4d24-44b5-8904-8b89c968264c -> 200  (1.8 ms)
-12:58:16.252 [OK] addressLine: esperado Av. O'Higgins 100 <b>Dpto. 2</b> 😀; obtenido Av. O'Higgins 100 <b>Dpto. 2</b> 😀
+14:44:06.362 [preparación] POST /__test/reset -> 200  (2.1 ms)
+14:44:06.365 [preparación] POST /__test/token -> 200  (0.9 ms)
+14:44:06.366 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
+14:44:06.367 [contrato] POST /v1/orders -> 201  (1.4 ms)
+14:44:06.368 [OK] Respuesta: HTTP: esperado 201; obtenido 201
+14:44:06.368 [contrato] GET /v1/orders/c35f4a58-3f59-4f2b-ba4a-e74bd3eedbe5 -> 200  (0.9 ms)
+14:44:06.370 [OK] addressLine: esperado Av. O'Higgins 100 <b>Dpto. 2</b> 😀; obtenido Av. O'Higgins 100 <b>Dpto. 2</b> 😀

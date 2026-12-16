@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-07; HU-03 / AC-17
 - **Riesgo:** Pedidos duplicados (P1)
-- **Tiempo:** 26 ms
+- **Tiempo:** 21 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Retirar el fallo. 3. Repetir la misma solicitud. 4. Consultar GET /orders y GET /products/P01
 - **Datos de entrada:** Idempotency-Key=K-006, expectedTotal=236.00 en ambas; expectedPrices=P01:100.00; shippingAddress=D1
 - **Resultado esperado:** Paso 1: HTTP 500, code INTERNAL_ERROR. Paso 3: HTTP 201. Paso 4: hay exactamente 1 pedido y P01 queda con stock 8

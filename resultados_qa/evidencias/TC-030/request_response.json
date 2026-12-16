@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.496-05:00",
+    "time": "2026-12-16T14:44:05.091-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.8
+    "ms": 1.8
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.500-05:00",
+    "time": "2026-12-16T14:44:05.093-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.1
+    "ms": 0.8
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.501-05:00",
+    "time": "2026-12-16T14:44:05.094-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "9929f0bd-84ed-4e8c-938e-ef0fa9b469a8"
+      "Idempotency-Key": "ad19e711-7680-4836-aadc-4fb73dd4afa8"
     },
     "requestBody": {
       "productId": "P01",
@@ -62,7 +62,7 @@
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.502-05:00",
+    "time": "2026-12-16T14:44:05.095-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -75,17 +75,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 0.7
+    "ms": 0.5
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.503-05:00",
+    "time": "2026-12-16T14:44:05.095-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente B)",
-      "Idempotency-Key": "3b215786-dedc-4e28-b861-25a7969c2d40"
+      "Idempotency-Key": "2c1e6b17-f612-43b5-8744-cba26391a67d"
     },
     "requestBody": {
       "productId": "P03",
@@ -104,11 +104,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.7
+    "ms": 0.5
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:14.504-05:00",
+    "time": "2026-12-16T14:44:05.096-05:00",
     "kind": "contrato",
     "method": "DELETE",
     "url": "/v1/cart/items/P01",
@@ -121,11 +121,11 @@
       "code": "CART_ITEM_NOT_FOUND",
       "message": "El producto no está en el carrito."
     },
-    "ms": 0.9
+    "ms": 0.8
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:14.506-05:00",
+    "time": "2026-12-16T14:44:05.098-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",

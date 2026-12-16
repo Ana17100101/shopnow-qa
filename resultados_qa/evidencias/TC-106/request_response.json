@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.403-05:00",
+    "time": "2026-12-16T14:44:05.027-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 4.8
+    "ms": 3.1
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.409-05:00",
+    "time": "2026-12-16T14:44:05.031-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/products/P22",
@@ -32,7 +32,7 @@
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.411-05:00",
+    "time": "2026-12-16T14:44:05.033-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -45,17 +45,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.2
+    "ms": 1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.412-05:00",
+    "time": "2026-12-16T14:44:05.034-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "930e231a-8f9b-45e7-844d-1f8b4772562c"
+      "Idempotency-Key": "faa3ea10-b2c9-4eca-9e88-f3172a602c08"
     },
     "requestBody": {
       "productId": "P22",
@@ -74,11 +74,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.1
+    "ms": 1
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.413-05:00",
+    "time": "2026-12-16T14:44:05.035-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart/summary",
@@ -95,6 +95,6 @@
       "total": "39.54",
       "currency": "PEN"
     },
-    "ms": 1.1
+    "ms": 2.5
   }
 ]

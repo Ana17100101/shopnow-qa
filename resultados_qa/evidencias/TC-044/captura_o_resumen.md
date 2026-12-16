@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-07
 - **Riesgo:** Redondeo (P1)
-- **Tiempo:** 8 ms
+- **Tiempo:** 6 ms
 - **Pasos:** 1. Enviar GET /cart/summary
 - **Datos de entrada:** P22 a S/ 33.35 con 10%; descuento sin redondear 3.335
 - **Resultado esperado:** HTTP 200; subtotal 33.35; discount 3.34; igv 5.40; shipping 12.00; total 47.41

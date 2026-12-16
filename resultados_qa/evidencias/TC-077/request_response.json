@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.567-05:00",
+    "time": "2026-12-16T14:44:05.933-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.9
+    "ms": 2.4
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.572-05:00",
+    "time": "2026-12-16T14:44:05.937-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -36,7 +36,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "09187091-1b02-44ef-bd52-26b0e84d2650",
+      "id": "0d8bad59-1903-441f-8a34-4c70f942471e",
       "createdAt": "2026-12-01T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -67,11 +67,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.4
+    "ms": 1.5
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.574-05:00",
+    "time": "2026-12-16T14:44:05.939-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -91,7 +91,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "87363e5a-68b1-47d6-a904-5766ef796904",
+      "id": "b3db337b-e9f1-4291-990b-725e532022d3",
       "createdAt": "2026-12-02T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -122,11 +122,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.1
+    "ms": 1.2
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.575-05:00",
+    "time": "2026-12-16T14:44:05.940-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -146,7 +146,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "b989445a-987c-4550-aa2b-d469000d7347",
+      "id": "dacd2dbf-2f21-486c-9077-3c1eed4b1ac3",
       "createdAt": "2026-12-03T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -181,7 +181,7 @@
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:15.576-05:00",
+    "time": "2026-12-16T14:44:05.941-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -201,7 +201,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "bdb9b91b-d46a-4828-965e-e840eae06792",
+      "id": "5a49e806-cbff-49bc-99dc-4e2e5406e915",
       "createdAt": "2026-12-04T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -232,11 +232,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.6
+    "ms": 0.9
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:15.577-05:00",
+    "time": "2026-12-16T14:44:05.942-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/orders",
@@ -256,7 +256,7 @@
     },
     "status": 200,
     "responseBody": {
-      "id": "8caf6a53-31f4-4a05-9d72-9738c2f6db4c",
+      "id": "6f26301a-c8a8-4283-9b24-aef989060be5",
       "createdAt": "2026-12-05T10:00:00.000-05:00",
       "status": "CONFIRMADO",
       "expiresAt": null,
@@ -287,11 +287,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.5
+    "ms": 0.7
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:15.578-05:00",
+    "time": "2026-12-16T14:44:05.943-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -304,11 +304,11 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 0.7
+    "ms": 0.6
   },
   {
     "step": 8,
-    "time": "2026-12-16T12:58:15.578-05:00",
+    "time": "2026-12-16T14:44:05.944-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders?page=1",
@@ -320,7 +320,7 @@
     "responseBody": {
       "items": [
         {
-          "id": "8caf6a53-31f4-4a05-9d72-9738c2f6db4c",
+          "id": "6f26301a-c8a8-4283-9b24-aef989060be5",
           "createdAt": "2026-12-05T10:00:00.000-05:00",
           "status": "CONFIRMADO",
           "expiresAt": null,
@@ -352,7 +352,7 @@
           }
         },
         {
-          "id": "bdb9b91b-d46a-4828-965e-e840eae06792",
+          "id": "5a49e806-cbff-49bc-99dc-4e2e5406e915",
           "createdAt": "2026-12-04T10:00:00.000-05:00",
           "status": "CONFIRMADO",
           "expiresAt": null,
@@ -384,7 +384,7 @@
           }
         },
         {
-          "id": "b989445a-987c-4550-aa2b-d469000d7347",
+          "id": "dacd2dbf-2f21-486c-9077-3c1eed4b1ac3",
           "createdAt": "2026-12-03T10:00:00.000-05:00",
           "status": "CONFIRMADO",
           "expiresAt": null,
@@ -416,7 +416,7 @@
           }
         },
         {
-          "id": "87363e5a-68b1-47d6-a904-5766ef796904",
+          "id": "b3db337b-e9f1-4291-990b-725e532022d3",
           "createdAt": "2026-12-02T10:00:00.000-05:00",
           "status": "CONFIRMADO",
           "expiresAt": null,
@@ -448,7 +448,7 @@
           }
         },
         {
-          "id": "09187091-1b02-44ef-bd52-26b0e84d2650",
+          "id": "0d8bad59-1903-441f-8a34-4c70f942471e",
           "createdAt": "2026-12-01T10:00:00.000-05:00",
           "status": "CONFIRMADO",
           "expiresAt": null,
@@ -485,6 +485,6 @@
       "totalItems": 5,
       "totalPages": 1
     },
-    "ms": 0.8
+    "ms": 0.7
   }
 ]

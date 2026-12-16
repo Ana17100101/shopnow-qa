@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:14.952-05:00",
+    "time": "2026-12-16T14:44:05.447-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.9
+    "ms": 2.3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:14.957-05:00",
+    "time": "2026-12-16T14:44:05.450-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.2
+    "ms": 1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:14.959-05:00",
+    "time": "2026-12-16T14:44:05.451-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "3c3b26a1-f454-49c7-87da-4829d30767b6"
+      "Idempotency-Key": "f8e20903-e1c7-413e-8f90-51dfa9ab52fc"
     },
     "requestBody": {
       "productId": "P05",
@@ -58,17 +58,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.2
+    "ms": 0.8
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:14.960-05:00",
+    "time": "2026-12-16T14:44:05.452-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "126eea7b-5ddb-420d-a9cf-43e6ada575b2"
+      "Idempotency-Key": "c0db0dbf-d4f3-4f69-b792-e85e5cb045d0"
     },
     "requestBody": {
       "expectedPrices": [
@@ -89,11 +89,11 @@
       "code": "MINIMUM_NOT_REACHED",
       "message": "El importe mínimo de compra es S/ 20.00."
     },
-    "ms": 1.5
+    "ms": 1.1
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:14.962-05:00",
+    "time": "2026-12-16T14:44:05.453-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -109,6 +109,6 @@
       "totalItems": 0,
       "totalPages": 0
     },
-    "ms": 0.9
+    "ms": 0.7
   }
 ]

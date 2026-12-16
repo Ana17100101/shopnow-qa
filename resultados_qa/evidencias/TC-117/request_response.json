@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.132-05:00",
+    "time": "2026-12-16T14:44:05.595-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.2
+    "ms": 2.4
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.135-05:00",
+    "time": "2026-12-16T14:44:05.598-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -33,13 +33,13 @@
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.137-05:00",
+    "time": "2026-12-16T14:44:05.599-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "f8f0a775-c95d-44e4-a536-c3636973e7c9"
+      "Idempotency-Key": "c0d0356d-8469-4d66-adae-e2dc6254e53f"
     },
     "requestBody": {
       "productId": "P01",
@@ -58,17 +58,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.1
+    "ms": 1
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.138-05:00",
+    "time": "2026-12-16T14:44:05.600-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "4f96affd-a963-427c-86cc-e2354edeb383"
+      "Idempotency-Key": "447ab938-4b52-4a52-a902-5e58d155a78d"
     },
     "requestBody": {
       "expectedPrices": [
@@ -90,11 +90,11 @@
       "message": "El valor enviado no tiene un formato válido.",
       "field": "district"
     },
-    "ms": 1.1
+    "ms": 1.2
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:15.139-05:00",
+    "time": "2026-12-16T14:44:05.602-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders",
@@ -110,11 +110,11 @@
       "totalItems": 0,
       "totalPages": 0
     },
-    "ms": 0.7
+    "ms": 0.8
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:15.140-05:00",
+    "time": "2026-12-16T14:44:05.603-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P01",
@@ -132,6 +132,6 @@
       "availability": "DISPONIBLE",
       "currentDiscount": null
     },
-    "ms": 0.6
+    "ms": 0.8
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.310-05:00",
+    "time": "2026-12-16T14:44:05.746-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.5
+    "ms": 2.7
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.314-05:00",
+    "time": "2026-12-16T14:44:05.749-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,17 +29,17 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.3
+    "ms": 1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.315-05:00",
+    "time": "2026-12-16T14:44:05.750-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "82662240-c2a5-46c5-9cbd-f9c8a093bb68"
+      "Idempotency-Key": "ab6c4cfb-1f0b-4d5c-94ad-96ba3efff641"
     },
     "requestBody": {
       "productId": "P01",
@@ -58,17 +58,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.1
+    "ms": 0.8
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.317-05:00",
+    "time": "2026-12-16T14:44:05.751-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "318582d1-ce5d-4fa4-a5bc-4a37334f3ea1"
+      "Idempotency-Key": "b2f2ea7c-f6b8-4d6a-b6ab-114a09a029f4"
     },
     "requestBody": {
       "productId": "P03",
@@ -94,11 +94,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1
+    "ms": 0.7
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:15.318-05:00",
+    "time": "2026-12-16T14:44:05.752-05:00",
     "kind": "contrato",
     "method": "DELETE",
     "url": "/v1/cart/items/P01",
@@ -119,11 +119,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.6
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:15.319-05:00",
+    "time": "2026-12-16T14:44:05.753-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -144,6 +144,6 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.6
+    "ms": 0.5
   }
 ]

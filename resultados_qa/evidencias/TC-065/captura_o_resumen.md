@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-10
 - **Riesgo:** Acceso a datos de otro cliente (P1)
-- **Tiempo:** 19 ms
+- **Tiempo:** 15 ms
 - **Pasos:** 1. Enviar GET /orders/{id de O2} con la credencial de A
 - **Datos de entrada:** id de O2; cliente ana.perez@dominio.com
 - **Resultado esperado:** HTTP 404; code ORDER_NOT_FOUND; mensaje "El pedido no fue encontrado."; no se muestra ningún dato de O2

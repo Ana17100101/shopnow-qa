@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-08
 - **Riesgo:** Consultas vacías, inválidas o inexistentes (P4)
-- **Tiempo:** 8 ms
+- **Tiempo:** 4 ms
 - **Pasos:** 1. Enviar GET /products/P99999999
 - **Datos de entrada:** productId=P99999999
 - **Resultado esperado:** HTTP 404; code PRODUCT_NOT_FOUND; mensaje "El producto no fue encontrado."

@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-04 / AC-05
 - **Riesgo:** Historial y detalle de pedidos propios (P3)
-- **Tiempo:** 13 ms
+- **Tiempo:** 12 ms
 - **Pasos:** 1. Enviar GET /orders
 - **Datos de entrada:** page=1
 - **Resultado esperado:** HTTP 200; 5 pedidos; totalItems 5; totalPages 1

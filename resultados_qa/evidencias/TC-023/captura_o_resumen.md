@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-03
 - **Riesgo:** Operaciones básicas del carrito (P2)
-- **Tiempo:** 8 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar PATCH /cart/items/P01. 2. Consultar GET /cart
 - **Datos de entrada:** quantity=5
 - **Resultado esperado:** HTTP 200; P01 queda con quantity 5, no 7

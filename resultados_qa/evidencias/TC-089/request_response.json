@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.823-05:00",
+    "time": "2026-12-16T14:44:06.119-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 5.2
+    "ms": 2.3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.829-05:00",
+    "time": "2026-12-16T14:44:06.122-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/products/P99999999",
@@ -27,6 +27,6 @@
       "code": "PRODUCT_NOT_FOUND",
       "message": "El producto no fue encontrado."
     },
-    "ms": 1.2
+    "ms": 1
   }
 ]

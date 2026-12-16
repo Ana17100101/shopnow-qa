@@ -4,13 +4,15 @@ await ApiHost.Build(args).RunAsync();
 
 public static class ApiHost
 {
-    public static WebApplication Build(string[] args)
+    /// <param name="storage">Almacenamiento permanente; sin él, los datos se pierden al cerrar.</param>
+    /// <param name="extend">Añade páginas y operaciones que no son parte del contrato.</param>
+    public static WebApplication Build(string[] args, Func<IConfiguration, IStorage>? storage = null, Action<WebApplication, Store, Tokens>? extend = null)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, ContentRootPath = AppContext.BaseDirectory });
-        var store = new Store(builder.Configuration.GetSection("Rules").Get<Rules>() ?? new());
+        var store = new Store(builder.Configuration.GetSection("Rules").Get<Rules>() ?? new(), storage?.Invoke(builder.Configuration));
         var tokens = new Tokens();
         var csv = Path.Combine(AppContext.BaseDirectory, "catalogo.csv");
-        store.Reset(csv, null, false);
+        if (!store.Restore()) store.Reset(csv, null, false);
         builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Encoder = Json.Options.Encoder);
         builder.Services.AddSingleton(store);
         builder.Services.AddHostedService<ExpirationWorker>();
@@ -104,6 +106,7 @@ public static class ApiHost
             t.MapPost("/orders/{id:guid}/payment", (Guid id, PaymentBody b) => Json.Order(store.Payment(id, b.Action)));
             t.MapPost("/token", (TokenBody b) => new { token = tokens.Issue(b.Customer, TimeSpan.FromMinutes(b.Minutes)) });
         }
+        extend?.Invoke(app, store, tokens);
         return app;
     }
 }

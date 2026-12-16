@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-02
 - **Riesgo:** Páginas, filtro y detalle del catálogo (P3)
-- **Tiempo:** 10 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar GET /products
 - **Datos de entrada:** page=1
 - **Resultado esperado:** HTTP 200; 5 productos; totalItems 5; totalPages 1

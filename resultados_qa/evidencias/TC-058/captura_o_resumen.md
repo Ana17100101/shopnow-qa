@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-04
 - **Riesgo:** Registro completo del pedido (P1)
-- **Tiempo:** 9 ms
+- **Tiempo:** 10 ms
 - **Pasos:** 1. Enviar POST /orders
 - **Datos de entrada:** expectedTotal=278.48; expectedPrices=P01:100.00, P03:40.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 201; id con formato UUID; status PENDIENTE; items P01 con quantity 2 y P03 con quantity 1; subtotal 240.00; discount 4.00; igv 42.48; shipping 0.00; total 278.48

@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02B / AC-04
 - **Riesgo:** Costo de envío (P1)
-- **Tiempo:** 7 ms
+- **Tiempo:** 5 ms
 - **Pasos:** 1. Enviar GET /cart/summary
 - **Datos de entrada:** P09 a S/ 200.00
 - **Resultado esperado:** HTTP 200; subtotal 200.00; discount 0.00; igv 36.00; shipping 0.00; total 236.00

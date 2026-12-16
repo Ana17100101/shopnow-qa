@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-06
 - **Riesgo:** Consultas vacías, inválidas o inexistentes (P4)
-- **Tiempo:** 12 ms
+- **Tiempo:** 7 ms
 - **Pasos:** 1. Enviar GET /products
 - **Datos de entrada:** category=juguetes, page=1
 - **Resultado esperado:** HTTP 200; items es []; totalItems 0; totalPages 0

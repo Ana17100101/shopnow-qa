@@ -15,5 +15,5 @@
 | Stock de P01 | 9 | 9 | Correcto |
 | Respuesta: HTTP | 409 | 409 | Correcto |
 | Respuesta: code | IDEMPOTENCY_KEY_REUSED | IDEMPOTENCY_KEY_REUSED | Correcto |
-| Historial | 3994f98f-a5d0-4b75-8813-e1d32cb78b58 | 3994f98f-a5d0-4b75-8813-e1d32cb78b58 | Correcto |
+| Historial | 870f6997-49ae-4fcd-8adb-c14a06078b51 | 870f6997-49ae-4fcd-8adb-c14a06078b51 | Correcto |
 | Dirección de O1 | Av. Larco 123, Miraflores, 987654321 | Av. Larco 123, Miraflores, 987654321 | Correcto |

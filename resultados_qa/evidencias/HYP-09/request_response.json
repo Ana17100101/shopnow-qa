@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.965-05:00",
+    "time": "2026-12-16T14:44:06.209-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.6
+    "ms": 2.5
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.970-05:00",
+    "time": "2026-12-16T14:44:06.213-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -27,11 +27,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3
+    "ms": 2.3
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.973-05:00",
+    "time": "2026-12-16T14:44:06.215-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -48,13 +48,13 @@
   },
   {
     "step": 4,
-    "time": "2026-12-16T12:58:15.975-05:00",
+    "time": "2026-12-16T14:44:06.216-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "8bdf6727-0710-4965-b1b9-b004c338be03"
+      "Idempotency-Key": "0258b64d-0032-420f-80c6-2fd0e9e987cb"
     },
     "requestBody": {
       "productId": "P01",
@@ -73,17 +73,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.1
+    "ms": 1
   },
   {
     "step": 5,
-    "time": "2026-12-16T12:58:15.976-05:00",
+    "time": "2026-12-16T14:44:06.218-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "8a70aee7-c92a-496b-9e8e-22eead4e4077"
+      "Idempotency-Key": "03cd970f-d6e2-42ab-99f9-6dd1d5cb8b59"
     },
     "requestBody": {
       "productId": "P06",
@@ -92,6 +92,13 @@
     "status": 200,
     "responseBody": {
       "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
         {
           "productId": "P06",
           "name": "Adaptador",
@@ -102,17 +109,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1
+    "ms": 0.6
   },
   {
     "step": 6,
-    "time": "2026-12-16T12:58:15.976-05:00",
+    "time": "2026-12-16T14:44:06.218-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "c388098f-cb75-4d7a-9239-ba426ccc65e8"
+      "Idempotency-Key": "9c57eaad-7a03-4172-a426-2186e2eb301c"
     },
     "requestBody": {
       "expectedPrices": [
@@ -128,44 +135,17 @@
         "phone": "987654321"
       }
     },
-    "status": 201,
+    "status": 400,
     "responseBody": {
-      "id": "424f3438-6421-4854-8966-de6c58071dc9",
-      "createdAt": "2026-12-16T12:58:15.971-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:15.971-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
+      "code": "INVALID_PARAMETER",
+      "message": "El valor enviado no tiene un formato válido.",
+      "field": "expectedPrices"
     },
-    "ms": 1.4
+    "ms": 0.8
   },
   {
     "step": 7,
-    "time": "2026-12-16T12:58:15.978-05:00",
+    "time": "2026-12-16T14:44:06.218-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -177,162 +157,12 @@
     "responseBody": {
       "items": [
         {
-          "productId": "P06",
-          "name": "Adaptador",
-          "quantity": 1,
-          "unitPrice": "20.00",
-          "subtotal": "20.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1.1
-  },
-  {
-    "step": 8,
-    "time": "2026-12-16T12:58:15.979-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/reset",
-    "headers": {},
-    "requestBody": {
-      "productIds": null,
-      "freeze": true
-    },
-    "status": 200,
-    "responseBody": null,
-    "ms": 3.1
-  },
-  {
-    "step": 9,
-    "time": "2026-12-16T12:58:15.982-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "c2ec4fd2-5cae-4dd2-a49d-4a1a3e19f756"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
           "productId": "P01",
           "name": "Teclado",
           "quantity": 1,
           "unitPrice": "100.00",
           "subtotal": "100.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1.1
-  },
-  {
-    "step": 10,
-    "time": "2026-12-16T12:58:15.983-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "ecd2626a-e6e1-41af-afe7-0b808a3c7e79"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "c617f511-355a-4034-8773-5ea2c248ab42",
-      "createdAt": "2026-12-16T12:58:15.979-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:15.979-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 1.3
-  },
-  {
-    "step": 11,
-    "time": "2026-12-16T12:58:15.984-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "081ca9ba-bb7b-4b9f-bef3-35adfd4d238e"
-    },
-    "requestBody": {
-      "productId": "P06",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P06",
-          "name": "Adaptador",
-          "quantity": 1,
-          "unitPrice": "20.00",
-          "subtotal": "20.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1
-  },
-  {
-    "step": 12,
-    "time": "2026-12-16T12:58:15.985-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/cart",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)"
-    },
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "items": [
+        },
         {
           "productId": "P06",
           "name": "Adaptador",
@@ -346,8 +176,8 @@
     "ms": 0.7
   },
   {
-    "step": 13,
-    "time": "2026-12-16T12:58:15.986-05:00",
+    "step": 8,
+    "time": "2026-12-16T14:44:06.219-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -358,17 +188,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.1
+    "ms": 2
   },
   {
-    "step": 14,
-    "time": "2026-12-16T12:58:15.988-05:00",
+    "step": 9,
+    "time": "2026-12-16T14:44:06.221-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "0326ab49-63b3-4b55-8e6f-8075407aa44a"
+      "Idempotency-Key": "e8b67d0a-2251-44f9-9650-e254330e1ebd"
     },
     "requestBody": {
       "productId": "P01",
@@ -387,17 +217,46 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.2
+    "ms": 0.9
   },
   {
-    "step": 15,
-    "time": "2026-12-16T12:58:15.989-05:00",
+    "step": 10,
+    "time": "2026-12-16T14:44:06.223-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "304bc1e5-0ce4-4149-b82f-769abe48ce43"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 11,
+    "time": "2026-12-16T14:44:06.222-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "be58d9a5-b570-436c-b786-0eb2fc16840f"
+      "Idempotency-Key": "63b735f6-b569-4393-b589-732e61690256"
     },
     "requestBody": {
       "expectedPrices": [
@@ -415,10 +274,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "95204cb8-4477-4398-9b17-74fcdbc02400",
-      "createdAt": "2026-12-16T12:58:15.986-05:00",
+      "id": "0db0274b-f077-432b-b368-471526608c8f",
+      "createdAt": "2026-12-16T14:44:06.220-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:15.986-05:00",
+      "expiresAt": "2026-12-16T15:14:06.220-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -446,40 +305,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.2
+    "ms": 0.8
   },
   {
-    "step": 16,
-    "time": "2026-12-16T12:58:15.990-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "7202275c-ce31-4f92-a088-49a4a930c61a"
-    },
-    "requestBody": {
-      "productId": "P06",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P06",
-          "name": "Adaptador",
-          "quantity": 1,
-          "unitPrice": "20.00",
-          "subtotal": "20.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1
-  },
-  {
-    "step": 17,
-    "time": "2026-12-16T12:58:15.991-05:00",
+    "step": 12,
+    "time": "2026-12-16T14:44:06.223-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -500,11 +330,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.6
   },
   {
-    "step": 18,
-    "time": "2026-12-16T12:58:15.992-05:00",
+    "step": 13,
+    "time": "2026-12-16T14:44:06.224-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -515,17 +345,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.2
+    "ms": 2.6
   },
   {
-    "step": 19,
-    "time": "2026-12-16T12:58:15.994-05:00",
+    "step": 14,
+    "time": "2026-12-16T14:44:06.227-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "b6efa98d-0395-40d2-9cf6-11b712dfe786"
+      "Idempotency-Key": "5caf411b-18b2-4846-bcb4-7467cfe64965"
     },
     "requestBody": {
       "productId": "P01",
@@ -547,14 +377,158 @@
     "ms": 1
   },
   {
-    "step": 20,
-    "time": "2026-12-16T12:58:15.995-05:00",
+    "step": 15,
+    "time": "2026-12-16T14:44:06.228-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "6d1ca6d7-d592-4c47-97e1-acae62f7ca74"
+      "Idempotency-Key": "e411713b-1935-4531-8d06-6eb76e336b57"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 16,
+    "time": "2026-12-16T14:44:06.228-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "8e9d87c6-d1cf-4625-aed5-66009698f5c6"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 400,
+    "responseBody": {
+      "code": "INVALID_PARAMETER",
+      "message": "El valor enviado no tiene un formato válido.",
+      "field": "expectedPrices"
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 17,
+    "time": "2026-12-16T14:44:06.229-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 18,
+    "time": "2026-12-16T14:44:06.230-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2
+  },
+  {
+    "step": 19,
+    "time": "2026-12-16T14:44:06.232-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "13dfecdd-5194-4fac-a83a-e78ed3f868bd"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 20,
+    "time": "2026-12-16T14:44:06.233-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "eea2dd66-76ba-45ac-9152-1db02593a0fa"
     },
     "requestBody": {
       "productId": "P06",
@@ -577,13 +551,13 @@
   },
   {
     "step": 21,
-    "time": "2026-12-16T12:58:15.995-05:00",
+    "time": "2026-12-16T14:44:06.233-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "1c19fdca-296b-4f75-ad9c-756b9fd0290b"
+      "Idempotency-Key": "78675acc-5255-43c3-88c0-65545f6ac1b3"
     },
     "requestBody": {
       "expectedPrices": [
@@ -601,10 +575,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "8a609aa8-679e-4dd8-be88-f3a4bdaff291",
-      "createdAt": "2026-12-16T12:58:15.992-05:00",
+      "id": "b2a33d2b-49d7-4aa4-9ea8-279150a03653",
+      "createdAt": "2026-12-16T14:44:06.230-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:15.992-05:00",
+      "expiresAt": "2026-12-16T15:14:06.230-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -632,11 +606,11 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.9
+    "ms": 0.8
   },
   {
     "step": 22,
-    "time": "2026-12-16T12:58:15.996-05:00",
+    "time": "2026-12-16T14:44:06.234-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -657,11 +631,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.6
+    "ms": 0.5
   },
   {
     "step": 23,
-    "time": "2026-12-16T12:58:15.997-05:00",
+    "time": "2026-12-16T14:44:06.235-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -672,17 +646,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 1.9
+    "ms": 1.8
   },
   {
     "step": 24,
-    "time": "2026-12-16T12:58:15.999-05:00",
+    "time": "2026-12-16T14:44:06.237-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "4bc2ae59-7340-42ca-883d-8a2dce233bac"
+      "Idempotency-Key": "97291865-0574-4185-addf-9b4573934f1a"
     },
     "requestBody": {
       "productId": "P01",
@@ -705,13 +679,49 @@
   },
   {
     "step": 25,
-    "time": "2026-12-16T12:58:16.000-05:00",
+    "time": "2026-12-16T14:44:06.238-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "04c00837-0f79-49d0-a882-f48f9c6d66c9"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 26,
+    "time": "2026-12-16T14:44:06.237-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "673d27c2-c39e-4739-b028-8179f0f66dc7"
+      "Idempotency-Key": "984c0c29-5bed-4c09-9c91-8acbb50d176c"
     },
     "requestBody": {
       "expectedPrices": [
@@ -727,73 +737,17 @@
         "phone": "987654321"
       }
     },
-    "status": 201,
+    "status": 400,
     "responseBody": {
-      "id": "bd33dcd0-2536-4d81-94e7-1f7a7302f9e4",
-      "createdAt": "2026-12-16T12:58:15.997-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:15.997-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
+      "code": "INVALID_PARAMETER",
+      "message": "El valor enviado no tiene un formato válido.",
+      "field": "expectedPrices"
     },
     "ms": 0.8
   },
   {
-    "step": 26,
-    "time": "2026-12-16T12:58:16.000-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "4d518af4-51bc-4f27-ae2b-519894c73242"
-    },
-    "requestBody": {
-      "productId": "P06",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P06",
-          "name": "Adaptador",
-          "quantity": 1,
-          "unitPrice": "20.00",
-          "subtotal": "20.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 0.6
-  },
-  {
     "step": 27,
-    "time": "2026-12-16T12:58:16.001-05:00",
+    "time": "2026-12-16T14:44:06.238-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -805,6 +759,13 @@
     "responseBody": {
       "items": [
         {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
           "productId": "P06",
           "name": "Adaptador",
           "quantity": 1,
@@ -814,11 +775,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.6
+    "ms": 0.5
   },
   {
     "step": 28,
-    "time": "2026-12-16T12:58:16.002-05:00",
+    "time": "2026-12-16T14:44:06.239-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -829,17 +790,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2
+    "ms": 1.9
   },
   {
     "step": 29,
-    "time": "2026-12-16T12:58:16.004-05:00",
+    "time": "2026-12-16T14:44:06.241-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "26014f72-633f-479c-9f60-adca0ce24fc0"
+      "Idempotency-Key": "d8b0fc97-f360-4e53-9fc4-f798e06d6d70"
     },
     "requestBody": {
       "productId": "P01",
@@ -858,17 +819,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.6
   },
   {
     "step": 30,
-    "time": "2026-12-16T12:58:16.005-05:00",
+    "time": "2026-12-16T14:44:06.242-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "d2437d34-6fe1-48d5-8a85-202521b80d00"
+      "Idempotency-Key": "18d2cb01-31e1-49fa-bc87-8d6b07538bbb"
     },
     "requestBody": {
       "expectedPrices": [
@@ -886,10 +847,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "e6cbb450-0a00-4336-94b7-966f6ad1487b",
-      "createdAt": "2026-12-16T12:58:16.002-05:00",
+      "id": "85d4a76a-28ec-40e0-be43-75fa50679161",
+      "createdAt": "2026-12-16T14:44:06.239-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:16.002-05:00",
+      "expiresAt": "2026-12-16T15:14:06.239-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -917,17 +878,17 @@
         "currency": "PEN"
       }
     },
-    "ms": 0.9
+    "ms": 0.7
   },
   {
     "step": 31,
-    "time": "2026-12-16T12:58:16.005-05:00",
+    "time": "2026-12-16T14:44:06.242-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "f212251b-a995-42ac-8513-c5d1d71958a6"
+      "Idempotency-Key": "4a851922-9645-4e04-b70f-47a44aa47bd3"
     },
     "requestBody": {
       "productId": "P06",
@@ -946,11 +907,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.8
+    "ms": 0.7
   },
   {
     "step": 32,
-    "time": "2026-12-16T12:58:16.006-05:00",
+    "time": "2026-12-16T14:44:06.243-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -975,7 +936,7 @@
   },
   {
     "step": 33,
-    "time": "2026-12-16T12:58:16.006-05:00",
+    "time": "2026-12-16T14:44:06.243-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -986,17 +947,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 3.1
+    "ms": 1.7
   },
   {
     "step": 34,
-    "time": "2026-12-16T12:58:16.010-05:00",
+    "time": "2026-12-16T14:44:06.245-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "c230c87d-4272-4a6a-9e9b-ea11ace9c0f6"
+      "Idempotency-Key": "e545420d-2ac3-41e4-a653-6636a075b6fe"
     },
     "requestBody": {
       "productId": "P01",
@@ -1015,17 +976,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.2
+    "ms": 0.7
   },
   {
     "step": 35,
-    "time": "2026-12-16T12:58:16.011-05:00",
+    "time": "2026-12-16T14:44:06.246-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "7b8ad5e2-b52f-409e-98eb-9373d5e7140a"
+      "Idempotency-Key": "9f573e5c-fae5-4cf9-9d33-a67b8c87c34a"
     },
     "requestBody": {
       "expectedPrices": [
@@ -1043,10 +1004,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "f613fb27-0b20-4e1f-834c-29bbf8d5ba16",
-      "createdAt": "2026-12-16T12:58:16.007-05:00",
+      "id": "0d6b222e-87d6-4b24-96d7-01e6a13d11aa",
+      "createdAt": "2026-12-16T14:44:06.243-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:16.007-05:00",
+      "expiresAt": "2026-12-16T15:14:06.243-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1074,17 +1035,17 @@
         "currency": "PEN"
       }
     },
-    "ms": 1.4
+    "ms": 0.5
   },
   {
     "step": 36,
-    "time": "2026-12-16T12:58:16.012-05:00",
+    "time": "2026-12-16T14:44:06.246-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "71f8112b-b11b-47d0-bf02-fad56a5693af"
+      "Idempotency-Key": "cc82243e-d99a-41c7-9f3b-4d68daabfc9f"
     },
     "requestBody": {
       "productId": "P06",
@@ -1103,11 +1064,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1
+    "ms": 0.5
   },
   {
     "step": 37,
-    "time": "2026-12-16T12:58:16.013-05:00",
+    "time": "2026-12-16T14:44:06.246-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -1128,11 +1089,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.7
+    "ms": 0.3
   },
   {
     "step": 38,
-    "time": "2026-12-16T12:58:16.014-05:00",
+    "time": "2026-12-16T14:44:06.247-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -1147,13 +1108,13 @@
   },
   {
     "step": 39,
-    "time": "2026-12-16T12:58:16.016-05:00",
+    "time": "2026-12-16T14:44:06.249-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "c1ce03be-884a-403d-b8e4-107e773252d2"
+      "Idempotency-Key": "08b4a3e4-a7b1-4aec-89a0-7474a8827a70"
     },
     "requestBody": {
       "productId": "P01",
@@ -1172,17 +1133,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 1.1
+    "ms": 0.8
   },
   {
     "step": 40,
-    "time": "2026-12-16T12:58:16.018-05:00",
+    "time": "2026-12-16T14:44:06.250-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "e76ab53f-0745-4b20-bf83-6027f1087bfe"
+      "Idempotency-Key": "4cff48bd-50c8-4e41-b0a6-3530940348ff"
     },
     "requestBody": {
       "productId": "P06",
@@ -1192,6 +1153,13 @@
     "responseBody": {
       "items": [
         {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
           "productId": "P06",
           "name": "Adaptador",
           "quantity": 1,
@@ -1201,145 +1169,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.7
+    "ms": 0.6
   },
   {
     "step": 41,
-    "time": "2026-12-16T12:58:16.017-05:00",
+    "time": "2026-12-16T14:44:06.250-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "3966c194-69a2-4d92-8cd4-3af9b3963948"
-    },
-    "requestBody": {
-      "expectedPrices": [
-        {
-          "productId": "P01",
-          "unitPrice": "100.00"
-        }
-      ],
-      "expectedTotal": "130.00",
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      }
-    },
-    "status": 201,
-    "responseBody": {
-      "id": "69877857-9892-4666-b450-17db3a6e1418",
-      "createdAt": "2026-12-16T12:58:16.014-05:00",
-      "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:16.014-05:00",
-      "customer": {
-        "id": "A",
-        "name": "Ana Pérez"
-      },
-      "shippingAddress": {
-        "addressLine": "Av. Larco 123",
-        "district": "Miraflores",
-        "phone": "987654321"
-      },
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "amounts": {
-        "subtotal": "100.00",
-        "discount": "0.00",
-        "igv": "18.00",
-        "shipping": "12.00",
-        "total": "130.00",
-        "currency": "PEN"
-      }
-    },
-    "ms": 1
-  },
-  {
-    "step": 42,
-    "time": "2026-12-16T12:58:16.019-05:00",
-    "kind": "contrato",
-    "method": "GET",
-    "url": "/v1/cart",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)"
-    },
-    "requestBody": null,
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P06",
-          "name": "Adaptador",
-          "quantity": 1,
-          "unitPrice": "20.00",
-          "subtotal": "20.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1
-  },
-  {
-    "step": 43,
-    "time": "2026-12-16T12:58:16.020-05:00",
-    "kind": "preparación",
-    "method": "POST",
-    "url": "/__test/reset",
-    "headers": {},
-    "requestBody": {
-      "productIds": null,
-      "freeze": true
-    },
-    "status": 200,
-    "responseBody": null,
-    "ms": 3.6
-  },
-  {
-    "step": 44,
-    "time": "2026-12-16T12:58:16.024-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "948d7df2-57a8-40ec-a4f5-46ad37f1d0da"
-    },
-    "requestBody": {
-      "productId": "P01",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1.3
-  },
-  {
-    "step": 45,
-    "time": "2026-12-16T12:58:16.025-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/orders",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "6492572c-ed38-4eed-8861-061b6e5242a0"
+      "Idempotency-Key": "674fb7e4-a559-48b5-8767-ce10d1e2d6b4"
     },
     "requestBody": {
       "expectedPrices": [
@@ -1361,47 +1201,11 @@
       "message": "El valor enviado no tiene un formato válido.",
       "field": "expectedPrices"
     },
-    "ms": 1.5
+    "ms": 0.8
   },
   {
-    "step": 46,
-    "time": "2026-12-16T12:58:16.026-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "ad7c4b55-87c8-46f9-9792-d664b339eaa8"
-    },
-    "requestBody": {
-      "productId": "P06",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P01",
-          "name": "Teclado",
-          "quantity": 1,
-          "unitPrice": "100.00",
-          "subtotal": "100.00"
-        },
-        {
-          "productId": "P06",
-          "name": "Adaptador",
-          "quantity": 1,
-          "unitPrice": "20.00",
-          "subtotal": "20.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 1.2
-  },
-  {
-    "step": 47,
-    "time": "2026-12-16T12:58:16.027-05:00",
+    "step": 42,
+    "time": "2026-12-16T14:44:06.251-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -1429,11 +1233,11 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.7
+    "ms": 0.5
   },
   {
-    "step": 48,
-    "time": "2026-12-16T12:58:16.028-05:00",
+    "step": 43,
+    "time": "2026-12-16T14:44:06.252-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -1444,17 +1248,17 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 2.6
+    "ms": 1.9
   },
   {
-    "step": 49,
-    "time": "2026-12-16T12:58:16.031-05:00",
+    "step": 44,
+    "time": "2026-12-16T14:44:06.254-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/cart/items",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "f06ec449-3b6c-4a0c-9d0a-bcaa19715930"
+      "Idempotency-Key": "ff643ef6-cda5-42b8-8c01-ee540dfb69db"
     },
     "requestBody": {
       "productId": "P01",
@@ -1473,46 +1277,17 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.9
+    "ms": 0.6
   },
   {
-    "step": 50,
-    "time": "2026-12-16T12:58:16.032-05:00",
-    "kind": "contrato",
-    "method": "POST",
-    "url": "/v1/cart/items",
-    "headers": {
-      "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "c03f8f3c-6d6b-480b-953c-b6b76c20a5f1"
-    },
-    "requestBody": {
-      "productId": "P06",
-      "quantity": 1
-    },
-    "status": 200,
-    "responseBody": {
-      "items": [
-        {
-          "productId": "P06",
-          "name": "Adaptador",
-          "quantity": 1,
-          "unitPrice": "20.00",
-          "subtotal": "20.00"
-        }
-      ],
-      "currency": "PEN"
-    },
-    "ms": 0.8
-  },
-  {
-    "step": 51,
-    "time": "2026-12-16T12:58:16.032-05:00",
+    "step": 45,
+    "time": "2026-12-16T14:44:06.254-05:00",
     "kind": "contrato",
     "method": "POST",
     "url": "/v1/orders",
     "headers": {
       "Authorization": "Bearer *** (cliente A)",
-      "Idempotency-Key": "02fdabf1-1d6d-415c-b6dc-08fc155c5699"
+      "Idempotency-Key": "1ddabf98-3d99-42f8-9e75-ad963112097c"
     },
     "requestBody": {
       "expectedPrices": [
@@ -1530,10 +1305,10 @@
     },
     "status": 201,
     "responseBody": {
-      "id": "d7e36861-5b3d-4980-87a0-b8129f0087c9",
-      "createdAt": "2026-12-16T12:58:16.028-05:00",
+      "id": "fa06ad05-f883-4973-bb1f-cc7cb1d95bc0",
+      "createdAt": "2026-12-16T14:44:06.252-05:00",
       "status": "PENDIENTE",
-      "expiresAt": "2026-12-16T13:28:16.028-05:00",
+      "expiresAt": "2026-12-16T15:14:06.252-05:00",
       "customer": {
         "id": "A",
         "name": "Ana Pérez"
@@ -1561,11 +1336,40 @@
         "currency": "PEN"
       }
     },
-    "ms": 1
+    "ms": 0.6
   },
   {
-    "step": 52,
-    "time": "2026-12-16T12:58:16.033-05:00",
+    "step": 46,
+    "time": "2026-12-16T14:44:06.255-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "b7d9aa56-071f-4163-b913-5070b4a57722"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.4
+  },
+  {
+    "step": 47,
+    "time": "2026-12-16T14:44:06.255-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/cart",
@@ -1586,6 +1390,163 @@
       ],
       "currency": "PEN"
     },
-    "ms": 0.7
+    "ms": 0.3
+  },
+  {
+    "step": 48,
+    "time": "2026-12-16T14:44:06.256-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 1.7
+  },
+  {
+    "step": 49,
+    "time": "2026-12-16T14:44:06.257-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "bb6541dd-a750-43c5-af55-b368472840fd"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 50,
+    "time": "2026-12-16T14:44:06.258-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "b7deb2df-3cfa-4bfe-ad52-ee5bbf02b620"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "3ec60159-9fd6-453b-9d66-9f000525a3d5",
+      "createdAt": "2026-12-16T14:44:06.256-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T15:14:06.256-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 51,
+    "time": "2026-12-16T14:44:06.258-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "82a89ddb-844d-44c3-85f8-f06e1d50c346"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 52,
+    "time": "2026-12-16T14:44:06.259-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.3
   }
 ]

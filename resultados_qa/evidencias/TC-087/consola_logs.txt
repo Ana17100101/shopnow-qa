@@ -1,11 +1,11 @@
-12:58:15.237 [preparación] POST /__test/reset -> 200  (3.8 ms)
-12:58:15.242 [contrato] GET /v1/products/P03 -> 200  (0.8 ms)
-12:58:15.243 [OK] Respuesta: HTTP: esperado 200; obtenido 200
-12:58:15.243 [OK] id: esperado P03; obtenido P03
-12:58:15.243 [OK] name: esperado Mouse; obtenido Mouse
-12:58:15.243 [OK] price: esperado 40.00; obtenido 40.00
-12:58:15.243 [OK] stock: esperado 5; obtenido 5
-12:58:15.243 [OK] availability: esperado DISPONIBLE; obtenido DISPONIBLE
-12:58:15.243 [OK] category: esperado accesorios; obtenido accesorios
-12:58:15.243 [OK] currentDiscount.percentage: esperado 10; obtenido 10
-12:58:15.243 [OK] Tiene description: esperado se cumple; obtenido se cumple
+14:44:05.684 [preparación] POST /__test/reset -> 200  (3.4 ms)
+14:44:05.688 [contrato] GET /v1/products/P03 -> 200  (1.1 ms)
+14:44:05.690 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+14:44:05.690 [OK] id: esperado P03; obtenido P03
+14:44:05.690 [OK] name: esperado Mouse; obtenido Mouse
+14:44:05.690 [OK] price: esperado 40.00; obtenido 40.00
+14:44:05.690 [OK] stock: esperado 5; obtenido 5
+14:44:05.690 [OK] availability: esperado DISPONIBLE; obtenido DISPONIBLE
+14:44:05.690 [OK] category: esperado accesorios; obtenido accesorios
+14:44:05.690 [OK] currentDiscount.percentage: esperado 10; obtenido 10
+14:44:05.690 [OK] Tiene description: esperado se cumple; obtenido se cumple

@@ -1,15 +1,15 @@
-12:58:14.805 [preparación] POST /__test/reset -> 200  (2.6 ms)
-12:58:14.808 [preparación] POST /__test/token -> 200  (1 ms)
-12:58:14.809 [contrato] POST /v1/cart/items -> 200  (0.7 ms)
-12:58:14.810 [contrato] POST /v1/orders -> 201  (1.2 ms)
-12:58:14.812 [OK] Precondición: pedido creado: esperado 201; obtenido 201
-12:58:14.812 [contrato] GET /v1/products/P01 -> 200  (0.9 ms)
-12:58:14.813 [OK] Stock de P01: esperado 8; obtenido 8
-12:58:14.813 [preparación] POST /__test/clock -> 200  (0.9 ms)
-12:58:14.814 [preparación] POST /__test/orders/347889ae-c30d-49bb-8330-f00299c36b76/payment -> 200  (1.1 ms)
-12:58:14.815 [preparación] POST /__test/clock -> 200  (0.8 ms)
-12:58:14.816 [preparación] POST /__test/expire -> 200  (0.5 ms)
-12:58:14.816 [contrato] GET /v1/orders/347889ae-c30d-49bb-8330-f00299c36b76 -> 200  (0.6 ms)
-12:58:14.817 [OK] Estado del pedido: esperado PENDIENTE; obtenido PENDIENTE
-12:58:14.817 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
-12:58:14.818 [OK] Stock de P01: esperado 8; obtenido 8
+14:44:05.333 [preparación] POST /__test/reset -> 200  (1.9 ms)
+14:44:05.336 [preparación] POST /__test/token -> 200  (1.2 ms)
+14:44:05.337 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
+14:44:05.339 [contrato] POST /v1/orders -> 201  (1.1 ms)
+14:44:05.340 [OK] Precondición: pedido creado: esperado 201; obtenido 201
+14:44:05.340 [contrato] GET /v1/products/P01 -> 200  (0.5 ms)
+14:44:05.340 [OK] Stock de P01: esperado 8; obtenido 8
+14:44:05.340 [preparación] POST /__test/clock -> 200  (0.5 ms)
+14:44:05.341 [preparación] POST /__test/orders/a4d527db-a340-4048-897f-ad8acc349494/payment -> 200  (0.5 ms)
+14:44:05.342 [preparación] POST /__test/clock -> 200  (0.4 ms)
+14:44:05.342 [preparación] POST /__test/expire -> 200  (0.4 ms)
+14:44:05.342 [contrato] GET /v1/orders/a4d527db-a340-4048-897f-ad8acc349494 -> 200  (0.4 ms)
+14:44:05.343 [OK] Estado del pedido: esperado PENDIENTE; obtenido PENDIENTE
+14:44:05.343 [contrato] GET /v1/products/P01 -> 200  (0.4 ms)
+14:44:05.343 [OK] Stock de P01: esperado 8; obtenido 8

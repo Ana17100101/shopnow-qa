@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-02; HU-03 / AC-03; HU-03 / AC-19
 - **Riesgo:** Cambios de precio o descuento (P1)
-- **Tiempo:** 16 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar POST /orders con el total anterior. 2. Enviar POST /orders con el total nuevo. 3. Consultar GET /orders
 - **Datos de entrada:** Paso 1: expectedTotal=189.00; expectedPrices=P04:50.00. Paso 2: expectedTotal=224.40; expectedPrices=P04:60.00; shippingAddress=D1 en ambos pasos
 - **Resultado esperado:** Paso 1: HTTP 409, code PRICE_CHANGED, P04 con unitPrice "60.00" y amounts.total "224.40". Paso 2: HTTP 409, code INSUFFICIENT_STOCK. Paso 3: no hay pedidos

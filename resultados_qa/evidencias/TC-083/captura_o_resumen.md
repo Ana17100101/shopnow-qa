@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-15
 - **Riesgo:** Pedidos duplicados (P1)
-- **Tiempo:** 25 ms
+- **Tiempo:** 19 ms
 - **Pasos:** 1. Enviar POST /orders con la clave ya usada. 2. Consultar GET /orders. 3. Consultar GET /products/P01. 4. Consultar GET /cart
 - **Datos de entrada:** Idempotency-Key=K-003, expectedTotal=236.00; expectedPrices=P01:100.00; shippingAddress=D1
 - **Resultado esperado:** HTTP 409; code IDEMPOTENCY_KEY_REUSED; mensaje "Esta solicitud ya se usó con otros datos. Genera una nueva."; el historial contiene solo O1; P01 sigue con stock 9; el carrito conserva P01 con quantity 2
@@ -16,6 +16,6 @@
 | Respuesta: HTTP | 409 | 409 | Correcto |
 | Respuesta: code | IDEMPOTENCY_KEY_REUSED | IDEMPOTENCY_KEY_REUSED | Correcto |
 | Respuesta: message | Esta solicitud ya se usó con otros datos. Genera una nueva. | Esta solicitud ya se usó con otros datos. Genera una nueva. | Correcto |
-| Historial | 8a1c5753-033b-4396-bbc8-6ef6e71e45ad | 8a1c5753-033b-4396-bbc8-6ef6e71e45ad | Correcto |
+| Historial | 715ab12a-eb92-476f-8695-c973d325b18b | 715ab12a-eb92-476f-8695-c973d325b18b | Correcto |
 | Stock de P01 | 9 | 9 | Correcto |
 | Carrito de A | P01×2 | P01×2 | Correcto |

@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-03; HU-03 / AC-07
 - **Riesgo:** Stock y transacción al crear el pedido (P1)
-- **Tiempo:** 126 ms
+- **Tiempo:** 103 ms
 - **Pasos:** 1. Enviar POST /orders con A y con B al mismo tiempo. 2. Consultar GET /products/P21
 - **Datos de entrada:** expectedTotal=82.80 en ambas; claves K-A01 y K-B01; expectedPrices=P21:60.00; shippingAddress=D1
 - **Resultado esperado:** Una respuesta es HTTP 201 y la otra HTTP 409 con code INSUFFICIENT_STOCK; P21 queda con stock 0, nunca negativo

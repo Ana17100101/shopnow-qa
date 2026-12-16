@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-01 / AC-02; HU-01 / AC-06
 - **Riesgo:** Páginas, filtro y detalle del catálogo (P3)
-- **Tiempo:** 10 ms
+- **Tiempo:** 8 ms
 - **Pasos:** 1. Enviar GET /products con page=1. 2. Enviar GET /products con page=2
 - **Datos de entrada:** category=general, page=1 y page=2
 - **Resultado esperado:** HTTP 200 en ambas; la página 1 muestra P01, P04, P05, P06 y P07, y la 2 solo P12; totalItems 6; totalPages 2

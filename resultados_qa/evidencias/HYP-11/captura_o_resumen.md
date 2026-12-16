@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 26 ms
+- **Tiempo:** 13 ms
 - **Resultado esperado:** Stock 0 si B recibe 201; 1 si recibe 409
 - **Resultado obtenido:** POST /cart/items → 200; POST /cart/items → 200; POST /orders → 201; POST /orders → 201; GET /orders/{id} → 200; GET /products/P21 → 200. 4 de 4 comprobaciones correctas
 

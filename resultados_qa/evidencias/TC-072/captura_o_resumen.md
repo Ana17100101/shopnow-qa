@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-03 / AC-13
 - **Riesgo:** Carrito después de una cancelación (P3)
-- **Tiempo:** 11 ms
+- **Tiempo:** 10 ms
 - **Pasos:** 1. Enviar POST /orders. 2. Adelantar el reloj. 3. Consultar el pedido. 4. Consultar GET /cart
 - **Datos de entrada:** expectedTotal=236.00; 30 min 0 s desde la creación; expectedPrices=P01:100.00; shippingAddress=D1
 - **Resultado esperado:** Paso 1: HTTP 201. Paso 3: status CANCELADO. Paso 4: el carrito sigue vacío

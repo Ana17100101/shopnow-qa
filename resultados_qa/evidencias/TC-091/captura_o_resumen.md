@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-06
 - **Riesgo:** Acceso a datos de otro cliente (P1)
-- **Tiempo:** 15 ms
+- **Tiempo:** 13 ms
 - **Pasos:** 1. Enviar PATCH /cart/items/P01 con la credencial de B. 2. Consultar GET /cart con la credencial de A
 - **Datos de entrada:** productId=P01, quantity=5, cliente luis.rojas@dominio.com
 - **Resultado esperado:** HTTP 404; code CART_ITEM_NOT_FOUND; el carrito de A conserva P01 con quantity 2

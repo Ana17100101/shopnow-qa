@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-02
 - **Riesgo:** Operaciones básicas del carrito (P2)
-- **Tiempo:** 10 ms
+- **Tiempo:** 9 ms
 - **Pasos:** 1. Enviar POST /cart/items. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P01, quantity=2
 - **Resultado esperado:** HTTP 200; una sola línea de P01 con quantity 5

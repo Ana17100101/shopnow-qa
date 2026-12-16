@@ -2,7 +2,7 @@
 
 - **Estado:** PASSED
 - **Trazabilidad:** Sesiones exploratorias
-- **Tiempo:** 13 ms
+- **Tiempo:** 8 ms
 - **Resultado esperado:** 409 PRICE_CHANGED con un total de 236.00
 - **Resultado obtenido:** POST /cart/items → 200; PATCH /cart/items/P01 → 200; POST /orders → 409 PRICE_CHANGED; GET /orders → 200. 5 de 5 comprobaciones correctas
 

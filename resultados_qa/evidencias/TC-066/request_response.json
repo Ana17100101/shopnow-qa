@@ -1,7 +1,7 @@
 [
   {
     "step": 1,
-    "time": "2026-12-16T12:58:15.735-05:00",
+    "time": "2026-12-16T14:44:06.060-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/reset",
@@ -12,11 +12,11 @@
     },
     "status": 200,
     "responseBody": null,
-    "ms": 4
+    "ms": 3.3
   },
   {
     "step": 2,
-    "time": "2026-12-16T12:58:15.740-05:00",
+    "time": "2026-12-16T14:44:06.064-05:00",
     "kind": "preparación",
     "method": "POST",
     "url": "/__test/token",
@@ -29,11 +29,11 @@
     "responseBody": {
       "token": "***"
     },
-    "ms": 1.1
+    "ms": 1
   },
   {
     "step": 3,
-    "time": "2026-12-16T12:58:15.741-05:00",
+    "time": "2026-12-16T14:44:06.065-05:00",
     "kind": "contrato",
     "method": "GET",
     "url": "/v1/orders/00000000-0000-4000-8000-000000000000",
@@ -46,6 +46,6 @@
       "code": "ORDER_NOT_FOUND",
       "message": "El pedido no fue encontrado."
     },
-    "ms": 1
+    "ms": 0.8
   }
 ]

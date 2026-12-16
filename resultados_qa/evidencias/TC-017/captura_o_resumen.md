@@ -3,7 +3,7 @@
 - **Estado:** PASSED
 - **Trazabilidad:** HU-02A / AC-04
 - **Riesgo:** Stock en el carrito (P2)
-- **Tiempo:** 7 ms
+- **Tiempo:** 6 ms
 - **Pasos:** 1. Enviar POST /cart/items. 2. Consultar GET /cart
 - **Datos de entrada:** productId=P02, quantity=1
 - **Resultado esperado:** HTTP 422; code INSUFFICIENT_STOCK; el carrito sigue vacío
