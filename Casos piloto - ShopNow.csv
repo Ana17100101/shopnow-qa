@@ -1,0 +1,11 @@
+﻿"ID del caso de prueba","Historia de usuario asociada","Título","Precondiciones","Pasos","Datos de prueba","Resultado esperado","Prioridad","Tipo de prueba"
+"CP-01","HU-01","Consulta exitosa del catálogo","El catálogo contiene solo estos productos: P01 ""Teclado"", S/ 100.00, stock 10, sin descuento; P03 ""Mouse"", S/ 40.00, stock 5, descuento 10%.","1. Enviar GET /products?page=1.
+2. Revisar la estructura y los datos de la respuesta.","page=1","HTTP 200; items contiene exactamente P01 y P03; cada uno tiene id, name, description, price, stock y availability; P01 muestra price ""100.00"", stock 10 y availability DISPONIBLE; totalItems 2; totalPages 1.","Alta","Funcional"
+"CP-02","HU-02A","Agregar un producto al carrito","El cliente ana.perez@dominio.com tiene una credencial válida y su carrito está vacío; P01 ""Teclado"" cuesta S/ 100.00 y tiene stock 10.","1. Enviar POST /cart/items.
+2. Consultar GET /cart.
+3. Consultar GET /products/P01.","Idempotency-Key=CP02-001; productId=P01; quantity=2","Paso 1: HTTP 200. Paso 2: HTTP 200; el carrito contiene una línea de P01 con quantity 2, unitPrice ""100.00"" y subtotal ""200.00"". Paso 3: P01 sigue con stock 10.","Alta","Funcional"
+"CP-03","HU-03","Generación exitosa de un pedido sin duplicados","El cliente ana.perez@dominio.com tiene una credencial válida y no tiene pedidos. Productos: P01 ""Teclado"", S/ 100.00, stock 10, sin descuento; P03 ""Mouse"", S/ 40.00, stock 5, descuento 10%. Su carrito contiene 2 unidades de P01 y 1 de P03.","1. Enviar POST /orders.
+2. Repetir la misma solicitud con la misma clave.
+3. Consultar GET /orders.
+4. Consultar GET /products/P01 y GET /products/P03.
+5. Consultar GET /cart.","Idempotency-Key=CP03-001; expectedPrices=P01:100.00, P03:40.00; expectedTotal=278.48; addressLine=""Av. Larco 123""; district=""Miraflores""; phone=""987654321""","Paso 1: HTTP 201; status PENDIENTE; subtotal 240.00; discount 4.00; igv 42.48; shipping 0.00; total 278.48; se guarda la dirección enviada. Paso 2: HTTP 200 con el mismo id. Paso 3: hay exactamente 1 pedido. Paso 4: P01 queda con stock 8 y P03 con 4. Paso 5: el carrito está vacío.","Crítica","Funcional"

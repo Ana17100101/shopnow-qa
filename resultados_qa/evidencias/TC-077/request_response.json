@@ -1,0 +1,490 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.567-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.9
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.572-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "status": "CONFIRMADO",
+      "createdAt": "2026-12-01T10:00:00-05:00",
+      "items": {
+        "P01": 1
+      },
+      "address": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "09187091-1b02-44ef-bd52-26b0e84d2650",
+      "createdAt": "2026-12-01T10:00:00.000-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.574-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "status": "CONFIRMADO",
+      "createdAt": "2026-12-02T10:00:00-05:00",
+      "items": {
+        "P01": 1
+      },
+      "address": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "87363e5a-68b1-47d6-a904-5766ef796904",
+      "createdAt": "2026-12-02T10:00:00.000-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:15.575-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "status": "CONFIRMADO",
+      "createdAt": "2026-12-03T10:00:00-05:00",
+      "items": {
+        "P01": 1
+      },
+      "address": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "b989445a-987c-4550-aa2b-d469000d7347",
+      "createdAt": "2026-12-03T10:00:00.000-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:15.576-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "status": "CONFIRMADO",
+      "createdAt": "2026-12-04T10:00:00-05:00",
+      "items": {
+        "P01": 1
+      },
+      "address": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "bdb9b91b-d46a-4828-965e-e840eae06792",
+      "createdAt": "2026-12-04T10:00:00.000-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 6,
+    "time": "2026-12-16T12:58:15.577-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "status": "CONFIRMADO",
+      "createdAt": "2026-12-05T10:00:00-05:00",
+      "items": {
+        "P01": 1
+      },
+      "address": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "8caf6a53-31f4-4a05-9d72-9738c2f6db4c",
+      "createdAt": "2026-12-05T10:00:00.000-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 7,
+    "time": "2026-12-16T12:58:15.578-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 8,
+    "time": "2026-12-16T12:58:15.578-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders?page=1",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "8caf6a53-31f4-4a05-9d72-9738c2f6db4c",
+          "createdAt": "2026-12-05T10:00:00.000-05:00",
+          "status": "CONFIRMADO",
+          "expiresAt": null,
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        },
+        {
+          "id": "bdb9b91b-d46a-4828-965e-e840eae06792",
+          "createdAt": "2026-12-04T10:00:00.000-05:00",
+          "status": "CONFIRMADO",
+          "expiresAt": null,
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        },
+        {
+          "id": "b989445a-987c-4550-aa2b-d469000d7347",
+          "createdAt": "2026-12-03T10:00:00.000-05:00",
+          "status": "CONFIRMADO",
+          "expiresAt": null,
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        },
+        {
+          "id": "87363e5a-68b1-47d6-a904-5766ef796904",
+          "createdAt": "2026-12-02T10:00:00.000-05:00",
+          "status": "CONFIRMADO",
+          "expiresAt": null,
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        },
+        {
+          "id": "09187091-1b02-44ef-bd52-26b0e84d2650",
+          "createdAt": "2026-12-01T10:00:00.000-05:00",
+          "status": "CONFIRMADO",
+          "expiresAt": null,
+          "customer": {
+            "id": "A",
+            "name": "Ana Pérez"
+          },
+          "shippingAddress": {
+            "addressLine": "Av. Larco 123",
+            "district": "Miraflores",
+            "phone": "987654321"
+          },
+          "items": [
+            {
+              "productId": "P01",
+              "name": "Teclado",
+              "quantity": 1,
+              "unitPrice": "100.00",
+              "subtotal": "100.00"
+            }
+          ],
+          "amounts": {
+            "subtotal": "100.00",
+            "discount": "0.00",
+            "igv": "18.00",
+            "shipping": "12.00",
+            "total": "130.00",
+            "currency": "PEN"
+          }
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 5,
+      "totalPages": 1
+    },
+    "ms": 0.8
+  }
+]

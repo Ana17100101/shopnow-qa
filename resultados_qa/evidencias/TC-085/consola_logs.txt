@@ -1,0 +1,7 @@
+12:58:15.804 [preparación] POST /__test/reset -> 200  (4.8 ms)
+12:58:15.810 [preparación] POST /__test/reset -> 200  (4 ms)
+12:58:15.815 [contrato] GET /v1/products?category=juguetes&page=1 -> 200  (1.2 ms)
+12:58:15.816 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:15.816 [OK] items: esperado []; obtenido []
+12:58:15.816 [OK] totalItems: esperado 0; obtenido 0
+12:58:15.816 [OK] totalPages: esperado 0; obtenido 0

@@ -1,0 +1,6 @@
+12:58:15.197 [preparación] POST /__test/reset -> 200  (2.8 ms)
+12:58:15.202 [preparación] POST /__test/reset -> 200  (3 ms)
+12:58:15.206 [contrato] GET /v1/products?page=1 -> 200  (1.1 ms)
+12:58:15.207 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:15.207 [OK] Stock de P02: esperado 0; obtenido 0
+12:58:15.207 [OK] Disponibilidad de P02: esperado AGOTADO; obtenido AGOTADO

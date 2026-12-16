@@ -1,0 +1,142 @@
+# Lista de Historias de Usuario Refinadas del Sistema a Testear
+
+## HU-01: Consulta del catálogo de productos
+
+**Como** cliente de ShopNow,  
+**quiero** consultar el catálogo de productos disponibles,  
+**para** conocer sus características, precios y disponibilidad antes de realizar una compra.
+
+### Descripción funcional
+El sistema debe permitir al cliente visualizar los productos del catálogo, incluyendo su información principal, precio vigente y disponibilidad de stock. Los productos sin stock deben continuar visibles, identificados como agotados.
+
+### Criterios de aceptación
+
+1. Cuando el cliente consulta el catálogo, el sistema debe retornar el listado de productos con su identificador, nombre, descripción, precio y disponibilidad.
+2. El sistema debe mostrar un máximo de 5 productos por página y permitir navegar entre las páginas disponibles.
+3. Cuando un producto tiene stock igual a cero, debe mostrarse con disponibilidad **AGOTADO**.
+4. Cuando un producto tiene stock mayor a cero, debe mostrarse como disponible para la compra.
+5. El sistema debe mostrar el precio vigente registrado para cada producto.
+6. Cuando el cliente filtra por categoría, el sistema debe retornar únicamente los productos de esa categoría. Si no hay ninguno, debe retornar HTTP 200 y una lista vacía.
+7. Cuando el cliente consulta un producto por su identificador, el sistema debe retornar los datos del listado y su descuento vigente, si tiene.
+8. Cuando el producto consultado no existe, el sistema debe retornar HTTP 404 con código `PRODUCT_NOT_FOUND`.
+
+---
+
+## HU-02A: Gestión del carrito de compras
+
+**Como** cliente de ShopNow,  
+**quiero** agregar, actualizar y eliminar productos de mi carrito de compras,  
+**para** seleccionar los productos y cantidades que deseo comprar.
+
+### Descripción funcional
+El sistema debe permitir al cliente administrar su propio carrito de compras. Podrá agregar productos, modificar sus cantidades y eliminar productos antes de generar un pedido.
+
+La cantidad permitida por producto debe estar entre 1 y 5 unidades, sin superar el stock disponible. Agregar productos al carrito no debe reservar ni descontar stock.
+
+### Criterios de aceptación
+
+1. Cuando el cliente agrega un producto disponible, el sistema debe incorporarlo a su carrito con la cantidad solicitada.
+2. El sistema debe permitir cantidades desde 1 hasta 5 unidades por producto, siempre que no superen el stock disponible.
+3. Cuando el cliente actualiza la cantidad de un producto, el sistema debe validar que la cantidad resultante cumpla los límites permitidos y no supere el stock disponible.
+4. Cuando el cliente intenta agregar o actualizar un producto con una cantidad inválida o superior al stock disponible, el sistema debe rechazar la operación e informar el motivo.
+5. Cuando el cliente elimina un producto, este debe dejar de aparecer en su carrito.
+6. El sistema debe permitir que cada cliente consulte y administre únicamente su propio carrito. Si intenta acceder a un carrito ajeno o inexistente, debe retornar HTTP 404.
+7. Las operaciones sobre el carrito no deben reservar ni descontar unidades del inventario.
+8. El máximo de 5 unidades por producto se aplica a cada pedido. Las unidades compradas en pedidos anteriores no se cuentan.
+
+---
+
+## HU-02B: Cálculo del importe del carrito
+
+**Como** cliente de ShopNow,  
+**quiero** visualizar el importe actualizado de mi carrito,  
+**para** conocer el monto que debo pagar antes de generar mi pedido.
+
+### Descripción funcional
+El sistema debe calcular automáticamente los importes del carrito considerando el subtotal de productos, descuentos aplicables, IGV y costo de envío. Los cálculos deben respetar las reglas de negocio establecidas para evitar diferencias entre el importe mostrado y el importe del pedido.
+
+### Criterios de aceptación
+
+1. El sistema debe calcular el subtotal sumando el precio vigente de cada producto multiplicado por su cantidad.
+2. El sistema debe validar que el subtotal sea igual o superior a S/ 20 para permitir la generación del pedido. Esta validación se realiza antes de aplicar descuentos, IGV y costo de envío.
+3. El sistema debe aplicar descuentos únicamente a los productos participantes, respetando un descuento máximo del 30% del subtotal del pedido.
+4. El sistema debe calcular el costo de envío de acuerdo con el importe neto de productos, considerando el subtotal menos los descuentos: si es igual o superior a S/ 200, el envío es gratuito; de lo contrario, el costo es S/ 12.
+5. El sistema debe calcular el IGV del 18% sobre el importe de los productos después de aplicar los descuentos. El costo de envío no debe incluir IGV.
+6. El sistema debe mostrar por separado el subtotal, descuento, IGV, costo de envío y total del carrito.
+7. Los importes deben redondearse a dos decimales utilizando el criterio de redondeo medio hacia arriba. El descuento total y el IGV total deben redondearse una sola vez, después de realizar sus respectivos cálculos.
+8. Si el precio de un producto cambia entre su incorporación al carrito y la generación del pedido, el sistema debe informar el cambio mediante el error HTTP 409 con código `PRICE_CHANGED`, no crear el pedido, conservar el carrito y mostrar los precios vigentes y el importe actualizado para que el cliente pueda confirmar el nuevo total.
+9. El sistema debe evaluar el envío gratuito con el descuento ya redondeado a dos decimales.
+10. El sistema debe aplicar el tope del 30% antes de redondear el descuento. El redondeo puede superar ese tope por menos de un céntimo.
+
+---
+
+## HU-03: Generación y consulta de pedidos
+
+**Como** cliente de ShopNow,  
+**quiero** generar un pedido con los productos de mi carrito y consultar su información,  
+**para** registrar mi compra y conocer el estado de mi pedido.
+
+### Descripción funcional
+El sistema debe permitir generar un pedido a partir de un carrito válido, verificando los precios y el stock disponible antes de confirmar la operación.
+
+Al crear el pedido, el sistema debe reservar el stock correspondiente y registrar el pedido con estado inicial PENDIENTE. La creación del pedido y la reserva de stock deben ejecutarse de forma atómica.
+
+La generación de pedidos debe implementar el mecanismo `Idempotency-Key` para evitar la creación de pedidos duplicados ante solicitudes repetidas. La confirmación del pedido mediante el proceso de pago queda fuera del alcance de este módulo.
+
+### Criterios de aceptación
+
+1. Cuando el cliente solicita generar un pedido, el sistema debe validar que el carrito contenga productos y que el subtotal cumpla el mínimo de S/ 20.
+2. El sistema debe validar que los precios de los productos del carrito coincidan con los precios vigentes, comparando el precio individual de cada producto. Si existe una variación, debe retornar HTTP 409 con el código `PRICE_CHANGED`, no crear el pedido, conservar el carrito y mostrar los precios vigentes y el importe actualizado para su confirmación.
+3. El sistema debe validar que exista stock suficiente para todos los productos solicitados antes de generar el pedido.
+4. Cuando las validaciones son exitosas, el sistema debe crear el pedido con su identificador, detalle de productos, cantidades, importes y estado inicial PENDIENTE.
+5. El sistema debe utilizar `Idempotency-Key` para identificar las solicitudes de generación de pedidos y evitar que una misma operación se procese más de una vez.
+6. Cuando se recibe nuevamente una solicitud con la misma clave de idempotencia y los mismos datos, el sistema debe devolver el resultado de la operación original sin generar un pedido duplicado.
+7. La creación del pedido y la reserva del stock deben ejecutarse dentro de una misma transacción. Si alguna operación falla, ninguna debe quedar aplicada.
+8. Una vez creado el pedido correctamente, el sistema debe reservar las unidades correspondientes del inventario y vaciar el carrito del cliente.
+9. El sistema debe permitir consultar el detalle y estado de un pedido, verificando que pertenezca al cliente autenticado.
+10. Si el cliente intenta consultar un pedido ajeno o inexistente, el sistema debe retornar HTTP 404.
+11. El pedido debe manejar los estados PENDIENTE, CONFIRMADO y CANCELADO, respetando las transiciones permitidas.
+12. Si un pedido permanece en estado PENDIENTE durante 30 minutos sin ser confirmado, el sistema debe cancelarlo automáticamente y devolver las unidades reservadas al stock, salvo que tenga un pago en curso según el criterio 22.
+13. Cuando un pedido se cancela, el sistema debe devolver el stock reservado. El carrito no debe restaurarse.
+14. La confirmación del pedido mediante el proceso de pago será implementada y validada en el siguiente módulo.
+15. Cuando se recibe una solicitud con una clave de idempotencia ya utilizada y datos distintos, el sistema debe rechazarla con HTTP 409 y código `IDEMPOTENCY_KEY_REUSED`, sin crear un pedido ni modificar el stock o el carrito.
+16. Cuando el cliente genera un pedido, debe enviar la dirección de envío con dirección, distrito y teléfono. El sistema debe guardarla en el pedido y mostrarla en su detalle. Si falta o no es válida, debe retornar HTTP 400 con código `INVALID_PARAMETER`, sin crear el pedido.
+17. Cuando una solicitud falla y no se crea el pedido, el sistema debe permitir reutilizar la misma clave de idempotencia, también con datos corregidos.
+18. La clave de idempotencia debe ser única por cliente y por operación. Si dos clientes usan la misma clave, o un cliente la usa en el carrito y en el pedido, cada operación debe procesarse por separado.
+19. Si cambió el precio de un producto y también falta stock, el sistema debe informar primero el cambio de precio con HTTP 409 y código `PRICE_CHANGED`.
+20. El cliente puede tener un solo pedido PENDIENTE a la vez. Si intenta generar otro, el sistema debe rechazarlo con HTTP 409 y código `PENDING_ORDER_EXISTS`, indicar el identificador del pedido pendiente y no modificar el stock ni el carrito. Podrá generar otro cuando el anterior pase a CONFIRMADO o CANCELADO.
+21. El sistema debe aceptar envíos únicamente a los 43 distritos de Lima Metropolitana y a los 7 del Callao, elegidos de una lista. Si el distrito no está en la lista, debe retornar HTTP 400 con código `INVALID_PARAMETER`, sin crear el pedido.
+22. Si el pago se inició antes de cumplirse los 30 minutos y aún no tiene resultado, el sistema debe mantener el pedido PENDIENTE y su stock reservado. Si el pago se aprueba, el pedido pasa a CONFIRMADO; si se rechaza después de los 30 minutos, pasa a CANCELADO y devuelve el stock. El sistema debe esperar como máximo 30 minutos desde que se inició el pago. Si al cumplirse ese plazo no hay resultado, el pedido pasa a CANCELADO y devuelve el stock.
+
+---
+
+## HU-04: Consulta del historial de pedidos
+
+**Como** cliente de ShopNow,  
+**quiero** consultar mi historial de pedidos,  
+**para** revisar las compras realizadas y conocer el estado de cada una.
+
+### Descripción funcional
+El sistema debe permitir al cliente consultar todos los pedidos asociados a su cuenta, independientemente de su estado. La información debe presentarse ordenada desde el pedido más reciente hasta el más antiguo y organizada mediante paginación.
+
+### Criterios de aceptación
+
+1. Cuando el cliente consulta su historial, el sistema debe retornar únicamente los pedidos asociados a su cuenta.
+2. El historial debe incluir pedidos en todos sus estados: PENDIENTE, CONFIRMADO y CANCELADO.
+3. El sistema debe mostrar la información principal de cada pedido, incluyendo identificador, fecha de creación, importe total y estado.
+4. El sistema debe ordenar los pedidos por fecha de creación, desde el más reciente hasta el más antiguo.
+5. El sistema debe retornar un máximo de 5 pedidos por página y permitir navegar entre las páginas disponibles.
+6. Cuando el cliente no tiene pedidos registrados, el sistema debe retornar una respuesta exitosa con una lista vacía.
+7. El sistema debe impedir el acceso a pedidos pertenecientes a otros clientes. Si se intenta consultar un historial ajeno o inexistente, debe retornar HTTP 404.
+
+---
+
+## Consideraciones generales del sistema
+
+1. **Contrato API:** aprobado por el Tech Lead. Las operaciones deben respetar las estructuras, campos, tipos de datos y respuestas definidos en el contrato.
+2. **Idempotencia:** la generación de pedidos debe implementar `Idempotency-Key` para evitar duplicidades.
+3. **Control de acceso:** cada cliente puede consultar y administrar únicamente sus propios carritos y pedidos.
+4. **IGV:** se aplica el 18% sobre los productos después de los descuentos. El costo de envío no está afecto al IGV.
+5. **Stock:** agregar productos al carrito no reserva inventario. La reserva se realiza al generar el pedido y se devuelve cuando corresponde cancelar.
+6. **Módulo de pagos:** la confirmación de pedidos PENDIENTES mediante el proceso de pago se desarrollará en el siguiente módulo.
+7. **Rendimiento:** se mantiene el objetivo de p95 ≤ 2 segundos. La validación inicial se realiza con 50 usuarios concurrentes durante 10 minutos, un catálogo de 1000 productos y un máximo de 1% de errores.

@@ -1,0 +1,51 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.735-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 4
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.740-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.741-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders/00000000-0000-4000-8000-000000000000",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 404,
+    "responseBody": {
+      "code": "ORDER_NOT_FOUND",
+      "message": "El pedido no fue encontrado."
+    },
+    "ms": 1
+  }
+]

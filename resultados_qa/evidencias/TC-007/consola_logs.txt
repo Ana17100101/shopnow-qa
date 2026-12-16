@@ -1,0 +1,5 @@
+12:58:15.716 [preparación] POST /__test/reset -> 200  (3.9 ms)
+12:58:15.721 [preparación] POST /__test/reset -> 200  (5 ms)
+12:58:15.726 [contrato] GET /v1/products?page=abc -> 400 INVALID_PARAMETER (1.8 ms)
+12:58:15.728 [OK] Respuesta: HTTP: esperado 400; obtenido 400
+12:58:15.728 [OK] Respuesta: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER

@@ -1,0 +1,322 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:16.104-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.8
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:16.110-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.3
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:16.111-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "8fe78276-e43d-4209-94ab-aea4ca170669"
+    },
+    "requestBody": {
+      "productId": "P21",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P21",
+          "name": "Taza",
+          "quantity": 1,
+          "unitPrice": "60.00",
+          "subtotal": "60.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:16.113-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "B",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.3
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:16.115-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "69bc2b67-7c97-420e-a04f-af7f0ef94ce4"
+    },
+    "requestBody": {
+      "productId": "P21",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P21",
+          "name": "Taza",
+          "quantity": 1,
+          "unitPrice": "60.00",
+          "subtotal": "60.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 6,
+    "time": "2026-12-16T12:58:16.116-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "995bae00-e4db-47ad-88c0-8b56112118db"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P21",
+          "unitPrice": "60.00"
+        }
+      ],
+      "expectedTotal": "82.80",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "9ea96dbe-a4da-4f00-a825-8d35aee2a878",
+      "createdAt": "2026-12-16T12:58:16.105-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.105-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P21",
+          "name": "Taza",
+          "quantity": 1,
+          "unitPrice": "60.00",
+          "subtotal": "60.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "60.00",
+        "discount": "0.00",
+        "igv": "10.80",
+        "shipping": "12.00",
+        "total": "82.80",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 7,
+    "time": "2026-12-16T12:58:16.117-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/clock",
+    "headers": {},
+    "requestBody": {
+      "advanceSeconds": 1800
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.6
+  },
+  {
+    "step": 8,
+    "time": "2026-12-16T12:58:16.122-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/expire",
+    "headers": {},
+    "requestBody": {},
+    "status": 200,
+    "responseBody": {
+      "cancelled": 1
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 9,
+    "time": "2026-12-16T12:58:16.121-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "d47c6ab4-cca8-4fc7-b85a-92394bc402d3"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P21",
+          "unitPrice": "60.00"
+        }
+      ],
+      "expectedTotal": "82.80",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "311e956b-2f21-466f-8262-632eb32b1854",
+      "createdAt": "2026-12-16T13:28:16.105-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:58:16.105-05:00",
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P21",
+          "name": "Taza",
+          "quantity": 1,
+          "unitPrice": "60.00",
+          "subtotal": "60.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "60.00",
+        "discount": "0.00",
+        "igv": "10.80",
+        "shipping": "12.00",
+        "total": "82.80",
+        "currency": "PEN"
+      }
+    },
+    "ms": 3.2
+  },
+  {
+    "step": 10,
+    "time": "2026-12-16T12:58:16.125-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders/9ea96dbe-a4da-4f00-a825-8d35aee2a878",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "9ea96dbe-a4da-4f00-a825-8d35aee2a878",
+      "createdAt": "2026-12-16T12:58:16.105-05:00",
+      "status": "CANCELADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P21",
+          "name": "Taza",
+          "quantity": 1,
+          "unitPrice": "60.00",
+          "subtotal": "60.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "60.00",
+        "discount": "0.00",
+        "igv": "10.80",
+        "shipping": "12.00",
+        "total": "82.80",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.7
+  },
+  {
+    "step": 11,
+    "time": "2026-12-16T12:58:16.127-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P21",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P21",
+      "name": "Taza",
+      "description": "Taza de cerámica",
+      "price": "60.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 0,
+      "availability": "AGOTADO",
+      "currentDiscount": null
+    },
+    "ms": 1.8
+  }
+]

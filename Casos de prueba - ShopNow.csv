@@ -1,0 +1,259 @@
+﻿"ID","Trazabilidad","Título","Tipo","Técnica","Precondiciones","Pasos","Datos de Entrada","Resultado Esperado"
+"TC-001","HU-01 / AC-01","Verificar los campos del listado","Positivo","EP","Catálogo: solo P01 a P12","1. Enviar GET /products.
+2. Revisar los campos de cada producto","page=1","HTTP 200; items contiene P01 a P05; cada uno tiene id, name, description, price, stock y availability; P01 muestra name ""Teclado"""
+"TC-002","HU-01 / AC-02","Mostrar una sola página con 5 productos","Límite","BVA","Catálogo: solo P01 a P05","1. Enviar GET /products","page=1","HTTP 200; 5 productos; totalItems 5; totalPages 1"
+"TC-003","HU-01 / AC-02","Pasar a una segunda página con 6 productos","Límite","BVA","Catálogo: solo P01 a P06","1. Enviar GET /products con page=1.
+2. Enviar GET /products con page=2","page=1 y page=2","Ambas HTTP 200; la página 1 muestra P01 a P05 y la 2 solo P06; totalPages 2"
+"TC-004","HU-01 / AC-02","Recorrer todas las páginas sin repetir ni omitir productos","Positivo","Flujo E2E","Catálogo: solo P01 a P12","1. Consultar la página 1.
+2. Consultar la página 2.
+3. Consultar la página 3","page=1, page=2 y page=3","HTTP 200 en las tres; 5, 5 y 2 productos; los 12 aparecen una sola vez"
+"TC-005","HU-01 / AC-02","Consultar una página posterior a la última","Límite","BVA","Catálogo: solo P01 a P12","1. Enviar GET /products","page=4","HTTP 200; items es []; totalPages 3"
+"TC-006","HU-01 / AC-02","Rechazar la página 0","Límite","BVA","Catálogo: solo P01 a P12","1. Enviar GET /products","page=0","HTTP 400; code INVALID_PARAMETER"
+"TC-007","HU-01 / AC-02","Rechazar una página no numérica","Negativo","EP","Catálogo: solo P01 a P12","1. Enviar GET /products","page=abc","HTTP 400; code INVALID_PARAMETER"
+"TC-008","HU-01 / AC-03","Mostrar como agotado un producto sin stock","Límite","BVA","Catálogo: solo P01 a P12; P02 con stock 0","1. Enviar GET /products.
+2. Buscar P02 en la lista","page=1","HTTP 200; P02 está en la lista con stock 0 y availability AGOTADO"
+"TC-009","HU-01 / AC-04","Mostrar como disponible un producto con 1 unidad","Límite","BVA","Catálogo: solo P21, con stock 1","1. Enviar GET /products","page=1","HTTP 200; P21 tiene stock 1 y availability DISPONIBLE"
+"TC-010","HU-01 / AC-05","Mostrar el precio vigente después de un cambio","Positivo","EP","Catálogo: solo P01 a P12; el precio de P01 cambió de 100.00 a 120.00","1. Enviar GET /products.
+2. Revisar el precio de P01","page=1","HTTP 200; el price de P01 es ""120.00"""
+"TC-084","HU-01 / AC-06","Filtrar los productos de una categoría","Positivo","EP","Catálogo: solo P01 a P12","1. Enviar GET /products","category=accesorios, page=1","HTTP 200; items contiene exactamente P02 y P03; P02 aparece como AGOTADO; totalItems 2"
+"TC-085","HU-01 / AC-06","Filtrar por una categoría sin productos","Negativo","EP","Catálogo: solo P01 a P12; ninguno es de la categoría juguetes","1. Enviar GET /products","category=juguetes, page=1","HTTP 200; items es []; totalItems 0; totalPages 0"
+"TC-086","HU-01 / AC-02; HU-01 / AC-06","Paginar los resultados de un filtro","Límite","BVA","Catálogo: solo P01 a P12; 6 son de la categoría general","1. Enviar GET /products con page=1.
+2. Enviar GET /products con page=2","category=general, page=1 y page=2","HTTP 200 en ambas; la página 1 muestra P01, P04, P05, P06 y P07, y la 2 solo P12; totalItems 6; totalPages 2"
+"TC-087","HU-01 / AC-07","Consultar el detalle de un producto con descuento","Positivo","EP","P03 a S/ 40.00, stock 5 y descuento de 10%","1. Enviar GET /products/P03","productId=P03","HTTP 200; id P03, name ""Mouse"", price ""40.00"", stock 5, availability DISPONIBLE y category accesorios; tiene description; currentDiscount.percentage 10"
+"TC-088","HU-01 / AC-07","Consultar el detalle de un producto agotado y sin descuento","Positivo","EP","P02 a S/ 80.00, stock 0 y sin descuento","1. Enviar GET /products/P02","productId=P02","HTTP 200; id P02, price ""80.00"", stock 0 y availability AGOTADO; currentDiscount es null"
+"TC-089","HU-01 / AC-08","Consultar un producto inexistente","Negativo","EP","P99999999 no existe","1. Enviar GET /products/P99999999","productId=P99999999","HTTP 404; code PRODUCT_NOT_FOUND; mensaje ""El producto no fue encontrado."""
+"TC-090","HU-01 / AC-08","Rechazar un identificador con formato inválido","Negativo","EP","Datos de la sección 1.1","1. Enviar GET /products/ABC","productId=ABC","HTTP 400; code INVALID_PARAMETER"
+"TC-011","HU-02A / AC-01; HU-02A / AC-02","Agregar la cantidad mínima","Límite","BVA","Carrito vacío; P01 con stock 10","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P01, quantity=1","HTTP 200; el carrito contiene P01 con quantity 1 y unitPrice ""100.00"""
+"TC-012","HU-02A / AC-02","Agregar la cantidad máxima","Límite","BVA","Carrito vacío; P01 con stock 10","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P01, quantity=5","HTTP 200; el carrito contiene P01 con quantity 5"
+"TC-013","HU-02A / AC-04","Rechazar agregar 0 unidades","Límite","BVA","Carrito vacío","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P01, quantity=0","HTTP 422; code INVALID_QUANTITY; mensaje ""La cantidad debe ser mayor que cero.""; el carrito sigue vacío"
+"TC-014","HU-02A / AC-04","Rechazar agregar 6 unidades","Límite","BVA","Carrito vacío; P01 con stock 10","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P01, quantity=6","HTTP 422; code MAX_QUANTITY_EXCEEDED; mensaje ""Puedes comprar hasta 5 unidades del mismo producto.""; el carrito sigue vacío"
+"TC-015","HU-02A / AC-02","Agregar una cantidad igual al stock","Límite","BVA","Carrito vacío; P04 con stock 3","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P04, quantity=3","HTTP 200; el carrito contiene P04 con quantity 3"
+"TC-016","HU-02A / AC-04","Rechazar una cantidad superior al stock","Límite","BVA","Carrito vacío; P04 con stock 3","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P04, quantity=4","HTTP 422; code INSUFFICIENT_STOCK; mensaje ""No hay stock suficiente.""; el carrito sigue vacío"
+"TC-017","HU-02A / AC-04","Rechazar un producto agotado","Negativo","EP","Carrito vacío; P02 con stock 0","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P02, quantity=1","HTTP 422; code INSUFFICIENT_STOCK; el carrito sigue vacío"
+"TC-018","HU-02A / AC-02","Sumar unidades hasta llegar a 5","Límite","BVA","El carrito contiene 3 unidades de P01","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P01, quantity=2","HTTP 200; una sola línea de P01 con quantity 5"
+"TC-019","HU-02A / AC-04","Rechazar una suma que supera 5 unidades","Límite","BVA","El carrito contiene 3 unidades de P01","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P01, quantity=3","HTTP 422; code MAX_QUANTITY_EXCEEDED; P01 conserva quantity 3"
+"TC-020","HU-02A / AC-04","Rechazar un producto inexistente","Negativo","EP","Carrito vacío; P99999999 no existe","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P99999999, quantity=1","HTTP 404; code PRODUCT_NOT_FOUND; el carrito sigue vacío"
+"TC-021","HU-02A / AC-04","Rechazar una cantidad decimal","Negativo","EP","Carrito vacío","1. Enviar POST /cart/items.
+2. Consultar GET /cart","productId=P01, quantity=1.5","HTTP 400; code INVALID_PARAMETER; el carrito sigue vacío"
+"TC-022","HU-02A / AC-03","Actualizar a la cantidad mínima","Límite","BVA","El carrito contiene 2 unidades de P01","1. Enviar PATCH /cart/items/P01.
+2. Consultar GET /cart","quantity=1","HTTP 200; P01 queda con quantity 1"
+"TC-023","HU-02A / AC-03","Actualizar a la cantidad máxima","Límite","BVA","El carrito contiene 2 unidades de P01","1. Enviar PATCH /cart/items/P01.
+2. Consultar GET /cart","quantity=5","HTTP 200; P01 queda con quantity 5, no 7"
+"TC-024","HU-02A / AC-03; HU-02A / AC-04","Rechazar una actualización a 0","Límite","BVA","El carrito contiene 2 unidades de P01","1. Enviar PATCH /cart/items/P01.
+2. Consultar GET /cart","quantity=0","HTTP 422; code INVALID_QUANTITY; P01 conserva quantity 2"
+"TC-025","HU-02A / AC-03; HU-02A / AC-04","Rechazar una actualización a 6","Límite","BVA","El carrito contiene 2 unidades de P01","1. Enviar PATCH /cart/items/P01.
+2. Consultar GET /cart","quantity=6","HTTP 422; code MAX_QUANTITY_EXCEEDED; P01 conserva quantity 2"
+"TC-026","HU-02A / AC-03; HU-02A / AC-04","Rechazar una actualización superior al stock","Límite","BVA","El carrito contiene 2 unidades de P04, con stock 3","1. Enviar PATCH /cart/items/P04.
+2. Consultar GET /cart","quantity=4","HTTP 422; code INSUFFICIENT_STOCK; P04 conserva quantity 2"
+"TC-027","HU-02A / AC-05","Eliminar un producto del carrito","Positivo","EP","El carrito contiene 2 unidades de P01 y 1 de P03","1. Enviar DELETE /cart/items/P01.
+2. Consultar GET /cart","productId=P01","HTTP 200; el carrito contiene solo P03 con quantity 1"
+"TC-028","HU-02A / AC-05","Rechazar la eliminación de un producto que no está en el carrito","Negativo","EP","El carrito contiene 1 unidad de P03","1. Enviar DELETE /cart/items/P01.
+2. Consultar GET /cart","productId=P01","HTTP 404; code CART_ITEM_NOT_FOUND; P03 conserva quantity 1"
+"TC-029","HU-02A / AC-06","Consultar solo el carrito propio","Positivo","EP","Carrito de A: 2 unidades de P01. Carrito de B: 1 unidad de P03","1. Enviar GET /cart con la credencial de B","Cliente luis.rojas@dominio.com","HTTP 200; contiene solo P03 con quantity 1; no aparece P01"
+"TC-030","HU-02A / AC-06","Impedir que un cliente modifique el carrito de otro","Negativo","EP","Carrito de A: 2 unidades de P01. Carrito de B: 1 unidad de P03","1. Enviar DELETE /cart/items/P01 con la credencial de B.
+2. Consultar GET /cart con la credencial de A","productId=P01, cliente luis.rojas@dominio.com","HTTP 404; code CART_ITEM_NOT_FOUND; el carrito de A conserva P01 con quantity 2"
+"TC-031","HU-02A / AC-06","Rechazar la consulta sin credencial","Negativo","EP","Carrito de A: 2 unidades de P01","1. Enviar GET /cart sin la cabecera Authorization","Authorization: ausente","HTTP 401; code UNAUTHORIZED; la respuesta no contiene items"
+"TC-032","HU-02A / AC-07","Comprobar que el carrito no reserva stock","Positivo","Flujo E2E","Carrito vacío; P01 con stock 10","1. Agregar P01.
+2. Consultar GET /products/P01.
+3. Eliminar P01 del carrito.
+4. Consultar GET /products/P01","productId=P01, quantity=5","El stock de P01 es 10 en los pasos 2 y 4"
+"TC-091","HU-02A / AC-06","Impedir que un cliente cambie la cantidad en el carrito de otro","Negativo","EP","Carrito de A: 2 unidades de P01. Carrito de B: 1 unidad de P03","1. Enviar PATCH /cart/items/P01 con la credencial de B.
+2. Consultar GET /cart con la credencial de A","productId=P01, quantity=5, cliente luis.rojas@dominio.com","HTTP 404; code CART_ITEM_NOT_FOUND; el carrito de A conserva P01 con quantity 2"
+"TC-116","HU-02A / AC-08","Comprar 5 unidades de un producto ya comprado en otro pedido","Límite","BVA","A tiene un pedido CONFIRMADO de 5 unidades de P01, preparado en los datos; P01 con stock 5; carrito vacío","1. Enviar POST /cart/items.
+2. Enviar POST /orders.
+3. Consultar GET /products/P01","Paso 1: productId=P01, quantity=5. Paso 2: expectedTotal=590.00; expectedPrices=P01:100.00; shippingAddress=D1","Paso 1: HTTP 200. Paso 2: HTTP 201; P01 con quantity 5; total 590.00. Paso 3: stock 0"
+"TC-033","HU-02B / AC-01; HU-02B / AC-06","Calcular el desglose con varios productos","Positivo","Flujo E2E","Carrito: P01×2, P03×1","1. Enviar GET /cart/summary","P01 a S/ 100.00; P03 a S/ 40.00 con 10%","HTTP 200; subtotal 240.00; discount 4.00; igv 42.48; shipping 0.00; total 278.48"
+"TC-034","HU-02B / AC-06","Calcular el importe de un carrito vacío","Límite","BVA","Carrito vacío","1. Enviar GET /cart/summary","0 productos","HTTP 200; los cinco importes son ""0.00"", incluido el envío"
+"TC-035","HU-02B / AC-03","Aplicar un descuento menor que el tope","Límite","BVA","Carrito: P13×1","1. Enviar GET /cart/summary","P13 a S/ 100.00 con 29%","HTTP 200; subtotal 100.00; discount 29.00; igv 12.78; shipping 12.00; total 95.78"
+"TC-036","HU-02B / AC-03","Aplicar un descuento igual al tope","Límite","BVA","Carrito: P14×1","1. Enviar GET /cart/summary","P14 a S/ 100.00 con 30%","HTTP 200; subtotal 100.00; discount 30.00; igv 12.60; shipping 12.00; total 94.60"
+"TC-037","HU-02B / AC-03","Limitar al 30% un descuento mayor","Límite","BVA","Carrito: P15×1","1. Enviar GET /cart/summary","P15 a S/ 100.00 con 31%","HTTP 200; subtotal 100.00; discount 30.00; igv 12.60; shipping 12.00; total 94.60"
+"TC-038","HU-02B / AC-03","Evaluar el tope sobre el subtotal del pedido y no del producto","Positivo","Tabla de Decisión","Carrito: P01×1, P15×1","1. Enviar GET /cart/summary","P01 a S/ 100.00 sin descuento; P15 a S/ 100.00 con 31%","HTTP 200; subtotal 200.00; discount 31.00; igv 30.42; shipping 12.00; total 211.42"
+"TC-039","HU-02B / AC-04","Cobrar envío con un neto de S/ 199.99","Límite","BVA","Carrito: P08×1","1. Enviar GET /cart/summary","P08 a S/ 199.99","HTTP 200; subtotal 199.99; discount 0.00; igv 36.00; shipping 12.00; total 247.99"
+"TC-040","HU-02B / AC-04","Dar envío gratuito con un neto de S/ 200.00","Límite","BVA","Carrito: P09×1","1. Enviar GET /cart/summary","P09 a S/ 200.00","HTTP 200; subtotal 200.00; discount 0.00; igv 36.00; shipping 0.00; total 236.00"
+"TC-041","HU-02B / AC-04","Dar envío gratuito con un neto de S/ 200.01","Límite","BVA","Carrito: P10×1","1. Enviar GET /cart/summary","P10 a S/ 200.01","HTTP 200; subtotal 200.01; discount 0.00; igv 36.00; shipping 0.00; total 236.01"
+"TC-042","HU-02B / AC-04","Cobrar envío si el descuento baja el neto de S/ 200.00","Positivo","Tabla de Decisión","Carrito: P11×1","1. Enviar GET /cart/summary","P11 a S/ 200.00 con 10%","HTTP 200; subtotal 200.00; discount 20.00; igv 32.40; shipping 12.00; total 224.40"
+"TC-043","HU-02B / AC-05; HU-02B / AC-07","Redondear hacia arriba el medio céntimo del IGV","Límite","BVA","Carrito: P16×1","1. Enviar GET /cart/summary","P16 a S/ 20.25; IGV sin redondear 3.645","HTTP 200; subtotal 20.25; discount 0.00; igv 3.65; shipping 12.00; total 35.90"
+"TC-044","HU-02B / AC-07","Redondear hacia arriba el medio céntimo del descuento","Límite","BVA","Carrito: P22×1","1. Enviar GET /cart/summary","P22 a S/ 33.35 con 10%; descuento sin redondear 3.335","HTTP 200; subtotal 33.35; discount 3.34; igv 5.40; shipping 12.00; total 47.41"
+"TC-045","HU-02B / AC-07","Redondear el descuento total una sola vez","Positivo","EP","Carrito: P17×1, P18×1","1. Enviar GET /cart/summary","P17 y P18 a S/ 10.05 con 10%","HTTP 200; subtotal 20.10; discount 2.01; igv 3.26; shipping 12.00; total 33.35; el descuento no es 2.02"
+"TC-046","HU-02B / AC-07","Redondear el IGV total una sola vez","Positivo","EP","Carrito: P19×1, P20×1","1. Enviar GET /cart/summary","P19 y P20 a S/ 10.14","HTTP 200; subtotal 20.28; discount 0.00; igv 3.65; shipping 12.00; total 35.93; el IGV no es 3.66"
+"TC-047","HU-02B / AC-02; HU-03 / AC-01","Rechazar un subtotal de S/ 19.99","Límite","BVA","Carrito: P05×1","1. Enviar POST /orders.
+2. Consultar GET /orders","expectedTotal=35.59; expectedPrices=P05:19.99; shippingAddress=D1","HTTP 422; code MINIMUM_NOT_REACHED; mensaje ""El importe mínimo de compra es S/ 20.00.""; no se crea el pedido"
+"TC-048","HU-02B / AC-02; HU-03 / AC-01","Aceptar un subtotal de S/ 20.00","Límite","BVA","Carrito: P06×1","1. Enviar POST /orders","expectedTotal=35.60; expectedPrices=P06:20.00; shippingAddress=D1","HTTP 201; status PENDIENTE; subtotal 20.00; discount 0.00; igv 3.60; shipping 12.00; total 35.60"
+"TC-049","HU-02B / AC-02; HU-03 / AC-01","Aceptar un subtotal de S/ 20.01","Límite","BVA","Carrito: P07×1","1. Enviar POST /orders","expectedTotal=35.61; expectedPrices=P07:20.01; shippingAddress=D1","HTTP 201; status PENDIENTE; subtotal 20.01; discount 0.00; igv 3.60; shipping 12.00; total 35.61"
+"TC-050","HU-02B / AC-02","Evaluar el mínimo antes del descuento","Positivo","Tabla de Decisión","Carrito: P12×1","1. Enviar POST /orders","expectedTotal=28.52; expectedPrices=P12:20.00; shippingAddress=D1","HTTP 201; status PENDIENTE; subtotal 20.00; discount 6.00; igv 2.52; shipping 12.00; total 28.52"
+"TC-105","HU-02B / AC-04; HU-02B / AC-09","Evaluar el envío gratuito con el descuento ya redondeado","Límite","BVA","P01 cambió a 100.04 con 10% de descuento y P08 cambió a 109.96 sin descuento; 1 unidad de cada uno en el carrito","1. Enviar GET /cart/summary","Descuento sin redondear 10.004; neto sin redondear 199.996","HTTP 200; subtotal 210.00; discount 10.00; igv 36.00; shipping 0.00; total 236.00; el total no es 248.00"
+"TC-106","HU-02B / AC-03; HU-02B / AC-10","Permitir que el redondeo supere el tope por menos de un céntimo","Límite","BVA","El descuento de P22 cambió de 10% a 31%; 1 unidad de P22 en el carrito","1. Enviar GET /cart/summary","P22 a S/ 33.35; 30% del subtotal sin redondear 10.005","HTTP 200; subtotal 33.35; discount 10.01; igv 4.20; shipping 12.00; total 39.54"
+"TC-051","HU-02B / AC-08; HU-03 / AC-02","Avisar cuando el precio sube","Negativo","EP","1 unidad de P01 en el carrito; el cliente vio un total de 130.00; después el precio de P01 subió de 100.00 a 120.00","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /cart.
+4. Consultar GET /cart/summary","expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D1","HTTP 409; code PRICE_CHANGED; no se crea el pedido; el carrito conserva P01 con quantity 1; la respuesta incluye P01 con unitPrice ""120.00"" y amounts.total ""153.60"", igual que GET /cart/summary; el stock de P01 sigue en 10"
+"TC-052","HU-02B / AC-08; HU-03 / AC-02","Avisar cuando el precio baja","Negativo","EP","1 unidad de P01 en el carrito; el cliente vio un total de 130.00; después el precio de P01 bajó de 100.00 a 80.00","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /cart/summary","expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D1","HTTP 409; code PRICE_CHANGED; no se crea el pedido; la respuesta incluye P01 con unitPrice ""80.00"" y amounts.total ""106.40"", igual que GET /cart/summary"
+"TC-053","HU-03 / AC-01","Rechazar un pedido con el carrito vacío","Negativo","EP","Carrito vacío; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders","expectedTotal=0.00; expectedPrices=[]; shippingAddress=D1","HTTP 422; code EMPTY_CART; mensaje ""El carrito no contiene productos.""; el historial sigue vacío"
+"TC-054","HU-03 / AC-02","Crear el pedido al confirmar el importe actualizado","Positivo","Flujo E2E","1 unidad de P01 en el carrito; el cliente vio un total de 130.00; después el precio de P01 subió de 100.00 a 120.00","1. Enviar POST /orders con el total anterior.
+2. Consultar GET /cart/summary.
+3. Enviar POST /orders con el total nuevo y otra clave","Paso 1: expectedTotal=130.00; expectedPrices=P01:100.00. Paso 3: expectedTotal=153.60; expectedPrices=P01:120.00; shippingAddress=D1 en ambos pasos","Paso 1: HTTP 409, code PRICE_CHANGED. Paso 2: total 153.60. Paso 3: HTTP 201, total 153.60"
+"TC-055","HU-03 / AC-03","Crear un pedido con todo el stock disponible","Límite","BVA","Carrito: P04×3; P04 con stock 3","1. Enviar POST /orders.
+2. Consultar GET /products/P04","expectedTotal=189.00; expectedPrices=P04:50.00; shippingAddress=D1","HTTP 201; status PENDIENTE; P04 queda con stock 0 y availability AGOTADO"
+"TC-056","HU-03 / AC-03","Rechazar el pedido completo si falta stock de un producto","Límite","BVA","Carrito: P01×1, P04×3; después el stock de P04 bajó de 3 a 2","1. Enviar POST /orders.
+2. Consultar GET /products/P01 y GET /products/P04.
+3. Consultar GET /cart","expectedTotal=295.00; expectedPrices=P01:100.00, P04:50.00; shippingAddress=D1","HTTP 409; code INSUFFICIENT_STOCK; P01 sigue con stock 10 y P04 con 2; el carrito se conserva"
+"TC-057","HU-03 / AC-03; HU-03 / AC-07","Vender la última unidad a un solo cliente","Negativo","Tabla de Decisión","P21 con stock 1; A y B tienen 1 unidad de P21 en sus carritos","1. Enviar POST /orders con A y con B al mismo tiempo.
+2. Consultar GET /products/P21","expectedTotal=82.80 en ambas; claves K-A01 y K-B01; expectedPrices=P21:60.00; shippingAddress=D1","Una respuesta es HTTP 201 y la otra HTTP 409 con code INSUFFICIENT_STOCK; P21 queda con stock 0, nunca negativo"
+"TC-058","HU-03 / AC-04","Crear un pedido con sus datos completos","Positivo","Flujo E2E","Carrito: P01×2, P03×1","1. Enviar POST /orders","expectedTotal=278.48; expectedPrices=P01:100.00, P03:40.00; shippingAddress=D1","HTTP 201; id con formato UUID; status PENDIENTE; items P01 con quantity 2 y P03 con quantity 1; subtotal 240.00; discount 4.00; igv 42.48; shipping 0.00; total 278.48"
+"TC-059","HU-03 / AC-08","Reservar el stock y vaciar el carrito al crear el pedido","Positivo","Flujo E2E","Carrito: P01×2, P03×1; P01 con stock 10 y P03 con stock 5","1. Enviar POST /orders.
+2. Consultar GET /products/P01 y GET /products/P03.
+3. Consultar GET /cart","expectedTotal=278.48; expectedPrices=P01:100.00, P03:40.00; shippingAddress=D1","HTTP 201; P01 queda con stock 8 y P03 con 4; el carrito queda vacío"
+"TC-060","HU-03 / AC-05; HU-03 / AC-06","Devolver el pedido original en un reintento","Positivo","EP","Carrito: P01×1; A no tiene pedidos","1. Enviar POST /orders.
+2. Repetir la misma solicitud.
+3. Consultar GET /orders.
+4. Consultar GET /products/P01","Idempotency-Key=K-001, expectedTotal=130.00 en ambas; expectedPrices=P01:100.00; shippingAddress=D1","Paso 1: HTTP 201. Paso 2: HTTP 200 con el mismo id. El historial tiene 1 pedido; P01 queda con stock 9"
+"TC-061","HU-03 / AC-05","Crear un solo pedido con dos solicitudes simultáneas","Negativo","EP","Carrito: P01×1; A no tiene pedidos","1. Enviar 2 POST /orders al mismo tiempo.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","Idempotency-Key=K-002, expectedTotal=130.00 en ambas; expectedPrices=P01:100.00; shippingAddress=D1","Ambas respuestas tienen el mismo id: una HTTP 201 y otra HTTP 200; el historial tiene 1 pedido; P01 queda con stock 9"
+"TC-062","HU-03 / AC-05","Rechazar una solicitud sin clave de idempotencia","Negativo","EP","Carrito: P01×1; A no tiene pedidos","1. Enviar POST /orders sin la cabecera Idempotency-Key.
+2. Consultar GET /orders","Idempotency-Key: ausente; expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D1","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío"
+"TC-063","HU-03 / AC-07","Deshacer todo si falla la creación","Negativo","EP","Carrito: P01×2; P01 con stock 10; fallo simulado de la base de datos después de reservar el stock","1. Enviar POST /orders.
+2. Retirar el fallo.
+3. Consultar GET /orders, GET /products/P01 y GET /cart","expectedTotal=236.00; expectedPrices=P01:100.00; shippingAddress=D1","HTTP 500; code INTERNAL_ERROR; no hay pedido; P01 sigue con stock 10; el carrito conserva P01 con quantity 2"
+"TC-064","HU-03 / AC-09","Consultar el detalle de un pedido propio","Positivo","EP","A tiene el pedido O1: 1 unidad de P01, total 130.00, PENDIENTE","1. Enviar GET /orders/{id de O1}","id de O1; cliente ana.perez@dominio.com","HTTP 200; id de O1; P01 con quantity 1; total ""130.00""; status PENDIENTE"
+"TC-065","HU-03 / AC-10","Ocultar el pedido de otro cliente","Negativo","EP","El pedido O2 pertenece a B","1. Enviar GET /orders/{id de O2} con la credencial de A","id de O2; cliente ana.perez@dominio.com","HTTP 404; code ORDER_NOT_FOUND; mensaje ""El pedido no fue encontrado.""; no se muestra ningún dato de O2"
+"TC-066","HU-03 / AC-10","Consultar un pedido inexistente","Negativo","EP","No existe un pedido con el id indicado","1. Enviar GET /orders/00000000-0000-4000-8000-000000000000","orderId=00000000-0000-4000-8000-000000000000","HTTP 404; code ORDER_NOT_FOUND; mensaje ""El pedido no fue encontrado."""
+"TC-067","HU-03 / AC-09","Rechazar la consulta de un pedido sin credencial","Negativo","EP","A tiene el pedido O1","1. Enviar GET /orders/{id de O1} sin la cabecera Authorization","Authorization: ausente","HTTP 401; code UNAUTHORIZED; no se muestra ningún dato de O1"
+"TC-068","HU-03 / AC-12","Mantener pendiente un pedido antes del vencimiento","Límite","BVA","A tiene un pedido PENDIENTE de 2 unidades de P01; P01 con stock 8","1. Adelantar el reloj.
+2. Consultar el pedido.
+3. Consultar GET /products/P01","29 min 59 s desde la creación","status PENDIENTE; P01 con stock 8"
+"TC-069","HU-03 / AC-11; HU-03 / AC-12","Cancelar un pedido al cumplir 30 minutos","Límite","BVA","A tiene un pedido PENDIENTE de 2 unidades de P01; P01 con stock 8","1. Adelantar el reloj.
+2. Consultar el pedido.
+3. Consultar GET /products/P01","30 min 0 s desde la creación","status CANCELADO; P01 con stock 10"
+"TC-070","HU-03 / AC-12; HU-03 / AC-13","Devolver el stock una sola vez","Límite","BVA","A tiene un pedido PENDIENTE de 2 unidades de P01; P01 con stock 8","1. Adelantar el reloj.
+2. Ejecutar el proceso de vencimiento 2 veces.
+3. Consultar el pedido.
+4. Consultar GET /products/P01","30 min 1 s desde la creación","status CANCELADO; P01 con stock 10, no 12"
+"TC-071","HU-03 / AC-11","No cancelar un pedido confirmado","Negativo","Tabla de Decisión","A tiene un pedido CONFIRMADO de 2 unidades de P01, preparado en los datos; P01 con stock 8","1. Adelantar el reloj.
+2. Ejecutar el proceso de vencimiento.
+3. Consultar el pedido.
+4. Consultar GET /products/P01","30 min 1 s desde la creación","status CONFIRMADO; P01 con stock 8"
+"TC-072","HU-03 / AC-13","No restaurar el carrito después de la cancelación","Positivo","Flujo E2E","Carrito: P01×2; P01 con stock 10","1. Enviar POST /orders.
+2. Adelantar el reloj.
+3. Consultar el pedido.
+4. Consultar GET /cart","expectedTotal=236.00; 30 min 0 s desde la creación; expectedPrices=P01:100.00; shippingAddress=D1","Paso 1: HTTP 201. Paso 3: status CANCELADO. Paso 4: el carrito sigue vacío"
+"TC-083","HU-03 / AC-15","Rechazar la misma clave con datos distintos","Negativo","EP","A creó O1 (1 unidad de P01, total 130.00) con la clave K-003; P01 con stock 9; después A agregó 2 unidades de P01 al carrito","1. Enviar POST /orders con la clave ya usada.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01.
+4. Consultar GET /cart","Idempotency-Key=K-003, expectedTotal=236.00; expectedPrices=P01:100.00; shippingAddress=D1","HTTP 409; code IDEMPOTENCY_KEY_REUSED; mensaje ""Esta solicitud ya se usó con otros datos. Genera una nueva.""; el historial contiene solo O1; P01 sigue con stock 9; el carrito conserva P01 con quantity 2"
+"TC-092","HU-02B / AC-08; HU-03 / AC-02","Detectar cambios de precio que no alteran el total","Negativo","Tabla de Decisión","1 unidad de P01 y 1 de P09 en el carrito; el cliente vio un total de 354.00; después P01 subió de 100.00 a 110.00 y P09 bajó de 200.00 a 190.00","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /cart","expectedTotal=354.00; expectedPrices=P01:100.00, P09:200.00; shippingAddress=D1","HTTP 409; code PRICE_CHANGED; la respuesta incluye P01 con unitPrice ""110.00"", P09 con unitPrice ""190.00"" y amounts.total ""354.00""; no se crea el pedido; el carrito conserva ambos productos"
+"TC-093","HU-03 / AC-02","Avisar cuando cambia el descuento y no el precio","Negativo","Tabla de Decisión","1 unidad de P03 en el carrito; el cliente vio un total de 54.48; después el descuento de P03 bajó de 10% a 0%","1. Enviar POST /orders.
+2. Consultar GET /orders","expectedTotal=54.48; expectedPrices=P03:40.00; shippingAddress=D1","HTTP 409; code PRICE_CHANGED; la respuesta incluye P03 con unitPrice ""40.00"" y amounts.total ""59.20""; no se crea el pedido"
+"TC-094","HU-03 / AC-02","Rechazar una solicitud sin los precios que vio el cliente","Negativo","EP","1 unidad de P01 en el carrito; A no tiene pedidos","1. Enviar POST /orders sin el campo expectedPrices.
+2. Consultar GET /orders","expectedTotal=130.00; expectedPrices: ausente; shippingAddress=D1","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío"
+"TC-095","HU-03 / AC-16","Guardar la dirección de envío en el pedido","Positivo","Flujo E2E","Carrito: P01×1","1. Enviar POST /orders.
+2. Enviar GET /orders/{id del pedido creado}","expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D1","Paso 1: HTTP 201. Paso 2: HTTP 200; shippingAddress con addressLine ""Av. Larco 123"", district ""Miraflores"" y phone ""987654321"""
+"TC-096","HU-03 / AC-16","Rechazar un pedido sin dirección de envío","Negativo","EP","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress: ausente","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-097","HU-03 / AC-16","Rechazar una dirección vacía","Límite","BVA","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine="""", district=""Miraflores"", phone=""987654321""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-098","HU-03 / AC-16","Rechazar un distrito vacío","Límite","BVA","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district="""", phone=""987654321""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-099","HU-03 / AC-16","Rechazar un teléfono de 8 dígitos","Límite","BVA","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district=""Miraflores"", phone=""98765432""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-100","HU-03 / AC-16","Rechazar un teléfono de 10 dígitos","Límite","BVA","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district=""Miraflores"", phone=""9876543210""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-101","HU-03 / AC-16","Rechazar un teléfono que no empieza con 9","Negativo","EP","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district=""Miraflores"", phone=""887654321""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-102","HU-03 / AC-16","Aceptar una dirección de 150 caracteres","Límite","BVA","Carrito: P01×1","1. Enviar POST /orders","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=letra ""A"" repetida 150 veces, district=""Miraflores"", phone=""987654321""","HTTP 201; el pedido guarda los 150 caracteres"
+"TC-103","HU-03 / AC-16","Rechazar una dirección de 151 caracteres","Límite","BVA","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=letra ""A"" repetida 151 veces, district=""Miraflores"", phone=""987654321""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-104","HU-03 / AC-15","Rechazar la misma clave con otra dirección","Negativo","EP","A creó O1 (1 unidad de P01, total 130.00, dirección D1) con la clave K-004; P01 con stock 9","1. Enviar POST /orders con la clave ya usada.
+2. Consultar GET /orders.
+3. Consultar el detalle de O1","Idempotency-Key=K-004, expectedTotal=130.00; expectedPrices=P01:100.00; shippingAddress=D2","HTTP 409; code IDEMPOTENCY_KEY_REUSED; el historial contiene solo O1; O1 conserva la dirección D1"
+"TC-107","HU-03 / AC-02; HU-03 / AC-17","Reutilizar la clave con datos corregidos después de un rechazo","Positivo","Flujo E2E","1 unidad de P01 en el carrito; A no tiene pedidos; el cliente vio un total de 130.00; después el precio de P01 subió de 100.00 a 120.00","1. Enviar POST /orders con el total anterior.
+2. Enviar POST /orders con el total nuevo y la misma clave.
+3. Consultar GET /orders","Idempotency-Key=K-005 en ambos pasos. Paso 1: expectedTotal=130.00; expectedPrices=P01:100.00. Paso 2: expectedTotal=153.60; expectedPrices=P01:120.00; shippingAddress=D1 en ambos pasos","Paso 1: HTTP 409, code PRICE_CHANGED. Paso 2: HTTP 201, total 153.60. Paso 3: hay exactamente 1 pedido"
+"TC-108","HU-03 / AC-07; HU-03 / AC-17","Reutilizar la clave después de un error interno","Positivo","Flujo E2E","Carrito: P01×2; P01 con stock 10; A no tiene pedidos; fallo simulado de la base de datos después de reservar el stock","1. Enviar POST /orders.
+2. Retirar el fallo.
+3. Repetir la misma solicitud.
+4. Consultar GET /orders y GET /products/P01","Idempotency-Key=K-006, expectedTotal=236.00 en ambas; expectedPrices=P01:100.00; shippingAddress=D1","Paso 1: HTTP 500, code INTERNAL_ERROR. Paso 3: HTTP 201. Paso 4: hay exactamente 1 pedido y P01 queda con stock 8"
+"TC-109","HU-03 / AC-10; HU-03 / AC-18","Separar las claves de dos clientes","Negativo","EP","Carrito de A: 1 unidad de P01. Carrito de B: 1 unidad de P06. Ninguno tiene pedidos","1. Enviar POST /orders con la credencial de A.
+2. Enviar POST /orders con la credencial de B.
+3. Consultar GET /orders con cada credencial","Idempotency-Key=K-007 en ambas; A: expectedTotal=130.00, expectedPrices=P01:100.00; B: expectedTotal=35.60, expectedPrices=P06:20.00; shippingAddress=D1","Pasos 1 y 2: HTTP 201 con ids distintos. Paso 3: cada cliente ve solo su pedido"
+"TC-110","HU-03 / AC-18","Usar la misma clave en el carrito y en el pedido","Positivo","EP","Carrito vacío; P01 con stock 10","1. Enviar POST /cart/items.
+2. Enviar POST /orders","Idempotency-Key=K-008 en ambas; paso 1: productId=P01, quantity=1; paso 2: expectedTotal=130.00, expectedPrices=P01:100.00, shippingAddress=D1","Paso 1: HTTP 200. Paso 2: HTTP 201; total 130.00"
+"TC-111","HU-03 / AC-02; HU-03 / AC-03; HU-03 / AC-19","Informar primero el cambio de precio cuando también falta stock","Negativo","Tabla de Decisión","3 unidades de P04 en el carrito; A no tiene pedidos; el cliente vio un total de 189.00; después el precio de P04 subió de 50.00 a 60.00 y su stock bajó de 3 a 2","1. Enviar POST /orders con el total anterior.
+2. Enviar POST /orders con el total nuevo.
+3. Consultar GET /orders","Paso 1: expectedTotal=189.00; expectedPrices=P04:50.00. Paso 2: expectedTotal=224.40; expectedPrices=P04:60.00; shippingAddress=D1 en ambos pasos","Paso 1: HTTP 409, code PRICE_CHANGED, P04 con unitPrice ""60.00"" y amounts.total ""224.40"". Paso 2: HTTP 409, code INSUFFICIENT_STOCK. Paso 3: no hay pedidos"
+"TC-112","HU-03 / AC-20","Rechazar otro pedido mientras hay uno pendiente","Negativo","Tabla de Decisión","A tiene el pedido O1 PENDIENTE; 1 unidad de P06 en el carrito; P06 con stock 10","1. Enviar POST /orders con una clave nueva.
+2. Consultar GET /orders.
+3. Consultar GET /products/P06.
+4. Consultar GET /cart","expectedTotal=35.60; expectedPrices=P06:20.00; shippingAddress=D1","HTTP 409; code PENDING_ORDER_EXISTS; mensaje ""Ya tienes un pedido pendiente.""; orderId igual al id de O1; el historial contiene solo O1; P06 sigue con stock 10; el carrito conserva P06 con quantity 1"
+"TC-113","HU-03 / AC-12; HU-03 / AC-20","Permitir otro pedido después de que vence el anterior","Positivo","Flujo E2E","A tiene el pedido O1 PENDIENTE; 1 unidad de P06 en el carrito","1. Adelantar el reloj.
+2. Consultar O1.
+3. Enviar POST /orders","30 min 0 s desde la creación de O1; expectedTotal=35.60; expectedPrices=P06:20.00; shippingAddress=D1","Paso 2: status CANCELADO. Paso 3: HTTP 201; status PENDIENTE; total 35.60"
+"TC-114","HU-03 / AC-20","Permitir otro pedido cuando el anterior está confirmado","Positivo","Tabla de Decisión","A tiene el pedido O1 CONFIRMADO, preparado en los datos; 1 unidad de P06 en el carrito","1. Enviar POST /orders","expectedTotal=35.60; expectedPrices=P06:20.00; shippingAddress=D1","HTTP 201; status PENDIENTE; total 35.60"
+"TC-115","HU-03 / AC-05; HU-03 / AC-20","Crear un solo pedido con dos solicitudes simultáneas y claves distintas","Negativo","Tabla de Decisión","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar 2 POST /orders al mismo tiempo.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","Claves K-009 y K-010; expectedTotal=130.00 en ambas; expectedPrices=P01:100.00; shippingAddress=D1","Una respuesta es HTTP 201 y la otra HTTP 409 con code PENDING_ORDER_EXISTS; el historial tiene 1 pedido; P01 queda con stock 9"
+"TC-117","HU-03 / AC-16; HU-03 / AC-21","Rechazar un distrito de otra ciudad","Negativo","EP","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district=""Cayma"", phone=""987654321""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-118","HU-03 / AC-16; HU-03 / AC-21","Aceptar un envío al Callao","Positivo","EP","Carrito: P01×1","1. Enviar POST /orders.
+2. Enviar GET /orders/{id del pedido creado}","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district=""Callao"", phone=""987654321""","Paso 1: HTTP 201. Paso 2: HTTP 200; district ""Callao"""
+"TC-119","HU-03 / AC-16; HU-03 / AC-21","Aceptar un distrito de Lima con tildes","Positivo","EP","Carrito: P01×1","1. Enviar POST /orders.
+2. Enviar GET /orders/{id del pedido creado}","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district=""Jesús María"", phone=""987654321""","Paso 1: HTTP 201. Paso 2: HTTP 200; district ""Jesús María"""
+"TC-120","HU-03 / AC-12; HU-03 / AC-22","No cancelar un pedido con un pago iniciado a tiempo","Límite","BVA","A tiene un pedido PENDIENTE de 2 unidades de P01; P01 con stock 8; pago simulado","1. Adelantar el reloj e iniciar el pago.
+2. Adelantar el reloj y ejecutar el proceso de vencimiento.
+3. Consultar el pedido.
+4. Consultar GET /products/P01","Pago iniciado a los 29 min 59 s; vencimiento ejecutado a los 30 min 1 s; pago sin resultado","status PENDIENTE; P01 con stock 8"
+"TC-121","HU-03 / AC-11; HU-03 / AC-22","Confirmar un pedido cuyo pago se aprueba después de los 30 minutos","Positivo","Tabla de Decisión","A tiene un pedido PENDIENTE de 2 unidades de P01, con un pago simulado iniciado a los 29 min 59 s y sin resultado; P01 con stock 8","1. Adelantar el reloj.
+2. Aprobar el pago.
+3. Ejecutar el proceso de vencimiento.
+4. Consultar el pedido.
+5. Consultar GET /products/P01","Pago aprobado a los 31 min","status CONFIRMADO; P01 con stock 8"
+"TC-122","HU-03 / AC-13; HU-03 / AC-22","Cancelar un pedido cuyo pago se rechaza después de los 30 minutos","Negativo","Tabla de Decisión","A tiene un pedido PENDIENTE de 2 unidades de P01, con un pago simulado iniciado a los 29 min 59 s y sin resultado; P01 con stock 8","1. Adelantar el reloj.
+2. Rechazar el pago.
+3. Consultar el pedido.
+4. Consultar GET /products/P01","Pago rechazado a los 31 min","status CANCELADO; P01 con stock 10"
+"TC-123","HU-03 / AC-16; HU-03 / AC-21","Rechazar un distrito de la región Lima fuera de Lima Metropolitana","Negativo","EP","Carrito: P01×1; P01 con stock 10; A no tiene pedidos","1. Enviar POST /orders.
+2. Consultar GET /orders.
+3. Consultar GET /products/P01","expectedTotal=130.00; expectedPrices=P01:100.00; addressLine=""Av. Larco 123"", district=""Huaral"", phone=""987654321""","HTTP 400; code INVALID_PARAMETER; el historial sigue vacío; P01 sigue con stock 10"
+"TC-124","HU-03 / AC-22","Seguir esperando un pago antes del plazo máximo","Límite","BVA","A tiene un pedido PENDIENTE de 2 unidades de P01, con un pago simulado iniciado a los 29 min 59 s y sin resultado; P01 con stock 8","1. Adelantar el reloj.
+2. Ejecutar el proceso de vencimiento.
+3. Consultar el pedido.
+4. Consultar GET /products/P01","29 min 59 s desde el inicio del pago (59 min 58 s desde la creación)","status PENDIENTE; P01 con stock 8"
+"TC-125","HU-03 / AC-13; HU-03 / AC-22","Cancelar el pedido al cumplirse el plazo máximo del pago","Límite","BVA","A tiene un pedido PENDIENTE de 2 unidades de P01, con un pago simulado iniciado a los 29 min 59 s y sin resultado; P01 con stock 8","1. Adelantar el reloj.
+2. Ejecutar el proceso de vencimiento.
+3. Consultar el pedido.
+4. Consultar GET /products/P01","30 min 0 s desde el inicio del pago (59 min 59 s desde la creación)","status CANCELADO; P01 con stock 10"
+"TC-073","HU-04 / AC-01; HU-04 / AC-07","Mostrar únicamente los pedidos propios","Positivo","EP","A tiene el pedido O1; B tiene el pedido O4","1. Enviar GET /orders con la credencial de A.
+2. Enviar GET /orders con la credencial de B","Clientes ana.perez@dominio.com y luis.rojas@dominio.com","HTTP 200 en ambas; A ve solo O1 y B ve solo O4"
+"TC-074","HU-04 / AC-02","Incluir pedidos en todos los estados","Positivo","EP","A tiene O1 CANCELADO, O2 CONFIRMADO y O3 PENDIENTE","1. Enviar GET /orders","page=1","HTTP 200; totalItems 3; O1 CANCELADO, O2 CONFIRMADO y O3 PENDIENTE"
+"TC-075","HU-04 / AC-03","Verificar los datos de cada pedido","Positivo","EP","A tiene el pedido O1: total 130.00, PENDIENTE, creado el 2026-12-10T10:30:00-05:00","1. Enviar GET /orders","page=1","HTTP 200; O1 muestra su id, createdAt equivalente a 2026-12-10T10:30:00-05:00, amounts.total ""130.00"" y status PENDIENTE"
+"TC-076","HU-04 / AC-04","Ordenar del pedido más reciente al más antiguo","Positivo","EP","A tiene O1 del 2026-12-01, O2 del 2026-12-05 y O3 del 2026-12-10","1. Enviar GET /orders","page=1","HTTP 200; el orden es O3, O2, O1"
+"TC-077","HU-04 / AC-05","Mostrar una sola página con 5 pedidos","Límite","BVA","A tiene 5 pedidos","1. Enviar GET /orders","page=1","HTTP 200; 5 pedidos; totalItems 5; totalPages 1"
+"TC-078","HU-04 / AC-05","Pasar a una segunda página con 6 pedidos","Límite","BVA","A tiene 6 pedidos, O1 el más antiguo y O6 el más reciente","1. Enviar GET /orders con page=1.
+2. Enviar GET /orders con page=2","page=1 y page=2","HTTP 200 en ambas; la página 1 muestra O6 a O2 y la 2 solo O1; totalPages 2"
+"TC-079","HU-04 / AC-05","Consultar una página posterior a la última","Límite","BVA","A tiene 6 pedidos","1. Enviar GET /orders","page=3","HTTP 200; items es []; totalPages 2"
+"TC-080","HU-04 / AC-05","Rechazar la página 0","Límite","BVA","A tiene 6 pedidos","1. Enviar GET /orders","page=0","HTTP 400; code INVALID_PARAMETER"
+"TC-081","HU-04 / AC-06","Mostrar una lista vacía sin pedidos","Límite","BVA","A no tiene pedidos","1. Enviar GET /orders","page=1","HTTP 200; items es []; totalItems 0; totalPages 0"
+"TC-082","HU-04 / AC-07","Rechazar la consulta del historial sin credencial","Negativo","EP","A tiene el pedido O1","1. Enviar GET /orders sin la cabecera Authorization","Authorization: ausente","HTTP 401; code UNAUTHORIZED; la respuesta no contiene items"

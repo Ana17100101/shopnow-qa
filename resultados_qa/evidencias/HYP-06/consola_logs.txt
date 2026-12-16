@@ -1,0 +1,13 @@
+12:58:15.935 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:15.939 [preparación] POST /__test/token -> 200  (1.2 ms)
+12:58:15.941 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
+12:58:15.942 [contrato] POST /v1/orders -> 201  (1.2 ms)
+12:58:15.944 [preparación] POST /__test/clock -> 200  (1.1 ms)
+12:58:15.945 [contrato] POST /v1/orders -> 200  (1.2 ms)
+12:58:15.946 [OK] Reintento: HTTP: esperado 200; obtenido 200
+12:58:15.946 [OK] Mismo id: esperado 3574ad46-5cca-4c3e-b0ca-d90eca67347b; obtenido 3574ad46-5cca-4c3e-b0ca-d90eca67347b
+12:58:15.946 [OK] Estado: esperado CANCELADO; obtenido CANCELADO
+12:58:15.946 [contrato] GET /v1/orders -> 200  (1 ms)
+12:58:15.948 [OK] Cantidad de pedidos de A: esperado 1; obtenido 1
+12:58:15.948 [contrato] GET /v1/products/P01 -> 200  (0.7 ms)
+12:58:15.948 [OK] Stock de P01: esperado 10; obtenido 10

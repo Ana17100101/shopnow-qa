@@ -1,0 +1,41 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.237-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.8
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.242-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P03",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P03",
+      "name": "Mouse",
+      "description": "Mouse óptico",
+      "price": "40.00",
+      "currency": "PEN",
+      "category": "accesorios",
+      "stock": 5,
+      "availability": "DISPONIBLE",
+      "currentDiscount": {
+        "percentage": 10
+      }
+    },
+    "ms": 0.8
+  }
+]

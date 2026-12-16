@@ -1,0 +1,72 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.654-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.8
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.657-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.658-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "6c767915-1ff9-43e1-becc-9addd800c470"
+    },
+    "requestBody": {
+      "productId": "P99999999",
+      "quantity": 1
+    },
+    "status": 404,
+    "responseBody": {
+      "code": "PRODUCT_NOT_FOUND",
+      "message": "El producto no fue encontrado."
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:15.659-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [],
+      "currency": "PEN"
+    },
+    "ms": 0.8
+  }
+]

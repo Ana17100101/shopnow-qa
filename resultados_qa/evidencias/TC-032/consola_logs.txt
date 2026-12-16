@@ -1,0 +1,10 @@
+12:58:14.939 [preparación] POST /__test/reset -> 200  (3 ms)
+12:58:14.943 [preparación] POST /__test/token -> 200  (1.2 ms)
+12:58:14.944 [contrato] POST /v1/cart/items -> 200  (1.1 ms)
+12:58:14.946 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:14.946 [contrato] GET /v1/products/P01 -> 200  (0.8 ms)
+12:58:14.947 [OK] Stock de P01: esperado 10; obtenido 10
+12:58:14.947 [contrato] DELETE /v1/cart/items/P01 -> 200  (0.8 ms)
+12:58:14.947 [OK] Eliminar: HTTP: esperado 200; obtenido 200
+12:58:14.947 [contrato] GET /v1/products/P01 -> 200  (0.7 ms)
+12:58:14.948 [OK] Stock de P01: esperado 10; obtenido 10

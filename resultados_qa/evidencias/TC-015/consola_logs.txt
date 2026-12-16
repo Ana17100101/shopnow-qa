@@ -1,0 +1,6 @@
+12:58:14.894 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:14.899 [preparación] POST /__test/token -> 200  (1.2 ms)
+12:58:14.900 [contrato] POST /v1/cart/items -> 200  (1.5 ms)
+12:58:14.902 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:14.902 [contrato] GET /v1/cart -> 200  (0.9 ms)
+12:58:14.903 [OK] Carrito de A: esperado P04×3; obtenido P04×3

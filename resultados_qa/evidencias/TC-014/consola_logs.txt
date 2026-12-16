@@ -1,0 +1,8 @@
+12:58:15.335 [preparación] POST /__test/reset -> 200  (4.5 ms)
+12:58:15.340 [preparación] POST /__test/token -> 200  (1.4 ms)
+12:58:15.341 [contrato] POST /v1/cart/items -> 422 MAX_QUANTITY_EXCEEDED (1.7 ms)
+12:58:15.343 [OK] Respuesta: HTTP: esperado 422; obtenido 422
+12:58:15.343 [OK] Respuesta: code: esperado MAX_QUANTITY_EXCEEDED; obtenido MAX_QUANTITY_EXCEEDED
+12:58:15.343 [OK] Respuesta: message: esperado Puedes comprar hasta 5 unidades del mismo producto.; obtenido Puedes comprar hasta 5 unidades del mismo producto.
+12:58:15.343 [contrato] GET /v1/cart -> 200  (0.9 ms)
+12:58:15.344 [OK] Carrito de A: esperado vacío; obtenido vacío

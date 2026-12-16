@@ -1,0 +1,232 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.162-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.9
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.166-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.167-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "e2bb74b1-3c74-4640-8334-523cad6cdba6"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 2
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 2,
+          "unitPrice": "100.00",
+          "subtotal": "200.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.169-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "2eed961e-1554-4f79-902a-85dfbf725722"
+    },
+    "requestBody": {
+      "productId": "P03",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 2,
+          "unitPrice": "100.00",
+          "subtotal": "200.00"
+        },
+        {
+          "productId": "P03",
+          "name": "Mouse",
+          "quantity": 1,
+          "unitPrice": "40.00",
+          "subtotal": "40.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:14.170-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "187606bd-3c12-432c-a1df-08892dc4568e"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        },
+        {
+          "productId": "P03",
+          "unitPrice": "40.00"
+        }
+      ],
+      "expectedTotal": "278.48",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "cfc499bd-a9fa-4614-acb2-208e789f6e1e",
+      "createdAt": "2026-12-16T12:58:14.163-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:14.163-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 2,
+          "unitPrice": "100.00",
+          "subtotal": "200.00"
+        },
+        {
+          "productId": "P03",
+          "name": "Mouse",
+          "quantity": 1,
+          "unitPrice": "40.00",
+          "subtotal": "40.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "240.00",
+        "discount": "4.00",
+        "igv": "42.48",
+        "shipping": "0.00",
+        "total": "278.48",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 6,
+    "time": "2026-12-16T12:58:14.171-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "100.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 8,
+      "availability": "DISPONIBLE",
+      "currentDiscount": null
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 7,
+    "time": "2026-12-16T12:58:14.171-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P03",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P03",
+      "name": "Mouse",
+      "description": "Mouse óptico",
+      "price": "40.00",
+      "currency": "PEN",
+      "category": "accesorios",
+      "stock": 4,
+      "availability": "DISPONIBLE",
+      "currentDiscount": {
+        "percentage": 10
+      }
+    },
+    "ms": 1.6
+  },
+  {
+    "step": 8,
+    "time": "2026-12-16T12:58:14.174-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [],
+      "currency": "PEN"
+    },
+    "ms": 0.9
+  }
+]

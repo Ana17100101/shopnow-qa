@@ -1,0 +1,32 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.823-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 5.2
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.829-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P99999999",
+    "headers": {},
+    "requestBody": null,
+    "status": 404,
+    "responseBody": {
+      "code": "PRODUCT_NOT_FOUND",
+      "message": "El producto no fue encontrado."
+    },
+    "ms": 1.2
+  }
+]

@@ -1,0 +1,12 @@
+12:58:15.437 [preparación] POST /__test/reset -> 200  (5.5 ms)
+12:58:15.444 [preparación] POST /__test/reset -> 200  (3.4 ms)
+12:58:15.448 [contrato] GET /v1/products?page=1 -> 200  (1 ms)
+12:58:15.449 [OK] Página 1: HTTP: esperado 200; obtenido 200
+12:58:15.449 [OK] Productos de la página 1: esperado 5; obtenido 5
+12:58:15.449 [contrato] GET /v1/products?page=2 -> 200  (0.9 ms)
+12:58:15.450 [OK] Página 2: HTTP: esperado 200; obtenido 200
+12:58:15.450 [OK] Productos de la página 2: esperado 5; obtenido 5
+12:58:15.450 [contrato] GET /v1/products?page=3 -> 200  (0.7 ms)
+12:58:15.451 [OK] Página 3: HTTP: esperado 200; obtenido 200
+12:58:15.451 [OK] Productos de la página 3: esperado 2; obtenido 2
+12:58:15.452 [OK] Los 12 aparecen una sola vez: esperado P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11, P12; obtenido P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11, P12

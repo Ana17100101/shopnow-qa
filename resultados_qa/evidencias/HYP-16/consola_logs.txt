@@ -1,0 +1,11 @@
+12:58:16.197 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:16.202 [preparación] POST /__test/token -> 200  (1.4 ms)
+12:58:16.204 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
+12:58:16.205 [contrato] PATCH /v1/cart/items/P01 -> 200  (1.2 ms)
+12:58:16.207 [OK] Otra sesión: HTTP: esperado 200; obtenido 200
+12:58:16.207 [contrato] POST /v1/orders -> 409 PRICE_CHANGED (1.6 ms)
+12:58:16.209 [OK] Respuesta: HTTP: esperado 409; obtenido 409
+12:58:16.209 [OK] Respuesta: code: esperado PRICE_CHANGED; obtenido PRICE_CHANGED
+12:58:16.209 [OK] Total actualizado: esperado 236.00; obtenido 236.00
+12:58:16.209 [contrato] GET /v1/orders -> 200  (1.1 ms)
+12:58:16.210 [OK] Cantidad de pedidos de A: esperado 0; obtenido 0

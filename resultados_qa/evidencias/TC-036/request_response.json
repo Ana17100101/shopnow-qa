@@ -1,0 +1,84 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.365-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.2
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.369-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.370-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "e980d341-cf27-4cb3-80e2-e297f5d350cc"
+    },
+    "requestBody": {
+      "productId": "P14",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P14",
+          "name": "Parlante",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.372-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart/summary",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "subtotal": "100.00",
+      "discount": "30.00",
+      "igv": "12.60",
+      "shipping": "12.00",
+      "total": "94.60",
+      "currency": "PEN"
+    },
+    "ms": 0.7
+  }
+]

@@ -1,0 +1,11 @@
+12:58:14.716 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:14.721 [preparación] POST /__test/clock -> 200  (5.1 ms)
+12:58:14.727 [preparación] POST /__test/orders -> 200  (1.3 ms)
+12:58:14.728 [preparación] POST /__test/products/P01 -> 200  (0.7 ms)
+12:58:14.729 [preparación] POST /__test/clock -> 200  (0.6 ms)
+12:58:14.730 [preparación] POST /__test/expire -> 200  (0.6 ms)
+12:58:14.730 [preparación] POST /__test/token -> 200  (0.6 ms)
+12:58:14.731 [contrato] GET /v1/orders/b509aecc-2e16-48a7-b7d5-c47f05156ec8 -> 200  (0.8 ms)
+12:58:14.732 [OK] Estado del pedido: esperado CONFIRMADO; obtenido CONFIRMADO
+12:58:14.732 [contrato] GET /v1/products/P01 -> 200  (0.7 ms)
+12:58:14.733 [OK] Stock de P01: esperado 8; obtenido 8

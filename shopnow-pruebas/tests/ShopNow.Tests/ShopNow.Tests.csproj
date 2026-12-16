@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Solo se compila antes; las pruebas hablan con la API por HTTP y no usan su código -->
+    <ProjectReference Include="..\..\src\ShopNow.Api\ShopNow.Api.csproj" ReferenceOutputAssembly="false" />
+    <AssemblyMetadata Include="Root" Value="$(MSBuildProjectDirectory)\..\..\.." />
+  </ItemGroup>
+</Project>

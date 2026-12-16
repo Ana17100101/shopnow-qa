@@ -1,0 +1,1965 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:16.037-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.9
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:16.042-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:16.044-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "5ff42805-dd39-4076-bd03-bd2c4aa2c9f3"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:16.045-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "0bf67248-a65b-4fdb-a7c3-f09574ea6366"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:16.046-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "B",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 6,
+    "time": "2026-12-16T12:58:16.047-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "e3d011ce-c34d-4b54-a32a-6cbabd7d6d8b"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.2
+  },
+  {
+    "step": 7,
+    "time": "2026-12-16T12:58:16.049-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "a4ef8bc4-be89-47f6-9acd-8e902a271d0a"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 8,
+    "time": "2026-12-16T12:58:16.050-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "f2fb4701-aca6-4020-a713-54cee1a44fff"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        },
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "60869563-423f-41c3-a753-b73dbc88e0a9",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.2
+  },
+  {
+    "step": 9,
+    "time": "2026-12-16T12:58:16.050-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "d5abb665-9fbd-46db-8545-c6367eab663d"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        },
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "9d1b8c8d-d1c7-42a1-a0ef-75d61046f392",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1
+  },
+  {
+    "step": 10,
+    "time": "2026-12-16T12:58:16.052-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/60869563-423f-41c3-a753-b73dbc88e0a9/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "60869563-423f-41c3-a753-b73dbc88e0a9",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 11,
+    "time": "2026-12-16T12:58:16.053-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/9d1b8c8d-d1c7-42a1-a0ef-75d61046f392/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "9d1b8c8d-d1c7-42a1-a0ef-75d61046f392",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 12,
+    "time": "2026-12-16T12:58:16.055-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "09df2149-8bc8-441d-ab6d-c30e1411d882"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.3
+  },
+  {
+    "step": 13,
+    "time": "2026-12-16T12:58:16.057-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "da746bea-8343-4990-a50f-20b6148d0163"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 2.1
+  },
+  {
+    "step": 14,
+    "time": "2026-12-16T12:58:16.059-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "439842f6-e0da-43e4-85ce-0603c4dcdfc5"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 15,
+    "time": "2026-12-16T12:58:16.061-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "2bfa24bc-17b7-4e0d-b65c-719fe5da9c9b"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 2
+  },
+  {
+    "step": 16,
+    "time": "2026-12-16T12:58:16.063-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "a2ffaa15-ff44-420d-822b-2420386d8969"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        },
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "f14fb20d-04b7-4393-8014-179246a780f9",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.8
+  },
+  {
+    "step": 17,
+    "time": "2026-12-16T12:58:16.064-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "53fdda98-9f25-4089-adfe-ec9a84b011bf"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        },
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "ab464fd6-ef4d-4567-a4fd-c2592deada9e",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 2.2
+  },
+  {
+    "step": 18,
+    "time": "2026-12-16T12:58:16.067-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/f14fb20d-04b7-4393-8014-179246a780f9/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "f14fb20d-04b7-4393-8014-179246a780f9",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.7
+  },
+  {
+    "step": 19,
+    "time": "2026-12-16T12:58:16.069-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/ab464fd6-ef4d-4567-a4fd-c2592deada9e/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "ab464fd6-ef4d-4567-a4fd-c2592deada9e",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1
+  },
+  {
+    "step": 20,
+    "time": "2026-12-16T12:58:16.070-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "ac26feab-4c61-420d-8cb5-77dca9fa6484"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 21,
+    "time": "2026-12-16T12:58:16.071-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "b1419d4a-64bc-4245-b11d-6ca5f0fb1569"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 22,
+    "time": "2026-12-16T12:58:16.073-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "2e237a2f-6be6-4a76-82ac-6210a0e9df63"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 23,
+    "time": "2026-12-16T12:58:16.074-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "367dc2ad-c2cf-4d42-9d43-67cec35345bf"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 24,
+    "time": "2026-12-16T12:58:16.076-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "79c9289c-c053-45ab-b867-4096eb662f4b"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        },
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "0598f96e-1ac0-46d6-ba6c-3f0250f13e46",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.7
+  },
+  {
+    "step": 25,
+    "time": "2026-12-16T12:58:16.076-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "be34f357-f83b-4122-a00e-a07f893d9943"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        },
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "eb90e8ca-054d-4f4f-aee9-0cc532ddd0e4",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 26,
+    "time": "2026-12-16T12:58:16.078-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/0598f96e-1ac0-46d6-ba6c-3f0250f13e46/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "0598f96e-1ac0-46d6-ba6c-3f0250f13e46",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 27,
+    "time": "2026-12-16T12:58:16.079-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/eb90e8ca-054d-4f4f-aee9-0cc532ddd0e4/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "eb90e8ca-054d-4f4f-aee9-0cc532ddd0e4",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 28,
+    "time": "2026-12-16T12:58:16.080-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "2db2cd22-9804-4d67-a432-5c229a64c012"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.2
+  },
+  {
+    "step": 29,
+    "time": "2026-12-16T12:58:16.081-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "226623a2-dae8-46e2-91e4-643b3db5207a"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 30,
+    "time": "2026-12-16T12:58:16.082-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "24e0ed00-1aa0-49be-93e4-7d168b6a5e55"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 31,
+    "time": "2026-12-16T12:58:16.083-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "d4f3cb23-8bb4-4443-ba57-c7bfb1a6fc6a"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.6
+  },
+  {
+    "step": 32,
+    "time": "2026-12-16T12:58:16.084-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "20c0be5c-b167-4737-a9f5-ea7a5a5af619"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        },
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "ed2a420e-22f3-42aa-ba3f-675788593ec6",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 33,
+    "time": "2026-12-16T12:58:16.084-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "9d4b678f-9e9b-4434-97e6-0e32dcb6f4a5"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        },
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "1350ac95-4201-4173-a741-d10ce24f55a0",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 34,
+    "time": "2026-12-16T12:58:16.086-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/ed2a420e-22f3-42aa-ba3f-675788593ec6/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "ed2a420e-22f3-42aa-ba3f-675788593ec6",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1
+  },
+  {
+    "step": 35,
+    "time": "2026-12-16T12:58:16.087-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/1350ac95-4201-4173-a741-d10ce24f55a0/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "1350ac95-4201-4173-a741-d10ce24f55a0",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 36,
+    "time": "2026-12-16T12:58:16.088-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "e03bf25d-9466-418d-aa0d-58e723a0a9b7"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 37,
+    "time": "2026-12-16T12:58:16.089-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "4771d4db-7380-4ef8-86e8-2f45926f0dcd"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 38,
+    "time": "2026-12-16T12:58:16.090-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "ab85ea14-b0d0-4db1-a566-e744bd0aa6e1"
+    },
+    "requestBody": {
+      "productId": "P06",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 39,
+    "time": "2026-12-16T12:58:16.091-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "798ed69a-ea13-42df-848b-98ce282f1ab0"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 40,
+    "time": "2026-12-16T12:58:16.092-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "daf99792-9e49-4308-83d4-22de2af07e29"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        },
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "403de6cc-2c1a-469c-9c88-62a7cacf90ca",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 41,
+    "time": "2026-12-16T12:58:16.092-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "0a90ad7c-89ca-4ed4-841d-f50ef41bb5c9"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        },
+        {
+          "productId": "P06",
+          "unitPrice": "20.00"
+        }
+      ],
+      "expectedTotal": "153.60",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "0b2b976f-e12b-43d0-995c-64501865a809",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.038-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 42,
+    "time": "2026-12-16T12:58:16.094-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/0b2b976f-e12b-43d0-995c-64501865a809/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "0b2b976f-e12b-43d0-995c-64501865a809",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1
+  },
+  {
+    "step": 43,
+    "time": "2026-12-16T12:58:16.095-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders/403de6cc-2c1a-469c-9c88-62a7cacf90ca/payment",
+    "headers": {},
+    "requestBody": {
+      "action": "approve"
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "403de6cc-2c1a-469c-9c88-62a7cacf90ca",
+      "createdAt": "2026-12-16T12:58:16.038-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        },
+        {
+          "productId": "P06",
+          "name": "Adaptador",
+          "quantity": 1,
+          "unitPrice": "20.00",
+          "subtotal": "20.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 44,
+    "time": "2026-12-16T12:58:16.096-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "100.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 0,
+      "availability": "AGOTADO",
+      "currentDiscount": null
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 45,
+    "time": "2026-12-16T12:58:16.096-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P06",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P06",
+      "name": "Adaptador",
+      "description": "Adaptador HDMI",
+      "price": "20.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 0,
+      "availability": "AGOTADO",
+      "currentDiscount": null
+    },
+    "ms": 0.6
+  }
+]

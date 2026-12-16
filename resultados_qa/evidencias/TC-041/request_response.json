@@ -1,0 +1,84 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.443-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.3
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.447-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.6
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.449-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "4c89c4ea-5b6f-470b-bff5-881ecc4a3c07"
+    },
+    "requestBody": {
+      "productId": "P10",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P10",
+          "name": "Monitor plus",
+          "quantity": 1,
+          "unitPrice": "200.01",
+          "subtotal": "200.01"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.6
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.451-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart/summary",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "subtotal": "200.01",
+      "discount": "0.00",
+      "igv": "36.00",
+      "shipping": "0.00",
+      "total": "236.01",
+      "currency": "PEN"
+    },
+    "ms": 1
+  }
+]

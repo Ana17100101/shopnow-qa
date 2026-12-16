@@ -1,0 +1,16 @@
+12:58:14.319 [preparación] POST /__test/reset -> 200  (3.4 ms)
+12:58:14.323 [preparación] POST /__test/token -> 200  (1.6 ms)
+12:58:14.325 [contrato] POST /v1/cart/items -> 200  (1.3 ms)
+12:58:14.327 [contrato] GET /v1/cart/summary -> 200  (1.1 ms)
+12:58:14.328 [OK] Precondición: total visto: esperado 189.00; obtenido 189.00
+12:58:14.328 [preparación] POST /__test/products/P04 -> 200  (1.1 ms)
+12:58:14.329 [contrato] POST /v1/orders -> 409 PRICE_CHANGED (1.7 ms)
+12:58:14.331 [OK] Paso 1: HTTP: esperado 409; obtenido 409
+12:58:14.331 [OK] Paso 1: code: esperado PRICE_CHANGED; obtenido PRICE_CHANGED
+12:58:14.331 [OK] Paso 1: precios vigentes: esperado P04:60.00; obtenido P04:60.00
+12:58:14.331 [OK] Paso 1: total actualizado: esperado 224.40; obtenido 224.40
+12:58:14.331 [contrato] POST /v1/orders -> 409 INSUFFICIENT_STOCK (1.5 ms)
+12:58:14.333 [OK] Paso 2: HTTP: esperado 409; obtenido 409
+12:58:14.333 [OK] Paso 2: code: esperado INSUFFICIENT_STOCK; obtenido INSUFFICIENT_STOCK
+12:58:14.333 [contrato] GET /v1/orders -> 200  (0.8 ms)
+12:58:14.334 [OK] Cantidad de pedidos de A: esperado 0; obtenido 0

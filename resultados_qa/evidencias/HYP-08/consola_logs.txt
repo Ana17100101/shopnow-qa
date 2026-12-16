@@ -1,0 +1,9 @@
+12:58:15.952 [preparación] POST /__test/reset -> 200  (2.8 ms)
+12:58:15.956 [preparación] POST /__test/token -> 200  (0.6 ms)
+12:58:15.956 [preparación] POST /__test/token -> 200  (1.1 ms)
+12:58:15.957 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+12:58:15.957 [contrato] POST /v1/cart/items -> 422 MAX_QUANTITY_EXCEEDED (0.9 ms)
+12:58:15.958 [OK] Códigos HTTP: esperado 200, 422; obtenido 200, 422
+12:58:15.958 [OK] code del rechazo: esperado MAX_QUANTITY_EXCEEDED; obtenido MAX_QUANTITY_EXCEEDED
+12:58:15.958 [contrato] GET /v1/cart -> 200  (0.9 ms)
+12:58:15.959 [OK] Carrito de A: esperado P01×3; obtenido P01×3

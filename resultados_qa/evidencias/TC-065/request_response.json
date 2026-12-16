@@ -1,0 +1,106 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.510-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.7
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.521-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/orders",
+    "headers": {},
+    "requestBody": {
+      "customer": "B",
+      "status": "CONFIRMADO",
+      "createdAt": "2026-12-05T10:00:00-05:00",
+      "items": {
+        "P01": 1
+      },
+      "address": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 200,
+    "responseBody": {
+      "id": "b4eb20cf-6b61-43bd-bb25-d6193fb5f2d8",
+      "createdAt": "2026-12-05T10:00:00.000-05:00",
+      "status": "CONFIRMADO",
+      "expiresAt": null,
+      "customer": {
+        "id": "B",
+        "name": "Luis Rojas"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 5.6
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.527-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.528-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders/b4eb20cf-6b61-43bd-bb25-d6193fb5f2d8",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 404,
+    "responseBody": {
+      "code": "ORDER_NOT_FOUND",
+      "message": "El pedido no fue encontrado."
+    },
+    "ms": 0.8
+  }
+]

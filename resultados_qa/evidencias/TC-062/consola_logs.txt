@@ -1,0 +1,8 @@
+12:58:14.879 [preparación] POST /__test/reset -> 200  (3.6 ms)
+12:58:14.884 [preparación] POST /__test/token -> 200  (1.4 ms)
+12:58:14.886 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
+12:58:14.888 [contrato] POST /v1/orders -> 400 INVALID_PARAMETER (1.5 ms)
+12:58:14.889 [OK] Respuesta: HTTP: esperado 400; obtenido 400
+12:58:14.889 [OK] Respuesta: code: esperado INVALID_PARAMETER; obtenido INVALID_PARAMETER
+12:58:14.889 [contrato] GET /v1/orders -> 200  (1.1 ms)
+12:58:14.891 [OK] Cantidad de pedidos de A: esperado 0; obtenido 0

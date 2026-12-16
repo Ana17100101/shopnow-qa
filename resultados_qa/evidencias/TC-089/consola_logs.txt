@@ -1,0 +1,5 @@
+12:58:15.823 [preparación] POST /__test/reset -> 200  (5.2 ms)
+12:58:15.829 [contrato] GET /v1/products/P99999999 -> 404 PRODUCT_NOT_FOUND (1.2 ms)
+12:58:15.831 [OK] Respuesta: HTTP: esperado 404; obtenido 404
+12:58:15.831 [OK] Respuesta: code: esperado PRODUCT_NOT_FOUND; obtenido PRODUCT_NOT_FOUND
+12:58:15.831 [OK] Respuesta: message: esperado El producto no fue encontrado.; obtenido El producto no fue encontrado.

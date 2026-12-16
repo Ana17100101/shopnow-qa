@@ -1,0 +1,37 @@
+Historias de Usuario – ShopNow
+Módulo: Gestión de Pedidos y Compras
+
+Se definen 3 historias de usuario con 5 criterios de aceptación cada una, siguiendo el alcance funcional del caso de negocio.
+HU-01: Consulta del catálogo de productos
+Como cliente de ShopNow,
+Quiero consultar el catálogo de productos,
+Para conocer sus características, precios y disponibilidad antes de realizar una compra.
+Criterios de aceptación
+ID	Criterio de aceptación
+CA-01	Cuando el cliente consulta el catálogo de productos, el sistema debe retornar el listado de productos disponibles con su identificador, nombre, descripción, precio, categoría y stock.
+CA-02	Cuando el cliente consulta el detalle de un producto mediante su identificador, el sistema debe retornar toda la información correspondiente a dicho producto.
+CA-03	Cuando el cliente filtra los productos por categoría, el sistema debe retornar únicamente los productos que pertenecen a la categoría seleccionada.
+CA-04	Cuando el cliente consulta un producto que no existe, el sistema debe retornar una respuesta de error indicando que el producto no fue encontrado.
+CA-05	Cuando el catálogo no contiene productos disponibles, el sistema debe retornar una respuesta exitosa sin registros, sin generar errores en la consulta.
+HU-02: Gestión del carrito de compras
+Como cliente de ShopNow,
+Quiero agregar, actualizar y eliminar productos de mi carrito de compras,
+Para administrar los artículos que deseo comprar y conocer el importe de mi compra antes de generar un pedido.
+Criterios de aceptación
+ID	Criterio de aceptación
+CA-01	Cuando el cliente agrega un producto al carrito, el sistema debe validar que el producto exista y tenga stock disponible antes de registrar el artículo.
+CA-02	Cuando el cliente actualiza la cantidad de un producto en el carrito, el sistema debe validar que la cantidad sea mayor a cero y no supere las 5 unidades ni el stock disponible.
+CA-03	Cuando el cliente elimina un producto del carrito, el sistema debe retirar el artículo y actualizar la información del carrito.
+CA-04	Cuando el cliente consulta su carrito, el sistema debe retornar los productos agregados, sus cantidades, precios unitarios y subtotales correspondientes.
+CA-05	Cuando el cliente solicita calcular el importe de su carrito, el sistema debe calcular el subtotal, aplicar los descuentos correspondientes y determinar el costo de envío. El envío debe ser gratuito para compras iguales o superiores a S/ 200.00 y de S/ 12.00 para compras inferiores.
+HU-03: Generación y consulta de pedidos
+Como cliente de ShopNow,
+Quiero generar pedidos a partir de mi carrito de compras y consultar su información,
+Para completar mis compras y realizar el seguimiento de los pedidos registrados.
+Criterios de aceptación
+ID	Criterio de aceptación
+CA-01	Cuando el cliente genera un pedido con productos registrados en su carrito, el sistema debe validar que el carrito no esté vacío y que el importe total sea igual o superior a S/ 20.00.
+CA-02	Antes de confirmar un pedido, el sistema debe verificar que todos los productos tengan stock suficiente para cubrir las cantidades solicitadas.
+CA-03	Cuando el pedido cumple todas las validaciones, el sistema debe registrarlo con un identificador único, los datos del cliente, los productos, las cantidades, los importes y el estado correspondiente.
+CA-04	Cuando el cliente reintenta generar un pedido utilizando el mismo identificador de solicitud, el sistema no debe crear un segundo pedido ni duplicar el registro de la compra.
+CA-05	Cuando el cliente consulta un pedido mediante su identificador, el sistema debe retornar el detalle de la compra, incluyendo fecha de creación, productos, cantidades, importe total y estado actual del pedido.

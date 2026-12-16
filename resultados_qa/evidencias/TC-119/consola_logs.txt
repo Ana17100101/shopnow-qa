@@ -1,0 +1,10 @@
+12:58:15.155 [preparación] POST /__test/reset -> 200  (2.9 ms)
+12:58:15.158 [preparación] POST /__test/token -> 200  (0.9 ms)
+12:58:15.159 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
+12:58:15.160 [contrato] POST /v1/orders -> 201  (1.2 ms)
+12:58:15.161 [OK] Paso 1: HTTP: esperado 201; obtenido 201
+12:58:15.161 [contrato] GET /v1/orders/71885471-a6e3-4bb2-9688-06c094639e9c -> 200  (0.7 ms)
+12:58:15.162 [OK] Paso 2: HTTP: esperado 200; obtenido 200
+12:58:15.162 [OK] addressLine: esperado Av. Larco 123; obtenido Av. Larco 123
+12:58:15.162 [OK] district: esperado Jesús María; obtenido Jesús María
+12:58:15.162 [OK] phone: esperado 987654321; obtenido 987654321

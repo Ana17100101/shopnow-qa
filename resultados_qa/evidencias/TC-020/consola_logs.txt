@@ -1,0 +1,7 @@
+12:58:15.654 [preparación] POST /__test/reset -> 200  (2.8 ms)
+12:58:15.657 [preparación] POST /__test/token -> 200  (1 ms)
+12:58:15.658 [contrato] POST /v1/cart/items -> 404 PRODUCT_NOT_FOUND (1.1 ms)
+12:58:15.659 [OK] Respuesta: HTTP: esperado 404; obtenido 404
+12:58:15.659 [OK] Respuesta: code: esperado PRODUCT_NOT_FOUND; obtenido PRODUCT_NOT_FOUND
+12:58:15.659 [contrato] GET /v1/cart -> 200  (0.8 ms)
+12:58:15.660 [OK] Carrito de A: esperado vacío; obtenido vacío

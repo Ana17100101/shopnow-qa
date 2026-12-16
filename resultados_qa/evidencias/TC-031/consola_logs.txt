@@ -1,0 +1,7 @@
+12:58:14.841 [preparación] POST /__test/reset -> 200  (4 ms)
+12:58:14.847 [preparación] POST /__test/token -> 200  (1.1 ms)
+12:58:14.848 [contrato] POST /v1/cart/items -> 200  (1 ms)
+12:58:14.849 [contrato] GET /v1/cart -> 401 UNAUTHORIZED (0.7 ms)
+12:58:14.850 [OK] Respuesta: HTTP: esperado 401; obtenido 401
+12:58:14.850 [OK] Respuesta: code: esperado UNAUTHORIZED; obtenido UNAUTHORIZED
+12:58:14.850 [OK] La respuesta no contiene items: esperado se cumple; obtenido se cumple

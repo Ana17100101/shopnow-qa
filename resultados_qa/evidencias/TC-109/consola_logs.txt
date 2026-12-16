@@ -1,0 +1,14 @@
+12:58:13.842 [preparación] POST /__test/reset -> 200  (10.9 ms)
+12:58:13.854 [preparación] POST /__test/token -> 200  (1.1 ms)
+12:58:13.855 [contrato] POST /v1/cart/items -> 200  (1.4 ms)
+12:58:13.857 [preparación] POST /__test/token -> 200  (1 ms)
+12:58:13.858 [contrato] POST /v1/cart/items -> 200  (1 ms)
+12:58:13.859 [contrato] POST /v1/orders -> 201  (1.1 ms)
+12:58:13.860 [contrato] POST /v1/orders -> 201  (1.4 ms)
+12:58:13.862 [OK] Paso 1: HTTP: esperado 201; obtenido 201
+12:58:13.862 [OK] Paso 2: HTTP: esperado 201; obtenido 201
+12:58:13.862 [OK] Los ids son distintos: esperado se cumple; obtenido se cumple
+12:58:13.862 [contrato] GET /v1/orders -> 200  (0.8 ms)
+12:58:13.863 [OK] Historial de A: esperado 731479e7-c9f4-4da2-bf85-d647a1c0cb05; obtenido 731479e7-c9f4-4da2-bf85-d647a1c0cb05
+12:58:13.863 [contrato] GET /v1/orders -> 200  (0.6 ms)
+12:58:13.864 [OK] Historial de B: esperado 27124cb9-9582-4f34-8287-f3eb6ad55069; obtenido 27124cb9-9582-4f34-8287-f3eb6ad55069

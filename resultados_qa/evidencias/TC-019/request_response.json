@@ -1,0 +1,110 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.349-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.7
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.354-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.356-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "3b2fa32b-0e81-48eb-8904-04b00a0f675d"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 3
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 3,
+          "unitPrice": "100.00",
+          "subtotal": "300.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:15.358-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "1e19c37b-e658-4764-8d65-dad89329474c"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 3
+    },
+    "status": 422,
+    "responseBody": {
+      "code": "MAX_QUANTITY_EXCEEDED",
+      "message": "Puedes comprar hasta 5 unidades del mismo producto.",
+      "field": "quantity"
+    },
+    "ms": 1.2
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:15.359-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 3,
+          "unitPrice": "100.00",
+          "subtotal": "300.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.8
+  }
+]

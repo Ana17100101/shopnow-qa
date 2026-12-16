@@ -1,0 +1,6 @@
+12:58:15.689 [preparación] POST /__test/reset -> 200  (3.6 ms)
+12:58:15.694 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:15.698 [contrato] GET /v1/products?page=4 -> 200  (1.8 ms)
+12:58:15.700 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:15.700 [OK] items: esperado []; obtenido []
+12:58:15.700 [OK] totalPages: esperado 3; obtenido 3

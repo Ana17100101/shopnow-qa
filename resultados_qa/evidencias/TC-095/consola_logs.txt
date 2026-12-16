@@ -1,0 +1,10 @@
+12:58:14.213 [preparación] POST /__test/reset -> 200  (4 ms)
+12:58:14.218 [preparación] POST /__test/token -> 200  (1 ms)
+12:58:14.219 [contrato] POST /v1/cart/items -> 200  (0.8 ms)
+12:58:14.220 [contrato] POST /v1/orders -> 201  (1.3 ms)
+12:58:14.222 [OK] Paso 1: HTTP: esperado 201; obtenido 201
+12:58:14.222 [contrato] GET /v1/orders/285680f5-16a1-462d-977e-6b350fbc0136 -> 200  (1.1 ms)
+12:58:14.223 [OK] Paso 2: HTTP: esperado 200; obtenido 200
+12:58:14.223 [OK] addressLine: esperado Av. Larco 123; obtenido Av. Larco 123
+12:58:14.223 [OK] district: esperado Miraflores; obtenido Miraflores
+12:58:14.223 [OK] phone: esperado 987654321; obtenido 987654321

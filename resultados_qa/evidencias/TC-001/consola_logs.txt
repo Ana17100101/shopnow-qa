@@ -1,0 +1,36 @@
+12:58:15.180 [preparación] POST /__test/reset -> 200  (3.1 ms)
+12:58:15.186 [preparación] POST /__test/reset -> 200  (3.3 ms)
+12:58:15.189 [contrato] GET /v1/products?page=1 -> 200  (5 ms)
+12:58:15.194 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:15.194 [OK] Productos de la página: esperado P01, P02, P03, P04, P05; obtenido P01, P02, P03, P04, P05
+12:58:15.194 [OK] P01 incluye id: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P01 incluye name: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P01 incluye description: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P01 incluye price: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P01 incluye stock: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P01 incluye availability: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P02 incluye id: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P02 incluye name: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P02 incluye description: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P02 incluye price: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P02 incluye stock: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P02 incluye availability: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P03 incluye id: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P03 incluye name: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P03 incluye description: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P03 incluye price: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P03 incluye stock: esperado se cumple; obtenido se cumple
+12:58:15.194 [OK] P03 incluye availability: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P04 incluye id: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P04 incluye name: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P04 incluye description: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P04 incluye price: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P04 incluye stock: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P04 incluye availability: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P05 incluye id: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P05 incluye name: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P05 incluye description: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P05 incluye price: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P05 incluye stock: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] P05 incluye availability: esperado se cumple; obtenido se cumple
+12:58:15.195 [OK] Nombre de P01: esperado Teclado; obtenido Teclado

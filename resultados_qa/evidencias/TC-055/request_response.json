@@ -1,0 +1,144 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.000-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.4
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.004-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.3
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.005-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "979dd347-f4b9-47f7-b1ca-0f4131d18776"
+    },
+    "requestBody": {
+      "productId": "P04",
+      "quantity": 3
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P04",
+          "name": "Cargador",
+          "quantity": 3,
+          "unitPrice": "50.00",
+          "subtotal": "150.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.007-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "f3657763-9887-44f0-9cbf-19d31dd11581"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P04",
+          "unitPrice": "50.00"
+        }
+      ],
+      "expectedTotal": "189.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "749f25ef-6e00-4deb-a64b-55c5c254a374",
+      "createdAt": "2026-12-16T12:58:14.001-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:14.001-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P04",
+          "name": "Cargador",
+          "quantity": 3,
+          "unitPrice": "50.00",
+          "subtotal": "150.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "150.00",
+        "discount": "0.00",
+        "igv": "27.00",
+        "shipping": "12.00",
+        "total": "189.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.9
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:14.009-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P04",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P04",
+      "name": "Cargador",
+      "description": "Cargador USB-C",
+      "price": "50.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 0,
+      "availability": "AGOTADO",
+      "currentDiscount": null
+    },
+    "ms": 1.1
+  }
+]

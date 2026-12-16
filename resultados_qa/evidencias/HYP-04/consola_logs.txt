@@ -1,0 +1,8 @@
+12:58:15.895 [preparación] POST /__test/reset -> 200  (4.6 ms)
+12:58:15.901 [preparación] POST /__test/token -> 200  (1.6 ms)
+12:58:15.903 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
+12:58:15.904 [contrato] POST /v1/orders -> 201  (1.5 ms)
+12:58:15.906 [contrato] POST /v1/orders -> 200  (1.6 ms)
+12:58:15.908 [OK] Original: HTTP: esperado 201; obtenido 201
+12:58:15.908 [OK] Reintento: HTTP: esperado 200; obtenido 200
+12:58:15.908 [OK] Mismo id: esperado 77459e6d-a2b5-4a78-b2a3-59b9b1168850; obtenido 77459e6d-a2b5-4a78-b2a3-59b9b1168850

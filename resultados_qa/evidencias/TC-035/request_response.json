@@ -1,0 +1,84 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.350-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.2
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.354-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.9
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.356-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "2e4d6549-3db6-425a-a1b2-4084f49f7941"
+    },
+    "requestBody": {
+      "productId": "P13",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P13",
+          "name": "Mochila",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 2.9
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.359-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart/summary",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "subtotal": "100.00",
+      "discount": "29.00",
+      "igv": "12.78",
+      "shipping": "12.00",
+      "total": "95.78",
+      "currency": "PEN"
+    },
+    "ms": 1.3
+  }
+]

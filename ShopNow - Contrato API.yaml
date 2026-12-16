@@ -1,0 +1,906 @@
+openapi: 3.0.3
+info:
+  title: ShopNow - Gestión de Pedidos y Compras
+  version: 1.6.0
+  description: |
+    Contrato del módulo, según las definiciones recibidas hasta el 2026-12-15. Pendiente de aprobación.
+    Por confirmar: las reglas de IGV y envío.
+    Se elaboró a partir del caso de negocio (RF-01 a RF-06) y las historias de usuario refinadas.
+
+    Fuera de alcance: la confirmación de pedidos mediante el pago, que corresponde al siguiente módulo.
+    Acceso: el cliente se obtiene siempre de la credencial. Un recurso de otro cliente devuelve el mismo 404 que uno inexistente.
+servers:
+  - url: https://api.shopnow.example/v1
+    description: URL de ejemplo. Reemplazar por la del ambiente de pruebas.
+tags:
+  - name: Catálogo
+    description: HU-01
+  - name: Carrito
+    description: HU-02
+  - name: Pedidos
+    description: HU-03 y HU-04
+security:
+  - bearerAuth: []
+
+paths:
+  /products:
+    get:
+      tags: [Catálogo]
+      operationId: listProducts
+      summary: Consultar el catálogo, con filtro opcional por categoría
+      description: |
+        RF-01. Devuelve 5 productos por página, ordenados por identificador.
+        Los productos sin stock se incluyen con `availability: AGOTADO`.
+        Una página posterior a la última o una categoría sin productos devuelve una lista vacía.
+      security: []
+      parameters:
+        - name: page
+          in: query
+          description: Número de página. Si no se envía, es 1.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: category
+          in: query
+          description: Código de la categoría. Si no existe, la lista se devuelve vacía.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 50
+          example: accesorios
+      responses:
+        '200':
+          description: Página del catálogo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductPage'
+              example:
+                items:
+                  - id: P02
+                    name: Audífono
+                    description: Audífono inalámbrico
+                    price: '80.00'
+                    currency: PEN
+                    category: accesorios
+                    stock: 0
+                    availability: AGOTADO
+                  - id: P03
+                    name: Mouse
+                    description: Mouse óptico
+                    price: '40.00'
+                    currency: PEN
+                    category: accesorios
+                    stock: 5
+                    availability: DISPONIBLE
+                page: 1
+                pageSize: 5
+                totalItems: 2
+                totalPages: 1
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+  /products/{productId}:
+    get:
+      tags: [Catálogo]
+      operationId: getProduct
+      summary: Consultar el detalle de un producto
+      description: RF-01. Incluye los campos del listado y el descuento vigente.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      responses:
+        '200':
+          description: Detalle del producto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+              examples:
+                conDescuento:
+                  summary: Producto con descuento vigente
+                  value:
+                    id: P03
+                    name: Mouse
+                    description: Mouse óptico
+                    price: '40.00'
+                    currency: PEN
+                    category: accesorios
+                    stock: 5
+                    availability: DISPONIBLE
+                    currentDiscount:
+                      percentage: 10
+                sinDescuento:
+                  summary: Producto agotado y sin descuento
+                  value:
+                    id: P02
+                    name: Audífono
+                    description: Audífono inalámbrico
+                    price: '80.00'
+                    currency: PEN
+                    category: accesorios
+                    stock: 0
+                    availability: AGOTADO
+                    currentDiscount: null
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '404':
+          $ref: '#/components/responses/ProductNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+  /cart:
+    get:
+      tags: [Carrito]
+      operationId: getCart
+      summary: Consultar el carrito del cliente autenticado
+      description: RF-02. Muestra los precios vigentes. El cliente se obtiene de la credencial, nunca de un parámetro.
+      responses:
+        '200':
+          $ref: '#/components/responses/Cart'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+  /cart/items:
+    post:
+      tags: [Carrito]
+      operationId: addCartItem
+      summary: Agregar un producto al carrito
+      description: |
+        RF-02. Si el producto ya está en el carrito, suma la cantidad.
+        La cantidad resultante no puede superar 5 unidades ni el stock.
+        Un rechazo no modifica el carrito.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddCartItemRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Cart'
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/ProductNotFound'
+        '422':
+          $ref: '#/components/responses/CartRuleViolation'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+  /cart/items/{productId}:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    patch:
+      tags: [Carrito]
+      operationId: updateCartItem
+      summary: Reemplazar la cantidad de un producto del carrito
+      description: RF-02. Un rechazo no modifica el carrito.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCartItemRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/Cart'
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/CartItemNotFound'
+        '422':
+          $ref: '#/components/responses/CartRuleViolation'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+    delete:
+      tags: [Carrito]
+      operationId: removeCartItem
+      summary: Eliminar un producto del carrito
+      description: RF-02. Devuelve el carrito actualizado.
+      responses:
+        '200':
+          $ref: '#/components/responses/Cart'
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/CartItemNotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+  /cart/summary:
+    get:
+      tags: [Carrito]
+      operationId: getCartSummary
+      summary: Calcular el importe del carrito
+      description: |
+        RF-03. Reglas confirmadas por el PO:
+        descuento solo en productos participantes, limitado al 30% del subtotal;
+        envío 0.00 si subtotal menos descuento es mayor o igual a 200.00, si no 12.00;
+        IGV del 18% sobre subtotal menos descuento, sin aplicarlo al envío;
+        total = subtotal - descuento + IGV + envío.
+        El límite de 200.00 se evalúa sin IGV y con el descuento ya redondeado.
+        El tope del 30% se aplica antes de redondear; el redondeo puede superarlo por menos de un céntimo. El descuento total y el IGV total se redondean a 2 decimales, medio hacia arriba.
+        Un carrito vacío devuelve todos los importes en 0.00.
+      responses:
+        '200':
+          description: Desglose del importe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Amounts'
+              example:
+                subtotal: '250.00'
+                discount: '20.00'
+                igv: '41.40'
+                shipping: '0.00'
+                total: '271.40'
+                currency: PEN
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+  /orders:
+    post:
+      tags: [Pedidos]
+      operationId: createOrder
+      summary: Generar un pedido desde el carrito
+      description: |
+        RF-04 y RF-05. El subtotal, antes del descuento y sin IGV ni envío, debe ser mayor o igual a 20.00.
+        El pedido nace en estado PENDIENTE. Si no se confirma en 30 minutos, pasa a CANCELADO y devuelve el stock.
+        Excepción: si el pago se inició antes de ese plazo, sigue PENDIENTE hasta conocer su resultado.
+        Se espera como máximo 30 minutos desde el inicio del pago; si no hay resultado, pasa a CANCELADO.
+        El pedido, la reserva de stock y el vaciado del carrito se guardan en una sola transacción.
+        El pago está fuera de alcance: esta operación no realiza cobros.
+        La misma Idempotency-Key con los mismos datos devuelve el pedido creado originalmente.
+        Con datos distintos se rechaza con 409 IDEMPOTENCY_KEY_REUSED, sin crear ni modificar nada.
+        La clave se comprueba antes que el carrito, que ya está vacío en un reintento.
+        Si la solicitud falla y no se crea el pedido, la misma clave puede reutilizarse, también con datos corregidos.
+        El cliente puede tener un solo pedido PENDIENTE. Si ya tiene uno, se devuelve 409 PENDING_ORDER_EXISTS con su identificador.
+        Esta validación se hace después de comprobar la clave y antes de revisar el carrito.
+        El precio vigente de cada producto se compara con el de expectedPrices. Si alguno difiere, devuelve 409 PRICE_CHANGED,
+        aunque el total no cambie. También lo devuelve si los precios coinciden pero el total difiere por un cambio de descuento.
+        Si además falta stock, se informa primero PRICE_CHANGED.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Pedido creado en estado PENDIENTE
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '200':
+          description: Reintento con una clave ya usada. Devuelve el pedido original.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: El stock, un precio o el importe cambió, la clave ya se usó con otros datos o hay un pedido pendiente
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: '#/components/schemas/PriceChangedError'
+                  - $ref: '#/components/schemas/PendingOrderError'
+                  - $ref: '#/components/schemas/Error'
+              examples:
+                stock:
+                  value:
+                    code: INSUFFICIENT_STOCK
+                    message: No hay stock suficiente para uno o más productos.
+                precio:
+                  value:
+                    code: PRICE_CHANGED
+                    message: El importe del carrito cambió. Revísalo antes de confirmar.
+                    items:
+                      - productId: P01
+                        name: Teclado
+                        quantity: 1
+                        unitPrice: '120.00'
+                        subtotal: '120.00'
+                    amounts:
+                      subtotal: '120.00'
+                      discount: '0.00'
+                      igv: '21.60'
+                      shipping: '12.00'
+                      total: '153.60'
+                      currency: PEN
+                claveReutilizada:
+                  value:
+                    code: IDEMPOTENCY_KEY_REUSED
+                    message: Esta solicitud ya se usó con otros datos. Genera una nueva.
+                pedidoPendiente:
+                  value:
+                    code: PENDING_ORDER_EXISTS
+                    message: Ya tienes un pedido pendiente.
+                    orderId: 3f2b8c1e-5d47-4a90-9c36-1e7a2b4d6f80
+        '422':
+          description: El carrito no cumple una regla de negocio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                vacio:
+                  value:
+                    code: EMPTY_CART
+                    message: El carrito no contiene productos.
+                minimo:
+                  value:
+                    code: MINIMUM_NOT_REACHED
+                    message: El importe mínimo de compra es S/ 20.00.
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+    get:
+      tags: [Pedidos]
+      operationId: listOrders
+      summary: Consultar el historial de pedidos del cliente autenticado
+      description: HU-04, RF-06. Ordenado del más reciente al más antiguo. Incluye todos los estados. Devuelve 5 pedidos por página.
+      parameters:
+        - name: page
+          in: query
+          description: Número de página. Si no se envía, es 1.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        '200':
+          description: Pedidos del cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPage'
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+  /orders/{orderId}:
+    get:
+      tags: [Pedidos]
+      operationId: getOrder
+      summary: Consultar el detalle de un pedido propio
+      description: RF-06. Un pedido de otro cliente devuelve el mismo 404 que uno inexistente.
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Detalle del pedido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/InvalidParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: El pedido no existe o pertenece a otro cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: ORDER_NOT_FOUND
+                message: El pedido no fue encontrado.
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '504':
+          $ref: '#/components/responses/Timeout'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+  parameters:
+    ProductId:
+      name: productId
+      in: path
+      required: true
+      description: Letra P seguida de 1 a 8 dígitos.
+      schema:
+        $ref: '#/components/schemas/ProductIdValue'
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: |
+        Identificador único de la solicitud. El cliente lo crea una vez por acción
+        y lo reutiliza en los reintentos. Vigencia: 24 horas.
+        Es única por cliente y por operación: dos clientes, o el carrito y el pedido, pueden usar la misma clave sin afectarse.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+
+  schemas:
+    ProductIdValue:
+      type: string
+      pattern: '^P[0-9]{1,8}$'
+      example: P03
+    Money:
+      type: string
+      description: Importe con exactamente 2 decimales. Los precios y subtotales no incluyen IGV. Se envía como texto para evitar errores de precisión.
+      pattern: '^[0-9]+\.[0-9]{2}$'
+      example: '40.00'
+    Currency:
+      type: string
+      enum: [PEN]
+    Product:
+      type: object
+      required: [id, name, description, price, currency, category, stock, availability]
+      properties:
+        id:
+          $ref: '#/components/schemas/ProductIdValue'
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          $ref: '#/components/schemas/Money'
+        currency:
+          $ref: '#/components/schemas/Currency'
+        category:
+          type: string
+        stock:
+          type: integer
+          minimum: 0
+        availability:
+          type: string
+          description: AGOTADO cuando stock es 0; DISPONIBLE cuando es mayor que 0.
+          enum: [DISPONIBLE, AGOTADO]
+    ProductDetail:
+      allOf:
+        - $ref: '#/components/schemas/Product'
+        - type: object
+          required: [currentDiscount]
+          properties:
+            currentDiscount:
+              type: object
+              nullable: true
+              description: Descuento vigente del producto. Es null si no participa en una promoción.
+              required: [percentage]
+              properties:
+                percentage:
+                  type: number
+                  description: Porcentaje sobre el precio, mayor que 0 y hasta 100.
+                  minimum: 0
+                  exclusiveMinimum: true
+                  maximum: 100
+    ProductPage:
+      type: object
+      required: [items, page, pageSize, totalItems, totalPages]
+      properties:
+        items:
+          type: array
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/Product'
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          enum: [5]
+        totalItems:
+          type: integer
+          minimum: 0
+        totalPages:
+          type: integer
+          minimum: 0
+    AddCartItemRequest:
+      type: object
+      required: [productId, quantity]
+      additionalProperties: false
+      properties:
+        productId:
+          $ref: '#/components/schemas/ProductIdValue'
+        quantity:
+          type: integer
+          description: De 1 a 5. Un entero fuera del rango devuelve 422; un valor no entero, 400.
+          example: 2
+    UpdateCartItemRequest:
+      type: object
+      required: [quantity]
+      additionalProperties: false
+      properties:
+        quantity:
+          type: integer
+          description: De 1 a 5. Un entero fuera del rango devuelve 422; un valor no entero, 400.
+          example: 3
+    LineItem:
+      type: object
+      required: [productId, name, quantity, unitPrice, subtotal]
+      properties:
+        productId:
+          $ref: '#/components/schemas/ProductIdValue'
+        name:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 5
+        unitPrice:
+          $ref: '#/components/schemas/Money'
+        subtotal:
+          $ref: '#/components/schemas/Money'
+    Cart:
+      type: object
+      required: [items, currency]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineItem'
+        currency:
+          $ref: '#/components/schemas/Currency'
+    Amounts:
+      type: object
+      description: Desglose del importe. Solo igv y total incluyen el impuesto.
+      required: [subtotal, discount, igv, shipping, total, currency]
+      properties:
+        subtotal:
+          $ref: '#/components/schemas/Money'
+        discount:
+          $ref: '#/components/schemas/Money'
+        igv:
+          $ref: '#/components/schemas/Money'
+        shipping:
+          $ref: '#/components/schemas/Money'
+        total:
+          $ref: '#/components/schemas/Money'
+        currency:
+          $ref: '#/components/schemas/Currency'
+    ShippingAddress:
+      type: object
+      description: |
+        Dirección de entrega. Se guarda en el pedido tal como se envió y no cambia después.
+        Un dato ausente o inválido devuelve 400 INVALID_PARAMETER.
+        Los tres campos son obligatorios.
+      required: [addressLine, district, phone]
+      additionalProperties: false
+      properties:
+        addressLine:
+          type: string
+          description: Dirección. Debe contener al menos un carácter que no sea espacio.
+          minLength: 1
+          maxLength: 150
+          pattern: '\S'
+          example: Av. Larco 123
+        district:
+          type: string
+          description: Distrito de Lima Metropolitana o del Callao, escrito como en la lista. Solo se hacen envíos a estos distritos; otro valor devuelve 400.
+          enum:
+            - Ancón
+            - Ate
+            - Barranco
+            - Breña
+            - Carabayllo
+            - Chaclacayo
+            - Chorrillos
+            - Cieneguilla
+            - Comas
+            - El Agustino
+            - Independencia
+            - Jesús María
+            - La Molina
+            - La Victoria
+            - Lima
+            - Lince
+            - Los Olivos
+            - Lurigancho
+            - Lurín
+            - Magdalena del Mar
+            - Miraflores
+            - Pachacámac
+            - Pucusana
+            - Pueblo Libre
+            - Puente Piedra
+            - Punta Hermosa
+            - Punta Negra
+            - Rímac
+            - San Bartolo
+            - San Borja
+            - San Isidro
+            - San Juan de Lurigancho
+            - San Juan de Miraflores
+            - San Luis
+            - San Martín de Porres
+            - San Miguel
+            - Santa Anita
+            - Santa María del Mar
+            - Santa Rosa
+            - Santiago de Surco
+            - Surquillo
+            - Villa El Salvador
+            - Villa María del Triunfo
+            - Bellavista
+            - Callao
+            - Carmen de la Legua Reynoso
+            - La Perla
+            - La Punta
+            - Mi Perú
+            - Ventanilla
+          example: Miraflores
+        phone:
+          type: string
+          description: Celular de Perú, 9 dígitos que empiezan con 9.
+          pattern: '^9[0-9]{8}$'
+          example: '987654321'
+    CreateOrderRequest:
+      type: object
+      required: [expectedPrices, expectedTotal, shippingAddress]
+      additionalProperties: false
+      properties:
+        expectedPrices:
+          type: array
+          description: |
+            Precio unitario que vio el cliente de cada producto del carrito, sin IGV.
+            Debe incluir exactamente los productos del carrito; si no, devuelve 400 INVALID_PARAMETER.
+            Con el carrito vacío se envía [] y se devuelve 422 EMPTY_CART.
+          items:
+            type: object
+            required: [productId, unitPrice]
+            additionalProperties: false
+            properties:
+              productId:
+                $ref: '#/components/schemas/ProductIdValue'
+              unitPrice:
+                $ref: '#/components/schemas/Money'
+        expectedTotal:
+          allOf:
+            - $ref: '#/components/schemas/Money'
+          description: Total con IGV que vio el cliente. Si difiere del total vigente, se devuelve 409 PRICE_CHANGED.
+        shippingAddress:
+          $ref: '#/components/schemas/ShippingAddress'
+    Order:
+      type: object
+      required: [id, createdAt, status, customer, shippingAddress, items, amounts]
+      properties:
+        id:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+          example: '2026-12-15T10:30:00-05:00'
+        status:
+          type: string
+          description: PENDIENTE al crearse; CONFIRMADO si se confirma a tiempo; CANCELADO si no se confirma en 30 minutos, salvo que tenga un pago en curso.
+          enum: [PENDIENTE, CONFIRMADO, CANCELADO]
+          example: PENDIENTE
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Límite para iniciar el pago de un pedido PENDIENTE, 30 minutos después de createdAt. Es null en los demás estados.
+          example: '2026-12-15T11:00:00-05:00'
+        customer:
+          type: object
+          description: Datos mínimos del cliente.
+          required: [id, name]
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        shippingAddress:
+          $ref: '#/components/schemas/ShippingAddress'
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/LineItem'
+        amounts:
+          $ref: '#/components/schemas/Amounts'
+    OrderPage:
+      type: object
+      required: [items, page, pageSize, totalItems, totalPages]
+      properties:
+        items:
+          type: array
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/Order'
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          enum: [5]
+        totalItems:
+          type: integer
+          minimum: 0
+        totalPages:
+          type: integer
+          minimum: 0
+    PriceChangedError:
+      description: Incluye los precios vigentes y el importe actualizado para que el cliente pueda confirmarlos.
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - type: object
+          required: [items, amounts]
+          properties:
+            items:
+              type: array
+              description: Productos del carrito con su precio vigente.
+              items:
+                $ref: '#/components/schemas/LineItem'
+            amounts:
+              $ref: '#/components/schemas/Amounts'
+    PendingOrderError:
+      description: Incluye el identificador del pedido PENDIENTE para que el cliente pueda consultarlo.
+      allOf:
+        - $ref: '#/components/schemas/Error'
+        - type: object
+          required: [orderId]
+          properties:
+            orderId:
+              type: string
+              format: uuid
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum:
+            - INVALID_PARAMETER
+            - UNAUTHORIZED
+            - PRODUCT_NOT_FOUND
+            - CART_ITEM_NOT_FOUND
+            - ORDER_NOT_FOUND
+            - INSUFFICIENT_STOCK
+            - PRICE_CHANGED
+            - INVALID_QUANTITY
+            - MAX_QUANTITY_EXCEEDED
+            - EMPTY_CART
+            - MINIMUM_NOT_REACHED
+            - IDEMPOTENCY_KEY_REUSED
+            - PENDING_ORDER_EXISTS
+            - INTERNAL_ERROR
+            - TIMEOUT
+        message:
+          type: string
+        field:
+          type: string
+          description: Parámetro o campo que causó el error, cuando aplica.
+
+  responses:
+    Cart:
+      description: Carrito actualizado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Cart'
+    InvalidParameter:
+      description: Parámetro o campo con formato inválido
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: INVALID_PARAMETER
+            message: El valor enviado no tiene un formato válido.
+            field: productId
+    Unauthorized:
+      description: Credencial ausente o inválida
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: UNAUTHORIZED
+            message: Debes iniciar sesión para continuar.
+    ProductNotFound:
+      description: El producto no existe
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: PRODUCT_NOT_FOUND
+            message: El producto no fue encontrado.
+    CartItemNotFound:
+      description: El producto no está en el carrito
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: CART_ITEM_NOT_FOUND
+            message: El producto no está en el carrito.
+    CartRuleViolation:
+      description: La cantidad no cumple una regla de negocio
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          examples:
+            cantidad:
+              value:
+                code: INVALID_QUANTITY
+                message: La cantidad debe ser mayor que cero.
+                field: quantity
+            maximo:
+              value:
+                code: MAX_QUANTITY_EXCEEDED
+                message: Puedes comprar hasta 5 unidades del mismo producto.
+                field: quantity
+            stock:
+              value:
+                code: INSUFFICIENT_STOCK
+                message: No hay stock suficiente.
+                field: quantity
+    InternalError:
+      description: Error interno
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: INTERNAL_ERROR
+            message: Ocurrió un error. Inténtalo de nuevo.
+    Timeout:
+      description: Un servicio interno no respondió a tiempo
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: TIMEOUT
+            message: El servicio tardó demasiado en responder. Inténtalo de nuevo.

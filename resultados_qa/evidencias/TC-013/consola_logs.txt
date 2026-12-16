@@ -1,0 +1,8 @@
+12:58:15.323 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:15.327 [preparación] POST /__test/token -> 200  (1.1 ms)
+12:58:15.328 [contrato] POST /v1/cart/items -> 422 INVALID_QUANTITY (1.7 ms)
+12:58:15.330 [OK] Respuesta: HTTP: esperado 422; obtenido 422
+12:58:15.330 [OK] Respuesta: code: esperado INVALID_QUANTITY; obtenido INVALID_QUANTITY
+12:58:15.330 [OK] Respuesta: message: esperado La cantidad debe ser mayor que cero.; obtenido La cantidad debe ser mayor que cero.
+12:58:15.330 [contrato] GET /v1/cart -> 200  (0.7 ms)
+12:58:15.331 [OK] Carrito de A: esperado vacío; obtenido vacío

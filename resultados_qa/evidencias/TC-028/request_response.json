@@ -1,0 +1,105 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.664-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 4.4
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.670-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.6
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.672-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "225d4235-1a5d-41b9-916d-e07571e2a6cf"
+    },
+    "requestBody": {
+      "productId": "P03",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P03",
+          "name": "Mouse",
+          "quantity": 1,
+          "unitPrice": "40.00",
+          "subtotal": "40.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.3
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:15.673-05:00",
+    "kind": "contrato",
+    "method": "DELETE",
+    "url": "/v1/cart/items/P01",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 404,
+    "responseBody": {
+      "code": "CART_ITEM_NOT_FOUND",
+      "message": "El producto no está en el carrito."
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:15.674-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P03",
+          "name": "Mouse",
+          "quantity": 1,
+          "unitPrice": "40.00",
+          "subtotal": "40.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.7
+  }
+]

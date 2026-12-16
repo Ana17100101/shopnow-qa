@@ -1,0 +1,54 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.790-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.3
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.794-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.6
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.796-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders?page=1",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 0,
+      "totalPages": 0
+    },
+    "ms": 1.3
+  }
+]

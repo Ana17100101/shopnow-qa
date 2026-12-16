@@ -1,0 +1,10 @@
+12:58:14.541 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:14.546 [preparación] POST /__test/token -> 200  (1.1 ms)
+12:58:14.547 [contrato] POST /v1/cart/items -> 200  (1.2 ms)
+12:58:14.548 [preparación] POST /__test/token -> 200  (0.9 ms)
+12:58:14.549 [contrato] POST /v1/cart/items -> 200  (1 ms)
+12:58:14.553 [contrato] PATCH /v1/cart/items/P01 -> 404 CART_ITEM_NOT_FOUND (2.1 ms)
+12:58:14.555 [OK] Respuesta: HTTP: esperado 404; obtenido 404
+12:58:14.555 [OK] Respuesta: code: esperado CART_ITEM_NOT_FOUND; obtenido CART_ITEM_NOT_FOUND
+12:58:14.555 [contrato] GET /v1/cart -> 200  (0.8 ms)
+12:58:14.556 [OK] Carrito de A: esperado P01×2; obtenido P01×2

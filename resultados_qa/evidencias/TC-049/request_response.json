@@ -1,0 +1,122 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.979-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.4
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.983-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.985-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "215bd3c3-f488-4aab-a5f1-740e29d2f384"
+    },
+    "requestBody": {
+      "productId": "P07",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P07",
+          "name": "Soporte",
+          "quantity": 1,
+          "unitPrice": "20.01",
+          "subtotal": "20.01"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.986-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "b6051589-51a6-4a4e-b3f1-67dd4b0314b4"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P07",
+          "unitPrice": "20.01"
+        }
+      ],
+      "expectedTotal": "35.61",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "5b465bbe-7eaf-4bc4-a4a2-899a3446ef04",
+      "createdAt": "2026-12-16T12:58:14.980-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:14.980-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P07",
+          "name": "Soporte",
+          "quantity": 1,
+          "unitPrice": "20.01",
+          "subtotal": "20.01"
+        }
+      ],
+      "amounts": {
+        "subtotal": "20.01",
+        "discount": "0.00",
+        "igv": "3.60",
+        "shipping": "12.00",
+        "total": "35.61",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.8
+  }
+]

@@ -1,0 +1,7 @@
+12:58:15.455 [preparación] POST /__test/reset -> 200  (2.9 ms)
+12:58:15.459 [preparación] POST /__test/reset -> 200  (2.4 ms)
+12:58:15.462 [contrato] GET /v1/products?category=accesorios&page=1 -> 200  (1 ms)
+12:58:15.463 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:15.463 [OK] Productos: esperado P02, P03; obtenido P02, P03
+12:58:15.463 [OK] Disponibilidad de P02: esperado AGOTADO; obtenido AGOTADO
+12:58:15.463 [OK] totalItems: esperado 2; obtenido 2

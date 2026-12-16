@@ -1,0 +1,222 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.437-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 5.5
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.444-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.4
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.448-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products?page=1",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "P01",
+          "name": "Teclado",
+          "description": "Teclado USB",
+          "price": "100.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P02",
+          "name": "Audífono",
+          "description": "Audífono inalámbrico",
+          "price": "80.00",
+          "currency": "PEN",
+          "category": "accesorios",
+          "stock": 0,
+          "availability": "AGOTADO"
+        },
+        {
+          "id": "P03",
+          "name": "Mouse",
+          "description": "Mouse óptico",
+          "price": "40.00",
+          "currency": "PEN",
+          "category": "accesorios",
+          "stock": 5,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P04",
+          "name": "Cargador",
+          "description": "Cargador USB-C",
+          "price": "50.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 3,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P05",
+          "name": "Cable",
+          "description": "Cable USB-C de 1 metro",
+          "price": "19.99",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 12,
+      "totalPages": 3
+    },
+    "ms": 1
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:15.449-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products?page=2",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "P06",
+          "name": "Adaptador",
+          "description": "Adaptador HDMI",
+          "price": "20.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P07",
+          "name": "Soporte",
+          "description": "Soporte para laptop",
+          "price": "20.01",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P08",
+          "name": "Monitor básico",
+          "description": "Monitor de 19 pulgadas",
+          "price": "199.99",
+          "currency": "PEN",
+          "category": "monitores",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P09",
+          "name": "Monitor",
+          "description": "Monitor de 22 pulgadas",
+          "price": "200.00",
+          "currency": "PEN",
+          "category": "monitores",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P10",
+          "name": "Monitor plus",
+          "description": "Monitor de 24 pulgadas",
+          "price": "200.01",
+          "currency": "PEN",
+          "category": "monitores",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        }
+      ],
+      "page": 2,
+      "pageSize": 5,
+      "totalItems": 12,
+      "totalPages": 3
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:15.450-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products?page=3",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "P11",
+          "name": "Silla",
+          "description": "Silla de escritorio",
+          "price": "200.00",
+          "currency": "PEN",
+          "category": "muebles",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P12",
+          "name": "Funda",
+          "description": "Funda para laptop",
+          "price": "20.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        }
+      ],
+      "page": 3,
+      "pageSize": 5,
+      "totalItems": 12,
+      "totalPages": 3
+    },
+    "ms": 0.7
+  }
+]

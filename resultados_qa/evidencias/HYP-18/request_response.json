@@ -1,0 +1,167 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:16.234-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 5.2
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:16.241-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 3.7
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:16.245-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "bb2b71c8-7224-4530-ad47-ba8af7b66271"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.8
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:16.247-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "2fc7b1e5-866e-4310-9689-bf65aa69c5aa"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. O'Higgins 100 <b>Dpto. 2</b> \uD83D\uDE00",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 201,
+    "responseBody": {
+      "id": "3464b535-4d24-44b5-8904-8b89c968264c",
+      "createdAt": "2026-12-16T12:58:16.235-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.235-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. O'Higgins 100 <b>Dpto. 2</b> \uD83D\uDE00",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 2.7
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:16.250-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders/3464b535-4d24-44b5-8904-8b89c968264c",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "3464b535-4d24-44b5-8904-8b89c968264c",
+      "createdAt": "2026-12-16T12:58:16.235-05:00",
+      "status": "PENDIENTE",
+      "expiresAt": "2026-12-16T13:28:16.235-05:00",
+      "customer": {
+        "id": "A",
+        "name": "Ana Pérez"
+      },
+      "shippingAddress": {
+        "addressLine": "Av. O'Higgins 100 <b>Dpto. 2</b> \uD83D\uDE00",
+        "district": "Miraflores",
+        "phone": "987654321"
+      },
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "100.00",
+        "discount": "0.00",
+        "igv": "18.00",
+        "shipping": "12.00",
+        "total": "130.00",
+        "currency": "PEN"
+      }
+    },
+    "ms": 1.8
+  }
+]

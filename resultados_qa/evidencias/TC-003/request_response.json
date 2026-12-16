@@ -1,0 +1,137 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.422-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.9
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.426-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.2
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.428-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products?page=1",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "P01",
+          "name": "Teclado",
+          "description": "Teclado USB",
+          "price": "100.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P02",
+          "name": "Audífono",
+          "description": "Audífono inalámbrico",
+          "price": "80.00",
+          "currency": "PEN",
+          "category": "accesorios",
+          "stock": 0,
+          "availability": "AGOTADO"
+        },
+        {
+          "id": "P03",
+          "name": "Mouse",
+          "description": "Mouse óptico",
+          "price": "40.00",
+          "currency": "PEN",
+          "category": "accesorios",
+          "stock": 5,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P04",
+          "name": "Cargador",
+          "description": "Cargador USB-C",
+          "price": "50.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 3,
+          "availability": "DISPONIBLE"
+        },
+        {
+          "id": "P05",
+          "name": "Cable",
+          "description": "Cable USB-C de 1 metro",
+          "price": "19.99",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 6,
+      "totalPages": 2
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:15.429-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products?page=2",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "P06",
+          "name": "Adaptador",
+          "description": "Adaptador HDMI",
+          "price": "20.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 10,
+          "availability": "DISPONIBLE"
+        }
+      ],
+      "page": 2,
+      "pageSize": 5,
+      "totalItems": 6,
+      "totalPages": 2
+    },
+    "ms": 0.9
+  }
+]

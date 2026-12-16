@@ -1,0 +1,10 @@
+12:58:14.456 [preparación] POST /__test/reset -> 200  (2.7 ms)
+12:58:14.459 [preparación] POST /__test/token -> 200  (1 ms)
+12:58:14.460 [contrato] POST /v1/cart/items -> 200  (0.9 ms)
+12:58:14.461 [contrato] GET /v1/cart/summary -> 200  (0.5 ms)
+12:58:14.462 [OK] Respuesta: HTTP: esperado 200; obtenido 200
+12:58:14.462 [OK] subtotal: esperado 200.00; obtenido 200.00
+12:58:14.462 [OK] discount: esperado 20.00; obtenido 20.00
+12:58:14.462 [OK] igv: esperado 32.40; obtenido 32.40
+12:58:14.462 [OK] shipping: esperado 12.00; obtenido 12.00
+12:58:14.462 [OK] total: esperado 224.40; obtenido 224.40

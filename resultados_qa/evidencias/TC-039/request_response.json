@@ -1,0 +1,84 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.419-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 2.9
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.423-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.8
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.425-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "30bca419-d438-4619-a2c7-cf8a317e2938"
+    },
+    "requestBody": {
+      "productId": "P08",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P08",
+          "name": "Monitor básico",
+          "quantity": 1,
+          "unitPrice": "199.99",
+          "subtotal": "199.99"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.427-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart/summary",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "subtotal": "199.99",
+      "discount": "0.00",
+      "igv": "36.00",
+      "shipping": "12.00",
+      "total": "247.99",
+      "currency": "PEN"
+    },
+    "ms": 1
+  }
+]

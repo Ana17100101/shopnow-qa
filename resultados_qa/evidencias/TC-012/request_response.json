@@ -1,0 +1,88 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.257-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 4.4
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.262-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.263-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "88b99f10-a136-459f-acd6-c1eff419d1a5"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 5
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 5,
+          "unitPrice": "100.00",
+          "subtotal": "500.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.4
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:15.265-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 5,
+          "unitPrice": "100.00",
+          "subtotal": "500.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.9
+  }
+]

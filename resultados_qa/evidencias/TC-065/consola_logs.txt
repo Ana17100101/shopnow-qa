@@ -1,0 +1,8 @@
+12:58:14.510 [preparación] POST /__test/reset -> 200  (3.7 ms)
+12:58:14.521 [preparación] POST /__test/orders -> 200  (5.6 ms)
+12:58:14.527 [preparación] POST /__test/token -> 200  (0.9 ms)
+12:58:14.528 [contrato] GET /v1/orders/b4eb20cf-6b61-43bd-bb25-d6193fb5f2d8 -> 404 ORDER_NOT_FOUND (0.8 ms)
+12:58:14.529 [OK] Respuesta: HTTP: esperado 404; obtenido 404
+12:58:14.529 [OK] Respuesta: code: esperado ORDER_NOT_FOUND; obtenido ORDER_NOT_FOUND
+12:58:14.529 [OK] Respuesta: message: esperado El pedido no fue encontrado.; obtenido El pedido no fue encontrado.
+12:58:14.529 [OK] No muestra datos de O2: esperado se cumple; obtenido se cumple

@@ -1,0 +1,63 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:15.210-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.6
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:15.215-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": [
+        "P21"
+      ],
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.2
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:15.219-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products?page=1",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "id": "P21",
+          "name": "Taza",
+          "description": "Taza de cerámica",
+          "price": "60.00",
+          "currency": "PEN",
+          "category": "general",
+          "stock": 1,
+          "availability": "DISPONIBLE"
+        }
+      ],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 1,
+      "totalPages": 1
+    },
+    "ms": 1.5
+  }
+]

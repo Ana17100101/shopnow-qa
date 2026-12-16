@@ -1,0 +1,120 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.636-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 4
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.640-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.1
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.641-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "c447a29a-828e-49f2-8e0b-70cdce09a1c6"
+    },
+    "requestBody": {
+      "productId": "P17",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P17",
+          "name": "Libreta",
+          "quantity": 1,
+          "unitPrice": "10.05",
+          "subtotal": "10.05"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.9
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.642-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "54f83457-8076-4779-89cc-d9cfccdd6f4b"
+    },
+    "requestBody": {
+      "productId": "P18",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P17",
+          "name": "Libreta",
+          "quantity": 1,
+          "unitPrice": "10.05",
+          "subtotal": "10.05"
+        },
+        {
+          "productId": "P18",
+          "name": "Agenda",
+          "quantity": 1,
+          "unitPrice": "10.05",
+          "subtotal": "10.05"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:14.643-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart/summary",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "subtotal": "20.10",
+      "discount": "2.01",
+      "igv": "3.26",
+      "shipping": "12.00",
+      "total": "33.35",
+      "currency": "PEN"
+    },
+    "ms": 0.4
+  }
+]

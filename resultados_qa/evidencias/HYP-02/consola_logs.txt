@@ -1,0 +1,10 @@
+12:58:15.852 [preparación] POST /__test/reset -> 200  (3.6 ms)
+12:58:15.858 [preparación] POST /__test/token -> 200  (4.3 ms)
+12:58:15.862 [contrato] POST /v1/cart/items -> 200  (1.7 ms)
+12:58:15.884 [contrato] POST /v1/orders con clave HYP-02 -> conexión cortada sin leer la respuesta
+12:58:15.884 [contrato] POST /v1/orders -> 200  (1.7 ms)
+12:58:15.886 [OK] Reintento: HTTP: esperado 200; obtenido 200
+12:58:15.886 [contrato] GET /v1/orders -> 200  (1.1 ms)
+12:58:15.888 [OK] Historial: esperado 4014e272-3b89-4b83-9292-6d7501be17d9; obtenido 4014e272-3b89-4b83-9292-6d7501be17d9
+12:58:15.888 [contrato] GET /v1/products/P01 -> 200  (1 ms)
+12:58:15.889 [OK] Stock de P01: esperado 9; obtenido 9

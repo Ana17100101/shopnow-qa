@@ -1,0 +1,8 @@
+12:58:14.907 [preparación] POST /__test/reset -> 200  (3.2 ms)
+12:58:14.911 [preparación] POST /__test/token -> 200  (1 ms)
+12:58:14.912 [contrato] POST /v1/cart/items -> 422 INSUFFICIENT_STOCK (0.7 ms)
+12:58:14.913 [OK] Respuesta: HTTP: esperado 422; obtenido 422
+12:58:14.913 [OK] Respuesta: code: esperado INSUFFICIENT_STOCK; obtenido INSUFFICIENT_STOCK
+12:58:14.913 [OK] Respuesta: message: esperado No hay stock suficiente.; obtenido No hay stock suficiente.
+12:58:14.913 [contrato] GET /v1/cart -> 200  (0.4 ms)
+12:58:14.914 [OK] Carrito de A: esperado vacío; obtenido vacío

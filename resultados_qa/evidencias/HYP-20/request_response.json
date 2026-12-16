@@ -1,0 +1,207 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:16.278-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.5
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:16.283-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.6
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:16.285-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "4bf94881-2ca5-48dc-9ceb-7f870d0c2380"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.6
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:16.287-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "B",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.3
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:16.288-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)",
+      "Idempotency-Key": "8f9d4212-adf7-4185-93e5-3219f921156c"
+    },
+    "requestBody": {
+      "productId": "P03",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P03",
+          "name": "Mouse",
+          "quantity": 1,
+          "unitPrice": "40.00",
+          "subtotal": "40.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 6,
+    "time": "2026-12-16T12:58:16.292-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "f411f6bb-434d-4448-94c8-7c2b251881b5"
+    },
+    "requestBody": {
+      "customerId": "B",
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 400,
+    "responseBody": {
+      "code": "INVALID_PARAMETER",
+      "message": "El valor enviado no tiene un formato válido.",
+      "field": "customerId"
+    },
+    "ms": 2
+  },
+  {
+    "step": 7,
+    "time": "2026-12-16T12:58:16.294-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart?customerId=B",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1
+  },
+  {
+    "step": 8,
+    "time": "2026-12-16T12:58:16.296-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 0,
+      "totalPages": 0
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 9,
+    "time": "2026-12-16T12:58:16.297-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente B)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 0,
+      "totalPages": 0
+    },
+    "ms": 1
+  }
+]

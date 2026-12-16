@@ -1,0 +1,7 @@
+12:58:16.234 [preparación] POST /__test/reset -> 200  (5.2 ms)
+12:58:16.241 [preparación] POST /__test/token -> 200  (3.7 ms)
+12:58:16.245 [contrato] POST /v1/cart/items -> 200  (1.8 ms)
+12:58:16.247 [contrato] POST /v1/orders -> 201  (2.7 ms)
+12:58:16.250 [OK] Respuesta: HTTP: esperado 201; obtenido 201
+12:58:16.250 [contrato] GET /v1/orders/3464b535-4d24-44b5-8904-8b89c968264c -> 200  (1.8 ms)
+12:58:16.252 [OK] addressLine: esperado Av. O'Higgins 100 <b>Dpto. 2</b> 😀; obtenido Av. O'Higgins 100 <b>Dpto. 2</b> 😀

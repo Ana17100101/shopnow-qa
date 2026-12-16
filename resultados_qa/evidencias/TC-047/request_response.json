@@ -1,0 +1,114 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.952-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 3.9
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.957-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.2
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.959-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "3c3b26a1-f454-49c7-87da-4829d30767b6"
+    },
+    "requestBody": {
+      "productId": "P05",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P05",
+          "name": "Cable",
+          "quantity": 1,
+          "unitPrice": "19.99",
+          "subtotal": "19.99"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.2
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.960-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "126eea7b-5ddb-420d-a9cf-43e6ada575b2"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P05",
+          "unitPrice": "19.99"
+        }
+      ],
+      "expectedTotal": "35.59",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 422,
+    "responseBody": {
+      "code": "MINIMUM_NOT_REACHED",
+      "message": "El importe mínimo de compra es S/ 20.00."
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:14.962-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 0,
+      "totalPages": 0
+    },
+    "ms": 0.9
+  }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "step": 1,
+    "time": "2026-12-16T12:58:14.230-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/reset",
+    "headers": {},
+    "requestBody": {
+      "productIds": null,
+      "freeze": true
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 4.2
+  },
+  {
+    "step": 2,
+    "time": "2026-12-16T12:58:14.238-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/token",
+    "headers": {},
+    "requestBody": {
+      "customer": "A",
+      "minutes": 120
+    },
+    "status": 200,
+    "responseBody": {
+      "token": "***"
+    },
+    "ms": 1.7
+  },
+  {
+    "step": 3,
+    "time": "2026-12-16T12:58:14.240-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/cart/items",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "204646d2-49be-40c2-8f51-90ddd2b370f5"
+    },
+    "requestBody": {
+      "productId": "P01",
+      "quantity": 1
+    },
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "100.00",
+          "subtotal": "100.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 1.5
+  },
+  {
+    "step": 4,
+    "time": "2026-12-16T12:58:14.242-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart/summary",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "subtotal": "100.00",
+      "discount": "0.00",
+      "igv": "18.00",
+      "shipping": "12.00",
+      "total": "130.00",
+      "currency": "PEN"
+    },
+    "ms": 1.7
+  },
+  {
+    "step": 5,
+    "time": "2026-12-16T12:58:14.244-05:00",
+    "kind": "preparación",
+    "method": "POST",
+    "url": "/__test/products/P01",
+    "headers": {},
+    "requestBody": {
+      "price": 120,
+      "discount": null,
+      "stock": null
+    },
+    "status": 200,
+    "responseBody": null,
+    "ms": 1.7
+  },
+  {
+    "step": 6,
+    "time": "2026-12-16T12:58:14.245-05:00",
+    "kind": "contrato",
+    "method": "POST",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)",
+      "Idempotency-Key": "21eec118-944b-439f-9bfb-92fc5b5193b6"
+    },
+    "requestBody": {
+      "expectedPrices": [
+        {
+          "productId": "P01",
+          "unitPrice": "100.00"
+        }
+      ],
+      "expectedTotal": "130.00",
+      "shippingAddress": {
+        "addressLine": "Av. Larco 123",
+        "district": "Miraflores",
+        "phone": "987654321"
+      }
+    },
+    "status": 409,
+    "responseBody": {
+      "code": "PRICE_CHANGED",
+      "message": "El importe del carrito cambió. Revísalo antes de confirmar.",
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "120.00",
+          "subtotal": "120.00"
+        }
+      ],
+      "amounts": {
+        "subtotal": "120.00",
+        "discount": "0.00",
+        "igv": "21.60",
+        "shipping": "12.00",
+        "total": "153.60",
+        "currency": "PEN"
+      }
+    },
+    "ms": 2.3
+  },
+  {
+    "step": 7,
+    "time": "2026-12-16T12:58:14.248-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart/summary",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "subtotal": "120.00",
+      "discount": "0.00",
+      "igv": "21.60",
+      "shipping": "12.00",
+      "total": "153.60",
+      "currency": "PEN"
+    },
+    "ms": 0.7
+  },
+  {
+    "step": 8,
+    "time": "2026-12-16T12:58:14.249-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/orders",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [],
+      "page": 1,
+      "pageSize": 5,
+      "totalItems": 0,
+      "totalPages": 0
+    },
+    "ms": 0.8
+  },
+  {
+    "step": 9,
+    "time": "2026-12-16T12:58:14.250-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/cart",
+    "headers": {
+      "Authorization": "Bearer *** (cliente A)"
+    },
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "items": [
+        {
+          "productId": "P01",
+          "name": "Teclado",
+          "quantity": 1,
+          "unitPrice": "120.00",
+          "subtotal": "120.00"
+        }
+      ],
+      "currency": "PEN"
+    },
+    "ms": 0.5
+  },
+  {
+    "step": 10,
+    "time": "2026-12-16T12:58:14.251-05:00",
+    "kind": "contrato",
+    "method": "GET",
+    "url": "/v1/products/P01",
+    "headers": {},
+    "requestBody": null,
+    "status": 200,
+    "responseBody": {
+      "id": "P01",
+      "name": "Teclado",
+      "description": "Teclado USB",
+      "price": "120.00",
+      "currency": "PEN",
+      "category": "general",
+      "stock": 10,
+      "availability": "DISPONIBLE",
+      "currentDiscount": null
+    },
+    "ms": 0.4
+  }
+]

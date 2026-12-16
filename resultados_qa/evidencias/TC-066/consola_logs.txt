@@ -1,0 +1,6 @@
+12:58:15.735 [preparación] POST /__test/reset -> 200  (4 ms)
+12:58:15.740 [preparación] POST /__test/token -> 200  (1.1 ms)
+12:58:15.741 [contrato] GET /v1/orders/00000000-0000-4000-8000-000000000000 -> 404 ORDER_NOT_FOUND (1 ms)
+12:58:15.742 [OK] Respuesta: HTTP: esperado 404; obtenido 404
+12:58:15.742 [OK] Respuesta: code: esperado ORDER_NOT_FOUND; obtenido ORDER_NOT_FOUND
+12:58:15.742 [OK] Respuesta: message: esperado El pedido no fue encontrado.; obtenido El pedido no fue encontrado.
